@@ -1,0 +1,76 @@
+{
+  "key": "terminal",
+  "kind": "console",
+  "name": "Terminal",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "Every game a line on a green screen, and its cover drawn in the only colour the tube has.",
+  "tags": [
+    "Retro",
+    "List"
+  ],
+  "playrax": ">=2.8",
+  "preview": "preview.jpg",
+  "layout": "list",
+  "colors": {
+    "background": "#030805",
+    "text": "#8dffb4",
+    "text_muted": "#58c47f",
+    "text_faint": "#3f9a60",
+    "accent": "#c9ffdb",
+    "accent2": "#1f9c52",
+    "panel": "rgba(77,240,138,0.18)",
+    "shade": "#030805",
+    "favorite": "#c9ffdb",
+    "running": "#c9ffdb"
+  },
+  "background": {
+    "art": "none",
+    "glow": [
+      {
+        "color": "text",
+        "x": 0.5,
+        "y": 0.5,
+        "size": 0.7,
+        "opacity": 0.08
+      }
+    ],
+    "shade": [],
+    "pattern": "scanlines",
+    "pattern_opacity": 0.3,
+    "vignette": 0.95
+  },
+  "cards": {
+    "width": 412,
+    "radius": 0,
+    "dim": 0.0,
+    "outline": 2,
+    "glow": 0.35,
+    "tint": [
+      "#021007",
+      "#8dffb4"
+    ],
+    "levels": 9,
+    "pixels": 150
+  },
+  "header": {
+    "title": "> playrax_",
+    "size": 18
+  },
+  "details": {
+    "size": 27,
+    "hints": "plain"
+  },
+  "motion": {
+    "time": 90
+  },
+  "fonts": {
+    "sans": [
+      "JetBrains Mono"
+    ],
+    "files": [
+      "JetBrainsMono-Regular.ttf",
+      "JetBrainsMono-Bold.ttf"
+    ]
+  }
+}

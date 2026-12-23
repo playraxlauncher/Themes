@@ -1,0 +1,71 @@
+{
+  "key": "afterglow",
+  "kind": "launcher",
+  "name": "Afterglow",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "The last half hour of light. Violet falling into embers behind everything, a see-through library, and an orange-to-rose glow on what is chosen.",
+  "tags": [
+    "Dark",
+    "Warm",
+    "Gradient"
+  ],
+  "playrax": ">=2.8",
+  "preview": "preview.jpg",
+  "dark": true,
+  "extends": "rose",
+  "colors": {
+    "base": "#1b1027",
+    "surface": "rgba(18,9,28,0.52)",
+    "raised": "#271737",
+    "elevated": "#34204a",
+    "input": "#1f122e",
+    "accent": "#ff8a5c",
+    "accent2": "#e8457f",
+    "text": "#f8ecf2",
+    "text_muted": "#c3a9bd",
+    "text_faint": "#957b92",
+    "border": "rgba(255,220,235,0.11)"
+  },
+  "metrics": {
+    "radius": 10,
+    "radius_small": 8,
+    "radius_large": 14,
+    "row_height": 38,
+    "sidebar_margin": 12,
+    "letter_spacing": 1.6
+  },
+  "style": {
+    "sidebar": "plain",
+    "rows": "solid",
+    "buttons": "flat",
+    "primary": "gradient",
+    "tabs": "pills",
+    "hero": "full",
+    "rule": "fade"
+  },
+  "backdrop": {
+    "colors": [
+      "#231340",
+      "#2c1440",
+      "#3d1836"
+    ],
+    "angle": 70,
+    "glow": [
+      {
+        "color": "accent",
+        "x": 1.0,
+        "y": 1.05,
+        "size": 0.75,
+        "opacity": 0.34
+      },
+      {
+        "color": "accent2",
+        "x": 0.0,
+        "y": 0.9,
+        "size": 0.5,
+        "opacity": 0.18
+      }
+    ]
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "name": "Playrax Themes",
+  "description": "The official source of themes for Playrax: looks for the launcher, and looks for console mode.",
+  "homepage": "https://github.com/playraxlauncher/Themes",
+  "themes": [
+    {
+      "id": "afterglow",
+      "name": "Afterglow",
+      "version": "1.0.0",
+      "kind": "launcher",
+      "summary": "The last half hour of light. Violet falling into embers behind everything, a see-through library, and an orange-to-rose glow on what is chosen.",
+      "description": "The last half hour of light. Violet falling into embers behind everything, a see-through library, and an orange-to-rose glow on what is chosen.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Dark",
+        "Warm",
+        "Gradient"
+      ],
+      "preview": "themes/afterglow/preview.jpg",
+      "playrax": ">=2.8",
+      "download": "dist/afterglow-1.0.0.zip",
+      "sha256": "7afa0dee2f74b3159ecd86239b0b05b8b54475d37a0f1ba2fc444dd36c7cf4c0",
+      "size": 827
+    },
+    {
+      "id": "arcade",
+      "name": "Arcade",
+      "version": "1.0.0",
+      "kind": "console",
+      "summary": "A cabinet at midnight. The games turn in front of a neon horizon, and the chosen one lights up the floor.",
+      "description": "A cabinet at midnight. The games turn in front of a neon horizon, and the chosen one lights up the floor.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Neon",
+        "Wheel"
+      ],
+      "preview": "themes/arcade/preview.jpg",
+      "playrax": ">=2.8",
+      "download": "dist/arcade-1.0.0.zip",
+      "sha256": "25d760bed0785dbb004808cfa9b7d3a5d2439ce7a5476a5a90b6a2ca1892c789",
+      "size": 816229
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "version": "1.0.0",
+      "kind": "console",
+      "summary": "Northern lights over a quiet wall of covers. Every game has its name under it, for a library that has outgrown its pictures.",
+      "description": "Northern lights over a quiet wall of covers. Every game has its name under it, for a library that has outgrown its pictures.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Calm",
+        "Grid"
+      ],
+      "preview": "themes/aurora/preview.jpg",
+      "playrax": ">=2.8",
+      "download": "dist/aurora-1.0.0.zip",
+      "sha256": "1209e55a2584286b0c900ac943275f490fd4bbcc408deb831eec028006896fd4",
+      "size": 122421
+    },
+    {
+      "id": "blossom",
+      "name": "Blossom",
+      "version": "1.0.0",
+      "kind": "launcher",
+      "summary": "Spring, and everything round. Pale petals behind a floating library, pills for buttons, and a rose that turns violet where it matters.",
+      "description": "Spring, and everything round. Pale petals behind a floating library, pills for buttons, and a rose that turns violet where it matters.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Light",
+        "Pink",
+        "Soft"
+      ],
+      "preview": "themes/blossom/preview.jpg",
+      "playrax": ">=2.8",
+      "download": "dist/blossom-1.0.0.zip",
+      "sha256": "68f6412f503096886e05d844dfb6e27668955f0b173e8cbd115daf728c62e354",
+      "size": 315919
+    },
+    {
+      "id": "cartridge",
+      "name": "Cartridge",
+      "version": "1.0.0",
+      "kind": "console",
+      "summary": "Four shades and forty-eight pixels: the whole library as it would have looked on a grey brick with two batteries too few.",
+      "description": "Four shades and forty-eight pixels: the whole library as it would have looked on a grey brick with two batteries too few.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Retro",
+        "Light",
+        "Grid"
+      ],
+      "preview": "themes/cartridge/preview.jpg",
+      "playrax": ">=2.8",
+      "download": "dist/cartridge-1.0.0.zip",
+      "sha256": "a563f05faee856016026e2d01ae8aac9d5a86e93c21c0ae7822a6c0f1c6e5549",
+      "size": 94932
+    },
+    {
+      "id": "cinema",
+      "name": "Cinema",
+      "version": "1.0.0",
+      "kind": "console",
+      "summary": "Curtain up. The game's picture fills the screen between two black bars, with stills from the others along the bottom.",
+      "description": "Curtain up. The game's picture fills the screen between two black bars, with stills from the others along the bottom.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Film",
+        "Shelf"
+      ],
+      "preview": "themes/cinema/preview.jpg",
+      "playrax": ">=2.8",
+      "download": "dist/cinema-1.0.0.zip",
+      "sha256": "db8ac0443411419afe98ebdca2a50821be2b52b6f8ba0aff39ccd43a2e8f06f3",
+      "size": 181627
+    },
+    {
+      "id": "fern",
+      "name": "Fern",
+      "version": "1.0.0",
+      "kind": "launcher",
+      "summary": "A field notebook: deep green, brass, and the contour lines of a map in the paper. The library is on the right-hand side.",
+      "description": "A field notebook: deep green, brass, and the contour lines of a map in the paper. The library is on the right-hand side.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Dark",
+        "Green",
+        "Serif"
+      ],
+      "preview": "themes/fern/preview.jpg",
+      "playrax": ">=2.8",
+      "download": "dist/fern-1.0.0.zip",
+      "sha256": "e1050df85408dcac5327354029c17a1b11bfda1e1feca129bdd8128cc03caf3c",
+      "size": 541900
+    },
+    {
+      "id": "fjord",
+      "name": "Fjord",
+      "version": "1.0.0",
+      "kind": "launcher",
+      "summary": "Cold water and far mountains. The library floats over the view, corners are generous, and the button that matters runs from teal into blue.",
+      "description": "Cold water and far mountains. The library floats over the view, corners are generous, and the button that matters runs from teal into blue.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Dark",
+        "Blue",
+        "Rounded"
+      ],
+      "preview": "themes/fjord/preview.jpg",
+      "playrax": ">=2.8",
+      "download": "dist/fjord-1.0.0.zip",
+      "sha256": "9ed4c1963afabf5deb7af66b204eda9831c6ddd136b5118200db551f253a404b",
+      "size": 33362
+    },
+    {
+      "id": "graphite",
+      "name": "Graphite",
+      "version": "1.0.0",
+      "kind": "launcher",
+      "summary": "A workshop tool. No colour but the games' own, rows close together, small square corners, and room for a long library.",
+      "description": "A workshop tool. No colour but the games' own, rows close together, small square corners, and room for a long library.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Dark",
+        "Compact",
+        "Neutral"
+      ],
+      "preview": "themes/graphite/preview.jpg",
+      "playrax": ">=2.8",
+      "download": "dist/graphite-1.0.0.zip",
+      "sha256": "8b569c178dcf0fdf1d4f90001f27fe408530afe9c9d7d4b66e455909e1742d7e",
+      "size": 758
+    },
+    {
+      "id": "paper",
+      "name": "Paper",
+      "version": "1.0.0",
+      "kind": "launcher",
+      "summary": "A printed page: warm paper, ink, one red. Headings in a serif, hairlines where other themes have boxes, and the game's picture set in the page like a plate.",
+      "description": "A printed page: warm paper, ink, one red. Headings in a serif, hairlines where other themes have boxes, and the game's picture set in the page like a plate.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Light",
+        "Serif",
+        "Quiet"
+      ],
+      "preview": "themes/paper/preview.jpg",
+      "playrax": ">=2.8",
+      "download": "dist/paper-1.0.0.zip",
+      "sha256": "47e1ba0f971140633fa56cf21467410bb5ccd8126e6a618f58ebb09dc93aff3b",
+      "size": 291359
+    },
+    {
+      "id": "phosphor",
+      "name": "Phosphor",
+      "version": "1.0.0",
+      "kind": "launcher",
+      "summary": "A green screen in a dark room. One typeface, every letter the same width, nothing round, and outlines instead of fills.",
+      "description": "A green screen in a dark room. One typeface, every letter the same width, nothing round, and outlines instead of fills.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Dark",
+        "Terminal",
+        "Monospace"
+      ],
+      "preview": "themes/phosphor/preview.jpg",
+      "playrax": ">=2.8",
+      "download": "dist/phosphor-1.0.0.zip",
+      "sha256": "6cc9aacff99f809d76d71b8aa199074ec1aac0e64462517e58192cfe6c3e4b58",
+      "size": 95253
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "version": "1.0.0",
+      "kind": "console",
+      "summary": "Every game a line on a green screen, and its cover drawn in the only colour the tube has.",
+      "description": "Every game a line on a green screen, and its cover drawn in the only colour the tube has.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Retro",
+        "List"
+      ],
+      "preview": "themes/terminal/preview.jpg",
+      "playrax": ">=2.8",
+      "download": "dist/terminal-1.0.0.zip",
+      "sha256": "3cdeb8b07e44166e1b6a3d66358045db9bb1591c5c5c7f04c9b58506695ec71a",
+      "size": 94888
+    }
+  ]
+}

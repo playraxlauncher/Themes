@@ -1,0 +1,77 @@
+{
+  "key": "fjord",
+  "kind": "launcher",
+  "name": "Fjord",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "Cold water and far mountains. The library floats over the view, corners are generous, and the button that matters runs from teal into blue.",
+  "tags": [
+    "Dark",
+    "Blue",
+    "Rounded"
+  ],
+  "playrax": ">=2.8",
+  "preview": "preview.jpg",
+  "dark": true,
+  "extends": "midnight",
+  "colors": {
+    "base": "#0c1722",
+    "surface": "rgba(20,38,54,0.72)",
+    "raised": "#132433",
+    "elevated": "#1b3144",
+    "input": "#0f1e2b",
+    "accent": "#3fb9c4",
+    "accent2": "#3d74e0",
+    "text": "#e6f1f6",
+    "text_muted": "#9ab3c2",
+    "text_faint": "#708b9b",
+    "border": "rgba(190,225,240,0.10)"
+  },
+  "metrics": {
+    "radius": 12,
+    "radius_small": 9,
+    "radius_large": 18,
+    "padding_x": 18,
+    "padding_y": 8,
+    "row_height": 38,
+    "hero_margin": 14,
+    "sidebar_margin": 14,
+    "sidebar_width": 310
+  },
+  "style": {
+    "sidebar": "floating",
+    "rows": "tint",
+    "buttons": "flat",
+    "primary": "gradient",
+    "tabs": "segments",
+    "hero": "framed",
+    "rule": "short"
+  },
+  "backdrop": {
+    "colors": [
+      "#12283a",
+      "#0d1a27",
+      "#0a131c"
+    ],
+    "angle": 90,
+    "image": "ridges.png",
+    "fit": "bottom",
+    "opacity": 0.9,
+    "glow": [
+      {
+        "color": "accent",
+        "x": 0.12,
+        "y": 0.0,
+        "size": 0.55,
+        "opacity": 0.16
+      },
+      {
+        "color": "accent2",
+        "x": 0.95,
+        "y": 0.1,
+        "size": 0.5,
+        "opacity": 0.14
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "key": "fern",
+  "kind": "launcher",
+  "name": "Fern",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "A field notebook: deep green, brass, and the contour lines of a map in the paper. The library is on the right-hand side.",
+  "tags": [
+    "Dark",
+    "Green",
+    "Serif"
+  ],
+  "playrax": ">=2.8",
+  "preview": "preview.jpg",
+  "dark": true,
+  "extends": "emerald",
+  "colors": {
+    "base": "#101a14",
+    "surface": "#13201a",
+    "raised": "#182821",
+    "elevated": "#20352b",
+    "input": "#0f1c15",
+    "accent": "#d6b166",
+    "accent2": "#a57b36",
+    "text": "#ece9da",
+    "text_muted": "#a9b5a4",
+    "text_faint": "#7f8f80",
+    "border": "rgba(214,177,102,0.16)",
+    "success": "#7cc48d"
+  },
+  "metrics": {
+    "radius": 5,
+    "radius_small": 4,
+    "radius_large": 8,
+    "padding_x": 16,
+    "row_height": 36,
+    "font_size_title": 18,
+    "letter_spacing": 0.3,
+    "icon_weight": 1.6
+  },
+  "style": {
+    "sidebar": "plain",
+    "side": "right",
+    "rows": "line",
+    "buttons": "soft",
+    "primary": "solid",
+    "tabs": "underline",
+    "hero": "full",
+    "headings": "plain",
+    "rule": "fade"
+  },
+  "backdrop": {
+    "colors": [
+      "#13211a",
+      "#0e1712"
+    ],
+    "angle": 90,
+    "image": "contours.png",
+    "fit": "cover",
+    "opacity": 0.55
+  },
+  "fonts": {
+    "display": [
+      "Noto Serif"
+    ],
+    "files": [
+      "NotoSerif-Medium.ttf",
+      "NotoSerif-Bold.ttf"
+    ]
+  }
+}

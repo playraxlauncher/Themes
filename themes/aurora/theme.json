@@ -1,0 +1,59 @@
+{
+  "key": "aurora",
+  "kind": "console",
+  "name": "Aurora",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "Northern lights over a quiet wall of covers. Every game has its name under it, for a library that has outgrown its pictures.",
+  "tags": [
+    "Calm",
+    "Grid"
+  ],
+  "playrax": ">=2.8",
+  "preview": "preview.jpg",
+  "layout": "grid",
+  "colors": {
+    "background": "#071019",
+    "text": "#eefaf7",
+    "text_muted": "#a9c9c9",
+    "text_faint": "#7fa3a5",
+    "accent": "#6ff0c0",
+    "accent2": "#7a6cf0",
+    "panel": "rgba(111,240,192,0.16)",
+    "shade": "#050c13"
+  },
+  "background": {
+    "art": "none",
+    "image": "aurora.jpg",
+    "fit": "cover",
+    "shade": [
+      0.35,
+      0.05,
+      0.25,
+      0.82
+    ]
+  },
+  "cards": {
+    "width": 168,
+    "gap": 36,
+    "radius": 20,
+    "grow": 1.1,
+    "dim": 0.12,
+    "outline": 3,
+    "glow": 0.6,
+    "shadow": 0.45,
+    "names": "all"
+  },
+  "header": {
+    "title": "Playrax",
+    "size": 20,
+    "note": false
+  },
+  "details": {
+    "size": 28,
+    "hints": "pills"
+  },
+  "motion": {
+    "time": 300
+  }
+}
