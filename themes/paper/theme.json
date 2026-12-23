@@ -1,0 +1,70 @@
+{
+  "key": "paper",
+  "kind": "launcher",
+  "name": "Paper",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "A printed page: warm paper, ink, one red. Headings in a serif, hairlines where other themes have boxes, and the game's picture set in the page like a plate.",
+  "tags": [
+    "Light",
+    "Serif",
+    "Quiet"
+  ],
+  "playrax": ">=2.8",
+  "preview": "preview.jpg",
+  "dark": false,
+  "extends": "daylight",
+  "colors": {
+    "base": "#f4efe6",
+    "surface": "#ebe4d7",
+    "raised": "#fbf8f2",
+    "elevated": "#e9e1d2",
+    "input": "#fcfaf5",
+    "accent": "#a83c26",
+    "accent2": "#7c2414",
+    "text": "#26211a",
+    "text_muted": "#5e5548",
+    "text_faint": "#7d7363",
+    "border": "rgba(38,33,26,0.16)",
+    "success": "#2f7a4b",
+    "warning": "#94610b",
+    "danger": "#b3261e"
+  },
+  "metrics": {
+    "radius": 2,
+    "radius_small": 2,
+    "radius_large": 3,
+    "padding_x": 16,
+    "row_height": 34,
+    "font_size_title": 18,
+    "letter_spacing": 0.2,
+    "icon_weight": 1.5,
+    "hero_margin": 22,
+    "hero_height": 520,
+    "scrollbar": 8
+  },
+  "style": {
+    "sidebar": "plain",
+    "rows": "line",
+    "buttons": "outline",
+    "primary": "solid",
+    "tabs": "underline",
+    "hero": "framed",
+    "headings": "plain",
+    "rule": "line"
+  },
+  "backdrop": {
+    "image": "grain.png",
+    "fit": "tile",
+    "opacity": 0.5
+  },
+  "fonts": {
+    "display": [
+      "Noto Serif Display"
+    ],
+    "files": [
+      "NotoSerifDisplay-Medium.ttf",
+      "NotoSerifDisplay-Bold.ttf"
+    ]
+  }
+}

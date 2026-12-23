@@ -1,0 +1,77 @@
+{
+  "key": "cartridge",
+  "kind": "console",
+  "name": "Cartridge",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "Four shades and forty-eight pixels: the whole library as it would have looked on a grey brick with two batteries too few.",
+  "tags": [
+    "Retro",
+    "Light",
+    "Grid"
+  ],
+  "playrax": ">=2.8",
+  "preview": "preview.jpg",
+  "dark": false,
+  "layout": "grid",
+  "colors": {
+    "background": "#c3cf9f",
+    "text": "#1c2b1a",
+    "text_muted": "#33472d",
+    "text_faint": "#465a3c",
+    "accent": "#1c2b1a",
+    "accent2": "#6f8a4c",
+    "panel": "rgba(28,43,26,0.16)",
+    "shade": "#c3cf9f",
+    "favorite": "#1c2b1a",
+    "running": "#1c2b1a"
+  },
+  "background": {
+    "art": "none",
+    "colors": [
+      "#ccd7a8",
+      "#b9c694"
+    ],
+    "angle": 90,
+    "shade": [],
+    "pattern": "grid",
+    "pattern_opacity": 0.05
+  },
+  "cards": {
+    "width": 196,
+    "ratio": 1.5,
+    "gap": 30,
+    "radius": 0,
+    "grow": 1.08,
+    "dim": 0.34,
+    "outline": 6,
+    "tint": [
+      "#18261a",
+      "#d3dfb0"
+    ],
+    "levels": 4,
+    "pixels": 48
+  },
+  "header": {
+    "title": "PLAYRAX",
+    "size": 20,
+    "note": false
+  },
+  "details": {
+    "size": 26,
+    "capitals": true,
+    "hints": "pills"
+  },
+  "motion": {
+    "time": 60
+  },
+  "fonts": {
+    "sans": [
+      "JetBrains Mono"
+    ],
+    "files": [
+      "JetBrainsMono-Regular.ttf",
+      "JetBrainsMono-Bold.ttf"
+    ]
+  }
+}

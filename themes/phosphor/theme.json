@@ -1,0 +1,82 @@
+{
+  "key": "phosphor",
+  "kind": "launcher",
+  "name": "Phosphor",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "A green screen in a dark room. One typeface, every letter the same width, nothing round, and outlines instead of fills.",
+  "tags": [
+    "Dark",
+    "Terminal",
+    "Monospace"
+  ],
+  "playrax": ">=2.8",
+  "preview": "preview.jpg",
+  "dark": true,
+  "extends": "amoled",
+  "colors": {
+    "base": "#050a07",
+    "surface": "#070e0a",
+    "raised": "#0a140e",
+    "elevated": "#0f1f15",
+    "input": "#060d09",
+    "accent": "#4df08a",
+    "accent2": "#1f9c52",
+    "text": "#c5f5d4",
+    "text_muted": "#7fb893",
+    "text_faint": "#5b8c6c",
+    "border": "rgba(77,240,138,0.20)",
+    "success": "#4df08a",
+    "warning": "#e8d44d",
+    "danger": "#ff6b5e"
+  },
+  "metrics": {
+    "radius": 0,
+    "radius_small": 0,
+    "radius_large": 0,
+    "padding_x": 14,
+    "row_height": 32,
+    "font_size": 9.5,
+    "font_size_small": 8,
+    "font_size_title": 14,
+    "letter_spacing": 1.6,
+    "icon_weight": 1.5,
+    "hero_margin": 16,
+    "scrollbar": 9
+  },
+  "style": {
+    "sidebar": "panel",
+    "rows": "outline",
+    "buttons": "outline",
+    "primary": "outline",
+    "tabs": "underline",
+    "hero": "framed",
+    "rule": "line"
+  },
+  "backdrop": {
+    "image": "scan.png",
+    "fit": "tile",
+    "opacity": 0.55,
+    "glow": [
+      {
+        "color": "accent",
+        "x": 0.6,
+        "y": 0.0,
+        "size": 0.7,
+        "opacity": 0.07
+      }
+    ]
+  },
+  "fonts": {
+    "sans": [
+      "JetBrains Mono"
+    ],
+    "mono": [
+      "JetBrains Mono"
+    ],
+    "files": [
+      "JetBrainsMono-Regular.ttf",
+      "JetBrainsMono-Bold.ttf"
+    ]
+  }
+}

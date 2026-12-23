@@ -1,0 +1,81 @@
+{
+  "key": "blossom",
+  "kind": "launcher",
+  "name": "Blossom",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "Spring, and everything round. Pale petals behind a floating library, pills for buttons, and a rose that turns violet where it matters.",
+  "tags": [
+    "Light",
+    "Pink",
+    "Soft"
+  ],
+  "playrax": ">=2.8",
+  "preview": "preview.jpg",
+  "dark": false,
+  "extends": "daylight",
+  "colors": {
+    "base": "#fdf1f4",
+    "surface": "rgba(255,255,255,0.74)",
+    "raised": "#fffafb",
+    "elevated": "#fbe4ea",
+    "input": "#ffffff",
+    "accent": "#cf3f6d",
+    "accent2": "#8a4fd0",
+    "text": "#3a1f2b",
+    "text_muted": "#73505f",
+    "text_faint": "#8f6c7b",
+    "border": "rgba(150,50,90,0.15)",
+    "success": "#23804f",
+    "warning": "#99600c",
+    "danger": "#c22f3a"
+  },
+  "metrics": {
+    "radius": 16,
+    "radius_small": 12,
+    "radius_large": 20,
+    "padding_x": 18,
+    "padding_y": 7,
+    "row_height": 38,
+    "hero_margin": 14,
+    "sidebar_margin": 14,
+    "sidebar_width": 306
+  },
+  "style": {
+    "sidebar": "floating",
+    "rows": "solid",
+    "buttons": "flat",
+    "primary": "gradient",
+    "tabs": "pills",
+    "hero": "framed",
+    "headings": "plain",
+    "rule": "short"
+  },
+  "backdrop": {
+    "colors": [
+      "#fdeaf0",
+      "#fdf3f4",
+      "#f5ecfb"
+    ],
+    "angle": 60,
+    "image": "petals.png",
+    "fit": "cover",
+    "opacity": 0.55,
+    "glow": [
+      {
+        "color": "accent",
+        "x": 0.0,
+        "y": 0.0,
+        "size": 0.5,
+        "opacity": 0.14
+      },
+      {
+        "color": "accent2",
+        "x": 1.0,
+        "y": 1.0,
+        "size": 0.55,
+        "opacity": 0.13
+      }
+    ]
+  }
+}

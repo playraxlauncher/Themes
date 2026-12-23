@@ -1,0 +1,135 @@
+# Writing a theme for the launcher
+
+A theme is a folder in `~/.config/playrax/themes` with a `theme.json` in it. It is read again every time the theme
+changes, so pick another one and yours again to see what you did. If colours are all you want, a single
+`forest.json` in that folder is enough.
+
+```
+forest/
+├── theme.json
+├── style.qss       a stylesheet of its own, if it needs one
+├── assets/         the pictures and fonts it ships
+└── layout.py       a whole window, if it goes that far
+```
+
+Say only what you change. `extends` names the built-in theme to start from: `obsidian`, `midnight`, `ember`, `emerald`,
+`rose`, `nord`, `amoled` or `daylight`.
+
+```json
+{
+  "key": "forest",
+  "name": "Forest",
+  "extends": "emerald",
+  "dark": true,
+  "colors": {"accent": "#5fa777"},
+  "metrics": {"radius": 3},
+  "style": {"rows": "line", "tabs": "underline"},
+  "backdrop": {"colors": ["#13211a", "#0e1712"], "angle": 90},
+  "fonts": {"display": ["Noto Serif"], "files": ["NotoSerif-Bold.ttf"]}
+}
+```
+
+## colors
+
+`#rrggbb`, or `rgba(r, g, b, a)`.
+
+| | |
+|---|---|
+| `base` | Behind everything |
+| `surface` | The library. With some `a` left out of it, the backdrop shows through |
+| `raised` | Dialogs and cards |
+| `elevated` | Menus and tooltips |
+| `input` | Text fields and lists |
+| `accent` | The one colour that is yours. People can choose another for your theme, and it stays with your theme |
+| `accent2` | The other end of a gradient. A darker accent if you leave it out |
+| `text`, `text_muted`, `text_faint` | Words, in the order they matter |
+| `border` | Hairlines |
+| `success`, `warning`, `danger` | What they say |
+
+Hover, pressed, and the colour of the words on your accent are worked out from these.
+
+## metrics
+
+Type is in points, the rest in pixels.
+
+| | | |
+|---|---|---|
+| `radius` · `radius_small` · `radius_large` | 7 · 5 · 10 | Corners: buttons and fields, rows, dialogs |
+| `border_width` | 1 | |
+| `padding_x` · `padding_y` · `control_height` | 14 · 7 · 18 | Inside a button, and the least it may be |
+| `row_height` | 36 | A game in the library |
+| `font_size` · `font_size_small` · `font_size_title` | 10 · 8 · 15 | |
+| `letter_spacing` | 1.2 | On the small captions |
+| `icon_weight` | 1.8 | The lines of the icons |
+| `scrollbar` | 10 | |
+| `hero_height` | 560 | A game's picture, at its tallest |
+| `sidebar_width` | 288 | Until somebody drags it |
+| `hero_margin` · `sidebar_margin` | 14 · 10 | Round a framed picture, and a floating library |
+
+## style
+
+Where there is a choice instead of a number. The first is what Playrax does by itself.
+
+| | |
+|---|---|
+| `sidebar` | `panel` · `floating`, a card with room round it · `plain`, no surface of its own |
+| `side` | `left` · `right` |
+| `rows` | What being chosen looks like in a list: `tint` · `solid` · `outline` · `line` |
+| `buttons` | `soft` · `outline` · `flat` · `raised` |
+| `primary` | The button that matters, and Play: `solid` · `gradient` · `outline` |
+| `tabs` | `pills` · `underline` · `segments` |
+| `hero` | `full` · `framed` |
+| `headings` | The small captions: `upper` · `plain` |
+| `rule` | The line under a heading: `fade` · `line` · `short` · `none` |
+
+## backdrop
+
+What is behind everything, instead of the flat `base`.
+
+| | |
+|---|---|
+| `colors`, `angle` | A gradient. 0 goes to the right, 90 goes down |
+| `glow` | Lights: `[{"color": "accent", "x": 0.1, "y": 0, "size": 0.6, "opacity": 0.2}]` |
+| `image` | A file in `assets/` |
+| `fit` | `cover`, `tile`, `top` or `bottom` |
+| `opacity` | The image's |
+
+Words are written straight on it, so keep it quiet. `base` should be close to what the backdrop looks like: contrast is
+measured against it.
+
+## fonts
+
+`sans`, `mono` and `display` – which is for headings – are lists of families, best first. `files` are fonts in
+`assets/`, loaded before they are asked for. Ship the licence next to them.
+
+## style.qss
+
+Added to the stylesheet Playrax makes, so it wins. It is
+[Qt Style Sheets](https://doc.qt.io/qt-6/stylesheet-reference.html), and `url(…)` is found in `assets/`.
+
+```css
+QPushButton[variant="primary"] { letter-spacing: 1px; }
+QLabel[role="section"]         { color: #5fa777; }
+```
+
+## Extensions
+
+They follow your theme without anybody doing anything: their pages, tabs, strips and dialogs are made of the same
+parts. Each is marked with whose it is, for a theme that wants to say something about one:
+
+```css
+QWidget[extension="achievements"] QLabel[role="title"] { color: #d6b166; }
+```
+
+An extension can say in its manifest that it keeps a look of its own. Then your theme leaves it alone.
+
+## layout.py
+
+Replaces the window outright, and is Python: `build(window, parent)` returns the widget to show. Only the theme in use
+has its layout loaded. The store tells people when a theme has one, because it runs like an extension does.
+[Replacing the layout](https://playrax.org/docs/layout.html) has the rest.
+
+## Before you show it to anybody
+
+Look at a dialog, a menu, a disabled button, a game with no picture, and an extension's page. Then
+`python3 tools/check_themes.py`, which measures whether it can be read.

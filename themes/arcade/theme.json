@@ -1,0 +1,70 @@
+{
+  "key": "arcade",
+  "kind": "console",
+  "name": "Arcade",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "A cabinet at midnight. The games turn in front of a neon horizon, and the chosen one lights up the floor.",
+  "tags": [
+    "Neon",
+    "Wheel"
+  ],
+  "playrax": ">=2.8",
+  "preview": "preview.jpg",
+  "layout": "wheel",
+  "colors": {
+    "background": "#0c0618",
+    "text": "#fff2fb",
+    "text_muted": "#d3b4dc",
+    "text_faint": "#a384b0",
+    "accent": "#ff3d9a",
+    "accent2": "#23d5f0",
+    "panel": "rgba(255,61,154,0.24)",
+    "shade": "#0a0414"
+  },
+  "background": {
+    "art": "none",
+    "image": "horizon.png",
+    "fit": "cover",
+    "opacity": 1.0,
+    "shade": [
+      0.45,
+      0.0,
+      0.12,
+      0.72
+    ],
+    "pattern": "scanlines",
+    "pattern_opacity": 0.12,
+    "vignette": 0.55
+  },
+  "cards": {
+    "width": 284,
+    "radius": 6,
+    "grow": 1.0,
+    "dim": 0.42,
+    "outline": 3,
+    "glow": 0.95,
+    "shadow": 0.6,
+    "reflect": 0.34
+  },
+  "header": {
+    "title": "PLAYRAX",
+    "size": 22,
+    "note": false
+  },
+  "details": {
+    "align": "center",
+    "size": 30,
+    "capitals": true,
+    "hints": "outline"
+  },
+  "fonts": {
+    "sans": [
+      "JetBrains Mono"
+    ],
+    "files": [
+      "JetBrainsMono-Regular.ttf",
+      "JetBrainsMono-Bold.ttf"
+    ]
+  }
+}

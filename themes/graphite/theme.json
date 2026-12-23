@@ -1,0 +1,56 @@
+{
+  "key": "graphite",
+  "kind": "launcher",
+  "name": "Graphite",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "A workshop tool. No colour but the games' own, rows close together, small square corners, and room for a long library.",
+  "tags": [
+    "Dark",
+    "Compact",
+    "Neutral"
+  ],
+  "playrax": ">=2.8",
+  "preview": "preview.jpg",
+  "dark": true,
+  "extends": "obsidian",
+  "colors": {
+    "base": "#161719",
+    "surface": "#1c1d20",
+    "raised": "#212326",
+    "elevated": "#2b2d31",
+    "input": "#191a1d",
+    "accent": "#d9dce1",
+    "accent2": "#9aa0a8",
+    "text": "#eceef0",
+    "text_muted": "#a3a7ad",
+    "text_faint": "#7c8087",
+    "border": "rgba(255,255,255,0.09)"
+  },
+  "metrics": {
+    "radius": 4,
+    "radius_small": 3,
+    "radius_large": 6,
+    "padding_x": 12,
+    "padding_y": 5,
+    "control_height": 17,
+    "row_height": 29,
+    "font_size": 9.5,
+    "font_size_title": 14,
+    "letter_spacing": 0.4,
+    "icon_weight": 1.6,
+    "scrollbar": 8,
+    "sidebar_width": 264,
+    "hero_height": 460
+  },
+  "style": {
+    "sidebar": "panel",
+    "rows": "tint",
+    "buttons": "raised",
+    "primary": "solid",
+    "tabs": "segments",
+    "hero": "full",
+    "headings": "plain",
+    "rule": "line"
+  }
+}
