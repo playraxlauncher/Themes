@@ -550,10 +550,10 @@
     {
       "id": "vapour",
       "name": "Vapour",
-      "version": "3.0.1",
+      "version": "4.0.0",
       "kind": "launcher",
-      "summary": "Steam's window: the big words along the top, the list down the side, shelves with what was played last in front, a bar along the foot, and a page for a game with its lettering on its picture and the bar with Play under it.",
-      "description": "Steam's window: the big words along the top, the list down the side, shelves with what was played last in front, a bar along the foot, and a page for a game with its lettering on its picture and the bar with Play under it.",
+      "summary": "Steam's window: what is new along the top, shelves under it, the list down the side in groups that fold, and a page for a game with Play, its links and what was written about it lately.",
+      "description": "Steam's window: what is new along the top, shelves under it, the list down the side in groups that fold, and a page for a game with Play, its links and what was written about it lately.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
@@ -563,11 +563,11 @@
         "Compact"
       ],
       "preview": "themes/vapour/preview.jpg",
-      "playrax": ">=2.11",
+      "playrax": ">=2.13",
       "code": true,
-      "download": "dist/vapour-3.0.1.zip",
-      "sha256": "75cf6d030b7f6018c747ed5720fc836b7587b73bdfde5dcf8c091f15c25e39ce",
-      "size": 7831
+      "download": "dist/vapour-4.0.0.zip",
+      "sha256": "b445b41db9a4ea81cc52f1d4e698cc4a039a3ba1bc3c77ff5f04e4e7524c4a01",
+      "size": 14130
     }
   ],
   "sources": []
