@@ -89,7 +89,7 @@
     {
       "id": "bigscreen",
       "name": "Big Screen",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "kind": "console",
       "summary": "Steam's Big Picture on a television or a Deck: what you played last in one row with a wide first one, the library in tabs under it, and the picture of the game out of focus behind.",
       "description": "Steam's Big Picture on a television or a Deck: what you played last in one row with a wide first one, the library in tabs under it, and the picture of the game out of focus behind.",
@@ -103,14 +103,14 @@
       ],
       "preview": "themes/bigscreen/preview.jpg",
       "playrax": ">=2.10",
-      "download": "dist/bigscreen-2.0.0.zip",
-      "sha256": "89f1fdfbc313b7bac0006062d417cd3db00ef78ae9cbf5426832da2105419e93",
+      "download": "dist/bigscreen-2.0.1.zip",
+      "sha256": "184647831e5c7e01e7ea08db372283fde29e139381c62461c86dfd6164834630",
       "size": 640
     },
     {
       "id": "blades",
       "name": "Blades",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "kind": "console",
       "summary": "The Xbox 360 as it first was: one page for each part of the library, sweeping past each other, with the edges of the others standing to the left and right. The game's box stands beside the list.",
       "description": "The Xbox 360 as it first was: one page for each part of the library, sweeping past each other, with the edges of the others standing to the left and right. The game's box stands beside the list.",
@@ -123,9 +123,9 @@
       ],
       "preview": "themes/blades/preview.jpg",
       "playrax": ">=2.10",
-      "download": "dist/blades-2.0.0.zip",
-      "sha256": "15e80e418b71e6ab113513efbeb6896cf48ad355792b2a2c93530be28711e155",
-      "size": 667
+      "download": "dist/blades-2.0.1.zip",
+      "sha256": "b9f9e7026ad6c04f365e81f45259d88854e615c1b5248da1bec959cb0e3e25f1",
+      "size": 668
     },
     {
       "id": "blossom",
@@ -172,7 +172,7 @@
     {
       "id": "channels",
       "name": "Channels",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "kind": "console",
       "summary": "The Wii Menu: twelve channels to a page, a curved shelf with a digital clock along the bottom, and snow on the channels with nothing on them. Press one and it fills the screen.",
       "description": "The Wii Menu: twelve channels to a page, a curved shelf with a digital clock along the bottom, and snow on the channels with nothing on them. Press one and it fills the screen.",
@@ -186,9 +186,9 @@
       ],
       "preview": "themes/channels/preview.jpg",
       "playrax": ">=2.10",
-      "download": "dist/channels-2.0.0.zip",
-      "sha256": "ee4add8cbcca4d429832db1b11f3856adccb48ed3b758fb5385b0ad8f43865a5",
-      "size": 661
+      "download": "dist/channels-2.0.1.zip",
+      "sha256": "fc9769362f058616aa8b1318b33479629e3b4d8f51f40ac2ccf0ac3b8f368562",
+      "size": 662
     },
     {
       "id": "cinema",
@@ -213,7 +213,7 @@
     {
       "id": "crossbar",
       "name": "Crossbar",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "kind": "console",
       "summary": "The PlayStation 3's screen: a ribbon of light with glitter in it, a row of icons to go through the library by, and a column of games. Stay on a game and its picture comes up behind it.",
       "description": "The PlayStation 3's screen: a ribbon of light with glitter in it, a row of icons to go through the library by, and a column of games. Stay on a game and its picture comes up behind it.",
@@ -227,14 +227,14 @@
       ],
       "preview": "themes/crossbar/preview.jpg",
       "playrax": ">=2.10",
-      "download": "dist/crossbar-2.0.0.zip",
-      "sha256": "3978d325ce0dd507590f5cd487bb6dd03aee3733e55fa2cb15b3fb288a9db280",
+      "download": "dist/crossbar-2.0.1.zip",
+      "sha256": "bb4403983564181fc276c47b7e44c5b76242b63fba23450242784b51d7e790cf",
       "size": 628
     },
     {
       "id": "dock",
       "name": "Dock",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "kind": "console",
       "summary": "The Nintendo Switch's home menu: big squares in one row on light grey, the name over the one you are on, round buttons under them, and a line along the foot.",
       "description": "The Nintendo Switch's home menu: big squares in one row on light grey, the name over the one you are on, round buttons under them, and a line along the foot.",
@@ -248,8 +248,8 @@
       ],
       "preview": "themes/dock/preview.jpg",
       "playrax": ">=2.10",
-      "download": "dist/dock-2.0.0.zip",
-      "sha256": "d5eb089050f4cd9e3a4b7d0f3cbdbfb4744392ed750d3300341b76bf9452b392",
+      "download": "dist/dock-2.0.1.zip",
+      "sha256": "0af3a8f06deb62afbe8e23987e62e4426de87ac8f9f956fa632f8ae49789a680",
       "size": 580
     },
     {
@@ -340,7 +340,7 @@
     {
       "id": "jade",
       "name": "Jade",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "kind": "console",
       "summary": "The Xbox Series home: a row of tiles with a larger first one, panes of glass under it, round buttons along the top, and green light moving behind it all.",
       "description": "The Xbox Series home: a row of tiles with a larger first one, panes of glass under it, round buttons along the top, and green light moving behind it all.",
@@ -353,14 +353,14 @@
       ],
       "preview": "themes/jade/preview.jpg",
       "playrax": ">=2.10",
-      "download": "dist/jade-2.0.0.zip",
-      "sha256": "df42501ee602340e5d5c9eca66dcf6b9d852f43b59b6e7e3b799db6fd85ece2e",
+      "download": "dist/jade-2.0.1.zip",
+      "sha256": "531ea5a7cee0b5891c92869e1b06b4d4b450291beea317a5741b84f521b2b04c",
       "size": 619
     },
     {
       "id": "lumen",
       "name": "Lumen",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "kind": "console",
       "summary": "The PlayStation 5's home screen: little rounded tiles along the top, and the game over all of the rest, slowly coming closer, with dust turning in the light.",
       "description": "The PlayStation 5's home screen: little rounded tiles along the top, and the game over all of the rest, slowly coming closer, with dust turning in the light.",
@@ -373,14 +373,14 @@
       ],
       "preview": "themes/lumen/preview.jpg",
       "playrax": ">=2.10",
-      "download": "dist/lumen-2.0.0.zip",
-      "sha256": "87d84216cf9dee38629d20b1121c4cfe336c1b7d288e6f1637ad67a463fad8ed",
-      "size": 614
+      "download": "dist/lumen-2.0.1.zip",
+      "sha256": "bed519040f0c30e99759d2dd2ee852d01503ae0c7b57efcf6adaa61baee5632f",
+      "size": 613
     },
     {
       "id": "monolith",
       "name": "Monolith",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "kind": "launcher",
       "summary": "The Epic Games Launcher of October 2026: places along the top, a wall of bare covers, collections as cards, a downloads page, and a game beside the list with its picture, Play and what is known about it.",
       "description": "The Epic Games Launcher of October 2026: places along the top, a wall of bare covers, collections as cards, a downloads page, and a game beside the list with its picture, Play and what is known about it.",
@@ -395,14 +395,14 @@
       "preview": "themes/monolith/preview.jpg",
       "playrax": ">=2.11",
       "code": true,
-      "download": "dist/monolith-3.0.0.zip",
-      "sha256": "ff7885e064bc88de5fa11bec9e8a06f87b291b3872ad3ca4ee709a725a0fef5a",
-      "size": 9176
+      "download": "dist/monolith-3.0.1.zip",
+      "sha256": "b94708353c748fd95bedecc61683b9a281ccabba362c8067fda9752f6d9f7e97",
+      "size": 9185
     },
     {
       "id": "nebula",
       "name": "Nebula",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "kind": "launcher",
       "summary": "GOG Galaxy's window: a see-through column of views and bookmarks, covers shoulder to shoulder with a slider for their size, what was played recently by day, and a page for each game with its cover, its facts on glass and its picture fading into the window.",
       "description": "GOG Galaxy's window: a see-through column of views and bookmarks, covers shoulder to shoulder with a slider for their size, what was played recently by day, and a page for each game with its cover, its facts on glass and its picture fading into the window.",
@@ -417,9 +417,9 @@
       "preview": "themes/nebula/preview.jpg",
       "playrax": ">=2.11",
       "code": true,
-      "download": "dist/nebula-3.0.0.zip",
-      "sha256": "bc7422e3c262ee9c8874a213b7d19194f037d6b59eebbc89473878696b41cec9",
-      "size": 20025
+      "download": "dist/nebula-3.0.1.zip",
+      "sha256": "4bb594f16f5d33c0ee32d2b5337a5011c52395ff2bfa31f0595c01176515705c",
+      "size": 20041
     },
     {
       "id": "otter",
@@ -508,7 +508,7 @@
     {
       "id": "undertow",
       "name": "Undertow",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "kind": "console",
       "summary": "The PlayStation 4's home screen: square tiles over deep blue water, with currents and light drifting through it. The chosen one swells and has a bar to start it.",
       "description": "The PlayStation 4's home screen: square tiles over deep blue water, with currents and light drifting through it. The chosen one swells and has a bar to start it.",
@@ -521,14 +521,14 @@
       ],
       "preview": "themes/undertow/preview.jpg",
       "playrax": ">=2.10",
-      "download": "dist/undertow-2.0.0.zip",
-      "sha256": "9e5eae6110876e2ebf8e420298a79076dc71ca91165fc676027f3627e3122556",
-      "size": 644
+      "download": "dist/undertow-2.0.1.zip",
+      "sha256": "d0e85baf90653a0a6a01c1bcbeb42f06623359e58612d2fd0da90ea21a29e541",
+      "size": 645
     },
     {
       "id": "valhalla",
       "name": "Valhalla",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "kind": "launcher",
       "summary": "Heroic's window: places down the side, categories and filters over the covers, letters to jump by, a bar with settings and play under each cover, and two panels for a game.",
       "description": "Heroic's window: places down the side, categories and filters over the covers, letters to jump by, a bar with settings and play under each cover, and two panels for a game.",
@@ -543,14 +543,14 @@
       "preview": "themes/valhalla/preview.jpg",
       "playrax": ">=2.11",
       "code": true,
-      "download": "dist/valhalla-3.0.0.zip",
-      "sha256": "81e77fbf7dfeca9ff9d24341dc136dbd029083ebdb1112c7f50990d44d4e55eb",
-      "size": 8325
+      "download": "dist/valhalla-3.0.1.zip",
+      "sha256": "de3794596d05f94163f3d497abffc7356f8fea1ce7c5c2415808c7b92d8a8504",
+      "size": 8396
     },
     {
       "id": "vapour",
       "name": "Vapour",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "kind": "launcher",
       "summary": "Steam's window: the big words along the top, the list down the side, shelves with what was played last in front, a bar along the foot, and a page for a game with its lettering on its picture and the bar with Play under it.",
       "description": "Steam's window: the big words along the top, the list down the side, shelves with what was played last in front, a bar along the foot, and a page for a game with its lettering on its picture and the bar with Play under it.",
@@ -565,9 +565,9 @@
       "preview": "themes/vapour/preview.jpg",
       "playrax": ">=2.11",
       "code": true,
-      "download": "dist/vapour-3.0.0.zip",
-      "sha256": "10eecbd8b480d7336e15a30a3d92db0991550f6a747b611fed847bba345721cc",
-      "size": 7727
+      "download": "dist/vapour-3.0.1.zip",
+      "sha256": "75cf6d030b7f6018c747ed5720fc836b7587b73bdfde5dcf8c091f15c25e39ce",
+      "size": 7831
     }
   ],
   "sources": []

@@ -235,7 +235,7 @@ class GamePage(QWidget):
 
     def __init__(self, h):
         super().__init__()
-        self.h, self.sizes = h, {}
+        self.h, self.sizes, self.high = h, {}, {}
         self.page = Canvas(h, self.paint, back=self.behind)
         column((self.page, 1), parent=self)
 
@@ -339,10 +339,14 @@ class GamePage(QWidget):
             p.fillRect(QRectF(at, y + 12, max(0.0, x + wide - at), 1), QColor(255, 255, 255, 26))
         caption(24, y, text, tr("gui_about_this_game"))
         box = QRectF(24, y + 34, text, 0)
-        words = description(game) or tr("gui_no_data")
-        high = c.para(QRectF(44, y + 52, text - 40, 0), words, 14.5, "#00000000", spacing=1.6)
+        words = None if description(game) else tr("gui_no_data")
+        high = self.high.get(game.id, 60.0)              # as tall as it was the last time it was painted
         panel(p, QRectF(box.left(), box.top(), text, high + 36), QColor(255, 255, 255, 14), 3)
-        c.para(QRectF(44, y + 52, text - 40, 0), words, 14.5, INK, spacing=1.6)
+        now = c.prose(QRectF(44, y + 52, text - 40, 0), 14.5, INK, link="#66c0f4", heading="#ffffff", spacing=1.6, words=words)
+        if now != high:
+            self.high = {game.id: now}
+            high = now
+            c.viewport().update()
         foot = box.top() + high + 60
         x, y = (24 + text + 28, y) if two else (24, foot)
         caption(x, y, side, tr("gui_details_word"))

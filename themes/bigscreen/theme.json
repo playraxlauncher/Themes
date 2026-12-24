@@ -2,7 +2,7 @@
   "key": "bigscreen",
   "kind": "console",
   "name": "Big Screen",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": "Playrax",
   "description": "Steam's Big Picture on a television or a Deck: what you played last in one row with a wide first one, the library in tabs under it, and the picture of the game out of focus behind.",
   "tags": [

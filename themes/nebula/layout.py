@@ -274,7 +274,7 @@ class Nebula(Painted):
         side = 330.0 if two else wide
         text = wide - side - 48 if two else wide
         write(p, QRectF(left, y, text, 26), tr("gui_about_this_game"), 18, INK, bold=300)
-        foot = y + 38 + c.para(QRectF(left, y + 38, text, 0), description(game) or tr("gui_no_data"), 14.5, "#d8d0e4", spacing=1.6)
+        foot = y + 38 + c.prose(QRectF(left, y + 38, text, 0), 14.5, "#d8d0e4", link=PINK, heading=INK, spacing=1.6, words=None if description(game) else tr("gui_no_data"))
         x, y = (left + text + 48, y) if two else (left, foot + 30)
         rows = [(tr("gui_platform_label"), "Windows" if game.platform == "windows" else "Linux"), (tr("gui_library_label"), "Steam" if game.is_steam else "Playrax"),
                 *((tr(k), ", ".join(known.get(n, []))) for n, k in (("developers", "gui_developer"), ("publishers", "gui_publisher"), ("genres", "gui_genres"),

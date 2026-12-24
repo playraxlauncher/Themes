@@ -169,6 +169,7 @@ What else there is, since Playrax 2.11:
 * `Canvas(host, paint)` is a page that is one painting, for a game's page mostly: `host.set_game_page(canvas)`. In `paint(c)`
   use `c.picture(box, "hero")`, `c.para(box, words, 14, "#fff")` and `c.hot(box, run)` for what can be pressed, and return
   how tall it came out. `c.words`, `c.mode` and `c.share` are what the game's button says.
+* `c.prose(box, 14, "#fff", link="#6cf")` writes the game's description, with its headings and with links that can be pressed.
 * `host.menu(button, [Row("Name", run, on=True), None, ...])` opens a menu. Set `host.menu_look = MenuLook(...)` once and
   all of them look like your window.
 * `host.filter_menu(button)` is every filter Playrax has, extensions' included. `host.filters()` gives them to you to draw,
