@@ -2,7 +2,7 @@
   "key": "frostgate",
   "kind": "launcher",
   "name": "Frostgate",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": "Playrax",
   "description": "Battle.net's window: big words along the top, a strip with a picture for every game, and the chosen one's art over all of the rest, with a wide blue button at the foot of it.",
   "tags": [

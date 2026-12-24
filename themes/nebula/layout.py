@@ -1,7 +1,7 @@
 """GOG Galaxy's window: a see-through column of views and bookmarks, a large heading, and covers shoulder to shoulder."""
 
 from PySide6.QtCore import QPointF, QRectF, Qt
-from PySide6.QtGui import QColor, QLinearGradient, QPainter
+from PySide6.QtGui import QColor, QLinearGradient
 from PySide6.QtWidgets import QSlider, QWidget
 
 from playrax.api import theme
@@ -16,9 +16,9 @@ def build(window, parent):
     return Nebula(host(window), parent)
 
 
-class Nebula(QWidget):
+class Nebula(Painted):
     def __init__(self, h, parent):
-        super().__init__(parent)
+        super().__init__(lambda p, _r: theme.paint_backdrop(p, self), parent)
         self.h, self.view, self.size = h, "all", 168
         self.wall = Covers(h, card=self.card, heading=self.heading, margins=(32, 4, 32, 30))
         self.wall.opened.connect(h.open_game)
@@ -34,9 +34,6 @@ class Nebula(QWidget):
         h.on_games(self.fill, until=self)
         h.on("page_changed", lambda _key: self.redraw(), until=self)
         self.fill()
-
-    def paintEvent(self, _):
-        theme.paint_backdrop(QPainter(self), self)
 
     def redraw(self) -> None:
         for child in self.findChildren(Press):

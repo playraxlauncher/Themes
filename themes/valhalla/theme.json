@@ -2,7 +2,7 @@
   "key": "valhalla",
   "kind": "launcher",
   "name": "Valhalla",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": "Playrax",
   "description": "The Heroic Games Launcher's window: places down the side, a wide search box, covers with their buttons under them, and a page for a game with its cover fading into it.",
   "tags": [

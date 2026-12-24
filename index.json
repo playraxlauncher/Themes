@@ -297,7 +297,7 @@
     {
       "id": "frostgate",
       "name": "Frostgate",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "kind": "launcher",
       "summary": "Battle.net's window: big words along the top, a strip with a picture for every game, and the chosen one's art over all of the rest, with a wide blue button at the foot of it.",
       "description": "Battle.net's window: big words along the top, a strip with a picture for every game, and the chosen one's art over all of the rest, with a wide blue button at the foot of it.",
@@ -312,9 +312,9 @@
       "preview": "themes/frostgate/preview.jpg",
       "playrax": ">=2.10",
       "code": true,
-      "download": "dist/frostgate-2.0.0.zip",
-      "sha256": "07c2b86a9f61b450d4e38ecdf09c08adc7169ff842a6236c0753d05a9054a639",
-      "size": 5868
+      "download": "dist/frostgate-2.0.1.zip",
+      "sha256": "8d26449d565fcee943a7d053380b6db14846a93d97917403d15963989f69aab0",
+      "size": 5808
     },
     {
       "id": "graphite",
@@ -402,7 +402,7 @@
     {
       "id": "nebula",
       "name": "Nebula",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "kind": "launcher",
       "summary": "GOG Galaxy's window: a see-through column of views and collections, a large thin heading, covers side by side that you make larger or smaller, and violet light behind it.",
       "description": "GOG Galaxy's window: a see-through column of views and collections, a large thin heading, covers side by side that you make larger or smaller, and violet light behind it.",
@@ -417,9 +417,9 @@
       "preview": "themes/nebula/preview.jpg",
       "playrax": ">=2.10",
       "code": true,
-      "download": "dist/nebula-2.0.0.zip",
-      "sha256": "71d0ebc88ac5063a74761c6be4999f685461437ae2f45b3b042b956aa246e684",
-      "size": 17034
+      "download": "dist/nebula-2.0.1.zip",
+      "sha256": "a25de9fe4305d0d3d8d3531ccc7b5c8ed6eadafe0891ce68ab6d0ccf41e0f0b0",
+      "size": 17020
     },
     {
       "id": "otter",
@@ -528,7 +528,7 @@
     {
       "id": "valhalla",
       "name": "Valhalla",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "kind": "launcher",
       "summary": "The Heroic Games Launcher's window: places down the side, a wide search box, covers with their buttons under them, and a page for a game with its cover fading into it.",
       "description": "The Heroic Games Launcher's window: places down the side, a wide search box, covers with their buttons under them, and a page for a game with its cover fading into it.",
@@ -543,9 +543,9 @@
       "preview": "themes/valhalla/preview.jpg",
       "playrax": ">=2.10",
       "code": true,
-      "download": "dist/valhalla-2.0.0.zip",
-      "sha256": "e5fe6436194fc5e78523c0b93d46df7cd3771eb5c2cf639836da8077076d6482",
-      "size": 6655
+      "download": "dist/valhalla-2.0.1.zip",
+      "sha256": "d2b5cb970915c970e7494988075ae55d957a2f4e4bd72dbdbd5ee9706ba8fb66",
+      "size": 6611
     },
     {
       "id": "vapour",

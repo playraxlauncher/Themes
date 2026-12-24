@@ -1,7 +1,7 @@
 """Battle.net's window: big words along the top, a strip with a picture for every game, and the chosen one's art over all of the rest."""
 
 from PySide6.QtCore import QPointF, QRectF, Qt
-from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPen
+from PySide6.QtGui import QColor, QLinearGradient, QPen
 from PySide6.QtWidgets import QWidget
 
 from playrax.api.layout import (MIDDLE, Covers, Go, Look, Painted, Press, Search, Section, across, breadth, clear, column, description, details, host,
@@ -136,11 +136,11 @@ class Frostgate(QWidget):
             panel(p, QRectF(box.left(), box.top(), box.width(), box.height() + foot.height()), QColor(0, 0, 0, 0), 6, QColor(20, 142, 255, round(255 * c.near)), 2)
 
 
-class GamePage(QWidget):
+class GamePage(Painted):
     """The art behind everything, the game's own lettering and what belongs to it on the left, and cards on the right."""
 
     def __init__(self, h):
-        super().__init__()
+        super().__init__(self.paint_page)
         self.h, self.game, self.art, self.logo = h, None, None, None
         self.go = Go(h, self.paint_go, width=236, height=60)
 
@@ -200,11 +200,7 @@ class GamePage(QWidget):
         super().resizeEvent(e)
         self.fetch()
 
-    def paintEvent(self, _):
-        p = QPainter(self)
-        p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
-        p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        r = QRectF(self.rect())
+    def paint_page(self, p, r) -> None:
         p.fillRect(r, QColor(BACK))
         if self.art is not None and not self.art.isNull():
             size = self.art.deviceIndependentSize()

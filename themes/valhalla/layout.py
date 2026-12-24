@@ -199,11 +199,11 @@ class Valhalla(QWidget):
             self.h.open("properties", game)
 
 
-class GamePage(QWidget):
+class GamePage(Painted):
     """The cover fading out to the left, and everything there is to say and do to the right."""
 
     def __init__(self, h):
-        super().__init__()
+        super().__init__(self.paint_page)
         self.h, self.game, self.picture = h, None, None
         self.about = QLabel()
         self.about.setWordWrap(True)
@@ -273,11 +273,7 @@ class GamePage(QWidget):
         super().resizeEvent(e)
         self.fetch()
 
-    def paintEvent(self, _):
-        from PySide6.QtGui import QPainter
-        p = QPainter(self)
-        p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
-        r = QRectF(self.rect())
+    def paint_page(self, p, r) -> None:
         p.fillRect(r, QColor(BACK))
         if self.picture is not None and not self.picture.isNull():
             size = self.picture.deviceIndependentSize()
