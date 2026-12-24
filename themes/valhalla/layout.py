@@ -1,15 +1,16 @@
-"""Heroic's window: places down the side, a search and the covers with their buttons under them, and a page of its own for a game."""
+"""Heroic's window: places down the side, categories and filters over the covers, letters to jump by, and two panels for a game."""
 
-from PySide6.QtCore import QPointF, QRectF, Qt
-from PySide6.QtGui import QColor, QLinearGradient
-from PySide6.QtWidgets import QLabel, QScrollArea, QWidget
+from PySide6.QtCore import QPointF, QRectF
+from PySide6.QtGui import QColor, QCursor, QLinearGradient
+from PySide6.QtWidgets import QWidget
 
-from playrax.api.layout import (MIDDLE, Covers, Go, Look, Painted, Press, Search, Section, across, breadth, clear, column, description, details, host,
-                                last_played, panel, played, release_year, row, sign, tr, write)
+from playrax.api.layout import (MIDDLE, RIGHT, Canvas, Covers, Look, MenuLook, Painted, Press, Row, Search, Section, across, brand, breadth, column,
+                                description, details, host, last_played, panel, played, recently, release_year, row, sign, size_on_disk, tr, write)
 
-BACK, SIDE, FIELD, LINE = "#0a1012", "#151c1f", "#1a2326", "#2a3639"
-INK, SOFT, CYAN, GREEN, LILAC = "#f3f7f8", "#a6acad", "#39d9f9", "#12d18e", "#b39cf5"
-ORDER = {"name": "sort_name", "recent": "sort_recent", "playtime": "sort_playtime"}
+BACK, SIDE, FIELD, DIM = "#070a0b", "#161c1e", "#272f31", "#51595a"
+INK, PALE, SOFT, CYAN, GREEN, LILAC = "#caf3fd", "#d1e4e9", "#a8aeaf", "#1de8f5", "#0ce396", "#bfb3ff"
+MENU = MenuLook(back=SIDE, line="#3a4547", ink="#a5edfd", soft=SOFT, hover=FIELD, accent=CYAN, on_accent=BACK, radius=4, round_rows=3, row=32, size=14, tick="box")
+LETTERS = [*"ABCDEFGHIJKLMNOPQRSTUVWXYZ", "#"]
 
 
 def build(window, parent):
@@ -19,9 +20,9 @@ def build(window, parent):
 class Valhalla(QWidget):
     def __init__(self, h, parent):
         super().__init__(parent)
-        self.h = h
-        self.big = True
-        self.wall = Covers(h, card=self.card, margins=(20, 6, 20, 24), back=lambda p, r: p.fillRect(r, QColor(BACK)))
+        self.h, self.loved, self.letter, self.list_ = h, False, "", False
+        h.menu_look = MENU
+        self.wall = Covers(h, card=self.card, heading=self.heading, margins=(16, 8, 16, 24), back=lambda p, r: p.fillRect(r, QColor(BACK)))
         self.wall.opened.connect(h.open_game)
         self.wall.started.connect(h.play)
         self.wall.asked.connect(h.game_menu)
@@ -32,300 +33,379 @@ class Valhalla(QWidget):
         h.set_game_page(GamePage(h))
         row((self.side(), 0), (h.page_area, 1), parent=self)
         h.on_games(self.fill, until=self)
-        h.on("page_changed", lambda _key: [b.update() for b in self.findChildren(Press)], until=self)
+        h.on("page_changed", lambda _key: self.redraw(), until=self)
+        h.app.notices.changed.connect(self.redraw_)
         self.fill()
+
+    def redraw(self) -> None:
+        for child in self.findChildren(Press):
+            child.update()
+
+    def redraw_(self, *_args) -> None:
+        self.redraw()
 
     # ── down the side ──
     def side(self) -> QWidget:
         h = self.h
-        box = Painted(lambda p, r: p.fillRect(r, QColor(SIDE)), width=216)
+        box = Painted(lambda p, r: p.fillRect(r, QColor(SIDE)), width=240)
 
-        def place(icon, words, run, on=None):
+        def place(icon, words, run, on=None, note=lambda: ""):
             def paint(p, r, b):
                 if b.on:
-                    p.fillRect(r, QColor("#0a1012"))
-                    p.fillRect(QRectF(0, 0, 3, r.height()), QColor(CYAN))
-                ink = CYAN if b.on else INK if b.near else SOFT
-                sign(p, icon, QPointF(26, r.center().y()), 18, ink, 1.9)
-                write(p, r.adjusted(48, 0, -8, 0), words, 14, ink, bold=600 if b.on else 500)
-            return Press(paint, run, height=33, on=on)
+                    p.fillRect(r, QColor(BACK))
+                ink = "#a5edfd" if b.on or b.near else PALE
+                sign(p, icon, QPointF(28, r.center().y()), 18, ink, 2.1)
+                write(p, r.adjusted(50, 0, -50, 0), words, 15.5, ink)
+                if note():
+                    write(p, r.adjusted(0, 0, -16, 0), note(), 13, CYAN, bold=600, align=RIGHT)
+            return Press(paint, run, height=35, on=on)
 
-        def rule():
-            return Painted(lambda p, r: p.fillRect(QRectF(14, 6, r.width() - 28, 1), QColor(LINE)), height=13)
+        def line():
+            return Painted(lambda p, r: p.fillRect(QRectF(8, r.center().y(), r.width() - 16, 1), QColor(FIELD)), height=10)
 
-        def mark(p, r):
-            m = QPointF(r.center().x(), r.center().y() + 4)
-            panel(p, QRectF(m.x() - 21, m.y() - 21, 42, 42), across(QRectF(m.x() - 21, 0, 42, 1), "#39d9f9", "#2d78f0"), 12)
-            sign(p, "gamepad", m, 25, "#07131a", 2.2)
+        def busy():
+            work = h.app.notices.work()
+            return f"{work[0].percent}%" if work and work[0].total > 0 else "…" if work else ""
         entries = {name: (icon, words, run) for name, icon, words, run in h.entries()}
-        have = lambda name, icon=None: [place(icon or entries[name][0], *entries[name][1:])] if name in entries else []      # noqa: E731
-        parts = [Painted(mark, height=74),
-                 place("gamepad", tr("gui_library_label"), h.show_home, lambda: h.looking_at in ("home", "game", "details")),
-                 *have("store", "bag"), rule(), place("gear", tr("gui_settings"), entries["settings"][2]),
-                 place("wine", tr("settings_proton"), lambda: h.open("settings", "runners")),
-                 place("palette", tr("themes_title"), lambda: h.open("theme_store")), *have("console"), *have("add"), *have("logs")]
-        others = h.extension_entries()
-        if others:
-            parts += [rule(), *(place(icon, words, run, (lambda n=name: h.looking_at == n[5:]) if name.startswith("page:") else None)
-                                for name, icon, words, run in others)]
+        have = lambda name: [place(*entries[name])] if name in entries else []            # noqa: E731
+        downloads = place("disk", tr("gui_downloads_word"), None, note=busy)
+        downloads.clicked.connect(lambda _=False: h.app.window.notices.toggle())
+        from playrax import __version__
 
         def foot(p, r):
-            write(p, r.adjusted(16, 0, 0, 0), "Playrax", 12, SOFT)
-            write(p, r.adjusted(16 + breadth("Playrax ", 12), 0, 0, 0), h.version, 12, INK, bold=True)
-        column(*parts, None, Painted(foot, height=40), parent=box)
+            write(p, QRectF(13, 0, 200, r.height()), "Playrax", 12.5, SOFT)
+            write(p, QRectF(13 + breadth("Playrax", 12.5) + 6, 0, 120, r.height()), __version__, 12.5, PALE, bold=600)
+        column(Painted(lambda p, r: brand(p, QRectF(r.center().x() - 23, 18, 46, 46), CYAN), height=76),
+               place("gamepad", tr("gui_library_label"), self.library, lambda: h.looking_at in ("home", "game", "details")), *have("store"),
+               place("palette", tr("themes_title"), lambda: h.open("theme_store")),
+               *(place(icon, words, run, (lambda n=name: h.looking_at == n[5:]) if name.startswith("page:") else None) for name, icon, words, run in h.extension_entries()),
+               line(), place("sliders", tr("gui_settings"), entries["settings"][2]), *have("console"), downloads,
+               place("wine", tr("settings_proton"), lambda: h.open("settings", "runners")), line(), *have("logs"),
+               place("power", tr("tray_quit"), h.app.request_quit), None, Painted(foot, height=22), 14, parent=box)
         return box
+
+    def library(self) -> None:
+        self.h.show_home()
 
     # ── over the covers ──
     def header(self) -> QWidget:
         h = self.h
-        bar = Painted(lambda p, r: p.fillRect(r, QColor(BACK)), height=118)
-        search = Search(h, f"QLineEdit{{background:{FIELD};border:1px solid transparent;border-radius:8px;color:{INK};padding:0 12px 0 44px;font-size:14px;"
-                           f"min-height:40px;}}QLineEdit:focus{{border-color:{CYAN};}}", words=tr("gui_search_placeholder"), icon_at=16, icon_size=16)
-        search.setMaximumWidth(520)
+        search = Search(h, f"QLineEdit{{background:{SIDE};border:1px solid {SIDE};border-radius:16px;color:#a5edfd;padding:0 16px 0 54px;font-size:15.5px;min-height:42px;}}"
+                           f"QLineEdit:focus{{border-color:{CYAN};}}", icon_at=20, icon_size=18)
+        search.setMaximumWidth(700)
 
-        def split(words, run):
-            wide = round(breadth(words, 13, 600)) + 74
-
+        def split(words, opened):
             def paint(p, r, b):
-                panel(p, r, QColor("#243034" if b.near else FIELD), 8)
-                write(p, QRectF(0, 0, r.width() - 34, r.height()), words, 13, INK, bold=600, align=MIDDLE)
-                p.fillRect(QRectF(r.right() - 34, 9, 1, r.height() - 18), QColor(LINE))
-                sign(p, "chevron_down", QPointF(r.right() - 17, r.center().y()), 13, INK, 2.4)
-            button = Press(paint, None, width=wide, height=40)
-            button.clicked.connect(lambda _=False: run(button))
+                panel(p, r, QColor("#323c3f" if b.near else FIELD), 4)
+                write(p, r.adjusted(0, 0, -40, 0), words, 15.5, "#a5edfd", align=MIDDLE)
+                p.fillRect(QRectF(r.right() - 41, 7, 1, r.height() - 14), QColor(DIM))
+                sign(p, "chevron_down", QPointF(r.right() - 20, r.center().y()), 14, "#a5edfd", 2.6)
+            button = Press(paint, None, width=round(breadth(words, 15.5)) + 82, height=40)
+            button.clicked.connect(lambda _=False: opened(button))
             return button
 
-        def groups(button):
-            found = h.collections()
-            h.menu(button, [(tr("gui_all_games"), lambda: self.only(None)), *((name, lambda name=name: self.only(name)) for name in found)] +
-                   ([] if found else [(tr("collections_empty"), lambda: None)]))
-        self.group = None
+        def shelves(button):
+            rows = next((rows for title, rows in h.filters() if title == tr("gui_collections")), [])
+            h.menu(button, [*(rows or [Row(tr("collections_empty"), heading=True)]), None, Row(tr("menu_new_collection"), lambda: h.open("new_collection"), icon="plus")], width=230)
 
-        def count(p, r):
-            words = self.group if self.group not in (None, "*") else tr("gui_favorites" if self.group else "gui_all_games")
-            x = write(p, r, words, 16, INK, bold=600) + 12
-            number = str(sum(len(s.games) for s in self.wall.sections))
-            chip = QRectF(x, r.center().y() - 12, breadth(number, 13, 600) + 20, 24)
-            panel(p, chip, QColor("#26343a"), 6)
-            write(p, chip, number, 13, INK, bold=600, align=MIDDLE)
-        self.count = Painted(count, height=36)
+        def title(p, r):
+            words = tr("gui_all_games")
+            x = write(p, r, words, 19, INK, bold=500) + 13
+            count = str(len(h.visible()))
+            chip = QRectF(x, r.center().y() - 17, breadth(count, 15.5) + 16, 34)
+            panel(p, chip, QColor(FIELD), 4)
+            write(p, chip, count, 15.5, INK, align=MIDDLE)
+        self.title = Painted(title, height=40)
+        self.title.setFixedWidth(round(breadth(tr("gui_all_games"), 19, 500)) + 66)
+        entries = {name: (words, run) for name, _icon, words, run in h.entries()}
 
-        def pill(p, r, b):
-            panel(p, r, across(r, "#5fe9ff" if b.near else "#39d9f9", "#8fb4ff"), r.height() / 2)
-            write(p, r, tr("gui_add_game").upper(), 12, "#07131a", bold=700, align=MIDDLE)
-        entries = {name: run for name, _icon, _words, run in h.entries()}
+        def add(p, r, b):
+            panel(p, r, across(r, "#8bffff" if b.near else "#86b6ff", "#18dfec"), r.height() / 2)
+            write(p, r, entries["add"][0].upper(), 14, BACK, bold=500, align=MIDDLE)
 
-        def tool(name, tip, run, on=None):
-            return Press(lambda p, r, b: sign(p, name, r.center(), 18, CYAN if b.near or b.on else INK, 1.9), run, width=36, height=34, tip=tip, on=on)
-        order = tool("sort", tr("sort_title"), None)
-        order.clicked.connect(lambda _=False: h.menu(order, [(("✓  " if h.sort == k else "     ") + tr(w), lambda k=k: h.set_sort(k)) for k, w in ORDER.items()]))
-        first = row(20, (search, 3), (Painted(lambda *_: None), 1), split(tr("gui_collections"), groups), 10, split(tr("gui_filter_word"), lambda _b: h.toggle_filters()), 12)
-        h.dock_notices(first)
-        first.addSpacing(18)
-        add = [Press(pill, entries["add"], width=round(breadth(tr("gui_add_game").upper(), 12, 700)) + 34, height=30)] if "add" in entries else []
-        second = row(20, self.count, *add, None, tool("grid", tr("gui_size_word"), self.resize_cards), order,
-                     tool("star", tr("filter_favorites_only"), lambda: self.only("*"), lambda: self.group == "*"), tool("refresh", tr("library_refresh_button"), h.app.look_again), 14)
-        column(16, first, 10, second, 6, parent=bar)
+        def tool(icon, tip, run, on=lambda: False):
+            def paint(p, r, b):
+                sign(p, icon, r.center(), 19, CYAN if on() else "#a5edfd" if b.near else SOFT, 2.1)
+            button = Press(paint, None, width=50, height=36, tip=tip)
+            button.clicked.connect(lambda _=False: run(button))
+            return button
+        first = row(16, (search, 1), None, split(tr("gui_collections"), shelves), 16, split(tr("gui_filter_word"), lambda b: h.filter_menu(b, sort=False)), 16)
+        second = row(16, self.title, 14)
+        if "add" in entries:
+            second.addWidget(Press(add, entries["add"][1], width=round(breadth(entries["add"][0].upper(), 14, 500)) + 34, height=35))
+        second.addStretch(1)
+        for one in (tool("sort", tr("sort_title"), lambda b: h.menu(b, h.order_rows())), tool("star", tr("gui_favorites"), lambda _b: self.love(), lambda: self.loved),
+                    tool("filter", tr("gui_reset_filters"), lambda _b: h.reset_filters(), lambda: h.filtering() > 0), tool("refresh", tr("library_refresh_button"), lambda _b: h.app.look_again())):
+            second.addWidget(one)
+        h.dock_notices(second)
+        second.addSpacing(16)
+        bar = Painted(lambda p, r: p.fillRect(r, QColor(BACK)), height=178)
+        column(16, first, 14, second, 10, self.letters(), None, parent=bar)
         return bar
 
-    def resize_cards(self) -> None:
-        self.big = not self.big
+    def letters(self) -> QWidget:
+        """The alphabet. A letter shows the games that begin with it, and pressed again all of them."""
+        def one(ch):
+            def paint(p, r, b):
+                there = ch in self.first
+                if b.on:
+                    panel(p, QRectF(r.center().x() - 13, r.center().y() - 13, 26, 26), QColor(FIELD), 8)
+                write(p, r, ch, 13.5, CYAN if b.on or b.near and there else PALE if there else DIM, bold=700, align=MIDDLE)
+            return Press(paint, lambda: self.jump(ch), height=30, on=lambda: self.letter == ch)
+        self.first: set[str] = set()
+        bar = Painted(lambda *_: None, height=30)
+        row(180, *((one(ch), 1) for ch in LETTERS), 180, parent=bar)
+        return bar
+
+    @staticmethod
+    def begins(game) -> str:
+        ch = game.name.strip()[:1].upper()
+        return ch if ch in LETTERS else "#"
+
+    def jump(self, ch: str) -> None:
+        self.letter = "" if self.letter == ch or ch not in self.first else ch
         self.fill()
 
-    def only(self, group: str | None) -> None:
-        self.group = None if group == self.group else group
+    def love(self) -> None:
+        self.loved = not self.loved
         self.fill()
 
+    # ── the covers ──
     def fill(self, *_args) -> None:
-        games = self.h.visible()
-        if self.group == "*":
-            games = [g for g in games if self.h.is_favorite(g)]
-        elif self.group:
-            games = self.h.collections().get(self.group, [])
-        look = Look(width=168 if self.big else 124, ratio=4 / 3, gap=(18, 18), radius=8, foot=40, grey=True)
-        self.wall.show_sections([Section("", games, look, heading=0)])
-        words = self.group if self.group not in (None, "*") else tr("gui_favorites" if self.group else "gui_all_games")
-        self.count.setFixedWidth(round(min(420.0, breadth(words, 16, 600) + breadth(str(len(games)), 13, 600) + 54)))
-        self.count.update()
+        h, games = self.h, self.h.visible()
+        if self.loved:
+            games = [g for g in games if h.is_favorite(g)]
+        self.first = {self.begins(g) for g in games}
+        if self.letter not in self.first:
+            self.letter = ""
+        look = Look(width=162, ratio=4 / 3, gap=(24, 24), radius=0, foot=44)
+        sections = []
+        searching = bool(h.library_panel.search.text()) or self.letter or self.loved or h.filtering()
+        if not searching:                                # the few that were played lately, over everything
+            last = [g for s in recently(h, games, look) for g in s.games][:10]
+            if last:
+                sections.append(Section(tr("gui_recent_games"), last, Look(width=162, ratio=4 / 3, gap=(24, 24), radius=0, foot=44, row=True), heading=44))
+        if self.letter:
+            games = [g for g in games if self.begins(g) == self.letter]
+        sections.append(Section(tr("gui_all_games"), games, look, heading=44 if sections else 0))
+        self.wall.show_sections(sections)
+        self.title.update()
+        self.redraw()
+
+    def heading(self, p, r, section, n, wall) -> None:
+        write(p, r.adjusted(0, 0, 0, -8), section.title, 18, INK, bold=500)
+        if section.look.row:
+            for (name, live), x in zip((("chevron_left", wall.can_push(n)[0]), ("chevron_right", wall.can_push(n)[1])), (r.right() - 44, r.right() - 12), strict=True):
+                at = QRectF(x - 14, r.top() + 4, 28, 28)
+                sign(p, name, at.center(), 18, (CYAN if wall.over(at) else PALE) if live else DIM, 2.4)
+                if live:
+                    wall.hot(f"push:{n}:{-1 if name.endswith('left') else 1}", at)
 
     def card(self, c) -> None:
         p, box, foot = c.p, c.box, c.foot
-        # The picture goes over into the strip with the buttons, as one card.
-        whole = QRectF(box.left(), box.bottom() - 9, box.width(), foot.height() + 9)
-        p.save()
-        p.setClipRect(QRectF(box.left(), box.bottom(), box.width(), foot.height()))
-        panel(p, whole, QColor("#10181a"), 8)
-        p.restore()
-        badge = QRectF(box.right() - 33, box.top() + 7, 26, 26)
-        panel(p, badge, QColor(10, 16, 18, 215), 6, QColor(255, 255, 255, 60))
-        sign(p, "globe" if c.game.is_steam else "puzzle" if c.game.is_extension else "folder", badge.center(), 15, INK)
-        if self.h.is_favorite(c.game):
-            sign(p, "heart", QPointF(box.left() + 18, box.top() + 19), 18, "#ff6b81", 2.4)
-        x, y = foot.right() - 22, foot.center().y() + 1
-        go = QRectF(x - 15, y - 15, 30, 30)
-        lit = c.over(go)
-        if c.state in ("install", "missing"):
-            sign(p, "download", go.center(), 20, CYAN if lit else INK, 2.2)
-        else:
-            p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(QColor({"stop": "#ff5c6c", "progress": CYAN}.get(c.state, "#2ae5a3" if lit else GREEN)))
-            p.drawEllipse(go.center(), 12, 12)
-            sign(p, "stop" if c.state == "stop" else "close" if c.state == "progress" else "play", go.center(), 13, "#07131a", 3.0)
-        c.hot("play", go)
-        tune = QRectF(x - 50, y - 14, 28, 28)
-        sign(p, "sliders", tune.center(), 18, CYAN if c.over(tune) else INK, 2.0)
-        c.hot("tune", tune)
-        if c.state in ("update", "ext_update"):
-            sign(p, "refresh", QPointF(x - 72, y), 18, CYAN, 2.4)
-            c.hot("play", QRectF(x - 86, y - 14, 28, 28))
-        if c.near > 0:
-            band = QRectF(box.left(), box.bottom() - 54, box.width(), 54)
-            g = QLinearGradient(band.topLeft(), band.bottomLeft())
-            g.setColorAt(0, QColor(10, 16, 18, 0))
-            g.setColorAt(1, QColor(10, 16, 18, round(235 * c.near)))
-            p.fillRect(band, g)
+        whole = box.united(foot)
+        if c.state in ("install", "missing") and c.near < 1:
+            p.fillRect(box, QColor(7, 10, 11, round(130 * (1 - c.near))))
+        p.fillRect(foot, QColor(SIDE))
+        if c.near > 0:                                   # its name comes up over the picture
             p.setOpacity(c.near)
-            write(p, band.adjusted(10, 20, -8, -4), c.game.name, 14, INK, bold=700)
+            band = QRectF(box.left(), box.bottom() - 64, box.width(), 64)
+            g = QLinearGradient(band.topLeft(), band.bottomLeft())
+            g.setColorAt(0, QColor(0, 0, 0, 0))
+            g.setColorAt(0.5, QColor(0, 0, 0, 205))
+            g.setColorAt(1, QColor(0, 0, 0, 225))
+            p.fillRect(band, g)
+            write(p, band.adjusted(8, 24, -8, -4), c.game.name, 14, INK, bold=600, align=MIDDLE)
             p.setOpacity(1)
-        if c.chosen or c.near:
-            line = QColor(CYAN)
-            line.setAlphaF(1.0 if c.chosen else 0.5 * c.near)
-            panel(p, QRectF(box.left(), box.top(), box.width(), box.height() + foot.height()).adjusted(0.5, 0.5, -0.5, -0.5), QColor(0, 0, 0, 0), 8, line)
+        badge = QRectF(box.right() - 38, box.top() + 5, 33, 33)
+        panel(p, badge, QColor(7, 10, 11, 225), 9)
+        if c.game.is_steam:
+            sign(p, "globe", badge.center(), 18, "#a5edfd", 2.0)
+        elif c.game.is_extension:
+            sign(p, "puzzle", badge.center(), 18, "#a5edfd", 2.0)
+        else:
+            brand(p, badge.adjusted(6, 6, -6, -6), CYAN)
+        if self.h.is_favorite(c.game):
+            sign(p, "star_filled", QPointF(box.left() + 18, box.top() + 20), 17, LILAC)
+        go = QRectF(foot.right() - 47, foot.center().y() - 14, 28, 28)
+        waiting = c.state in ("install", "progress", "update", "ext_update")
+        fill = "#f97881" if c.state == "stop" else CYAN if waiting else GREEN
+        panel(p, go, QColor(fill).lighter(118) if c.over(go) else QColor(fill), 14)
+        sign(p, "stop" if c.state == "stop" else "download" if waiting else "play", go.center() + QPointF(0.5, 0), 14, SIDE, 3.0)
+        c.hot("play", go)
+        tune = QRectF(go.left() - 50, foot.center().y() - 15, 34, 30)
+        sign(p, "sliders", tune.center(), 23, "#a5edfd" if c.over(tune) else PALE, 2.2)
+        c.hot("menu", tune)
+        if c.state == "progress":
+            write(p, QRectF(foot.left() + 10, foot.top(), foot.width() - 110, foot.height()), self.h.action_text(c.game), 13, CYAN, bold=600)
+        if c.near > 0:
+            p.setOpacity(c.near)
+            panel(p, whole.adjusted(0.5, 0.5, -0.5, -0.5), QColor(0, 0, 0, 0), 4, QColor("#a5edfd"), 1.4)
+            p.setOpacity(1)
 
     def pressed(self, what: str, game) -> None:
         if what == "play":
             self.h.play(game)
-        elif what == "tune":
-            self.h.open("properties", game)
+        elif what == "menu":
+            self.h.game_menu(game, QCursor.pos())
+        elif what.startswith("push:"):
+            _push, n, way = what.split(":")
+            self.wall.push(int(n), int(way))
 
 
-class GamePage(Painted):
-    """The cover fading out to the left, and everything there is to say and do to the right."""
+class GamePage(QWidget):
+    """Two panels over the game's picture out of focus: what it is on the left, how it is installed on the right."""
 
     def __init__(self, h):
-        super().__init__(self.paint_page)
-        self.h, self.game, self.picture = h, None, None
-        self.about = QLabel()
-        self.about.setWordWrap(True)
-        self.about.setTextFormat(Qt.TextFormat.PlainText)
-        self.about.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
-        self.about.setStyleSheet(f"color:{INK};font-size:15px;background:transparent;padding-right:10px;")
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        scroll.setWidget(self.about)
-        scroll.setMaximumHeight(170)
-        scroll.setStyleSheet("QScrollArea,QScrollArea>QWidget>QWidget{background:transparent;border:none;}")
-        self.go = Go(h, self.paint_go, width=440, height=44)
-
-        def back(p, r, b):
-            p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(QColor("#8ff0ff" if b.near else CYAN))
-            p.drawEllipse(r.center(), 17, 17)
-            sign(p, "chevron_left", r.center() - QPointF(1, 0), 20, "#07131a", 3.0)
-
-        def square(name, run, tip):
-            def paint(p, r, b):
-                panel(p, r, QColor("#2f3d42" if b.near else "#1f2a2e"), 8)
-                sign(p, name, r.center(), 19, INK, 2.0)
-            button = Press(paint, None, width=40, height=40, tip=tip)
-            button.clicked.connect(lambda _=False: run(button))
-            return button
-        tune = square("sliders", lambda _b: h.open("properties", self.game), tr("gui_properties"))
-        more = square("more", lambda b: h.game_menu(self.game, b.mapToGlobal(b.rect().bottomLeft()), include_play=False), tr("gui_more_word"))
-        art = square("image", lambda _b: h.open("artwork", self.game), tr("gui_edit_artwork"))
-        self.head = Painted(self.paint_head, height=150)
-        self.facts = Painted(self.paint_facts, height=170)
-        self.links = row()
-        right = column(row((self.head, 1), (column(row(art, 8, tune, 8, more), None), 0)), 10, scroll, 14, self.facts, 12, self.go, 14, self.links, None)
-        row((column(14, row(14, Press(back, h.show_home, width=40, height=40, tip=tr("gui_library_label")), None), None), 47), (column(34, (right, 1)), 53), 30, parent=self)
-        h.watch(lambda _id: self.facts.update(), until=self)
+        super().__init__()
+        self.h, self.sizes, self.tab = h, {}, 0
+        self.soft: dict = {}
+        self.page = Canvas(h, self.paint, back=self.behind)
+        column((self.page, 1), parent=self)
 
     def show_game(self, game) -> None:
-        self.game, self.picture = game, None
+        self.page.show_game(game)
+        if game is not None and game.id not in self.sizes:
+            self.sizes[game.id] = ""
+            size_on_disk(self.h, game, lambda words, i=game.id: (self.sizes.__setitem__(i, words), self.page.viewport().update()), until=self)
+
+    def behind(self, p, r) -> None:
+        p.fillRect(r, QColor(BACK))
+        game = self.page.game
         if game is None:
             return
-        words = description(game)
-        self.about.setText(words)
-        self.go.show_game(game)
-        clear(self.links)
-        for title in [tr("gui_details_word"), *self.h.tabs()]:
-            def paint(p, r, b, title=title):
-                write(p, r, title, 14, INK if b.near else CYAN, bold=600)
-            self.links.addWidget(Press(paint, lambda title=title: self.h.show_details(title), width=round(breadth(title, 14, 600)) + 26, height=28))
-        self.links.addStretch(1)
-        self.fetch()
-        self.update()
-        self.head.update()
-        self.facts.update()
+        if game.id not in self.soft:                     # a few pixels of it, stretched: nothing but its colours
+            self.soft = {game.id: None}
 
-    def fetch(self) -> None:
-        if self.game is not None and self.width() > 100:
-            game = self.game
+            def came(pix, i=game.id):
+                if not pix.isNull():
+                    from PySide6.QtCore import Qt
+                    small = pix.scaledToWidth(24, Qt.TransformationMode.SmoothTransformation)
+                    self.soft = {i: small.scaledToWidth(240, Qt.TransformationMode.SmoothTransformation)}
+                    self.page.viewport().update()
+            self.h.picture(game, "hero", 320, 180, came, until=self)
+        pix = self.soft.get(game.id)
+        if pix is not None:
+            p.setOpacity(0.40)
+            p.drawPixmap(r, pix, QRectF(pix.rect()))
+            p.setOpacity(1)
 
-            def came(pix):
-                if self.game is game:
-                    self.picture = pix
-                    self.update()
-            self.h.picture(game, "cover", round(self.width() * 0.47 * self.devicePixelRatioF()), round(self.height() * self.devicePixelRatioF()), came, until=self)
+    def paint(self, c) -> float:
+        h, p, game = self.h, c.p, c.game
+        if game is None:
+            return 0
+        for box, icon, run, tip in ((QRectF(16, 16, 44, 44), "chevron_left", h.show_home, tr("gui_library_label")),
+                                    (QRectF(c.w - 116, 16, 44, 44), "sliders", lambda: h.open("properties", game), tr("gui_properties")),
+                                    (QRectF(c.w - 60, 16, 44, 44), "more", lambda: h.game_menu(game, QCursor.pos(), include_play=False), tr("gui_more_word"))):
+            panel(p, box, QColor(FIELD if c.over(box) else SIDE), 9)
+            sign(p, icon, box.center(), 22, "#a5edfd" if c.over(box) else PALE, 2.4)
+            c.hot(box, run, tip)
+        two = c.w > 860
+        half = (c.w - 48) / 2 if two else c.w - 32
+        tall = max(640.0, c.h - 76 - 20)
+        left, right = QRectF(16, 76, half, tall), QRectF(32 + half, 76, half, tall) if two else QRectF(16, 92 + tall, half, tall)
+        for box in (left, right):
+            panel(p, box, QColor(7, 10, 11, 222), 16, QColor(FIELD), 3)
+        self.about(c, left)
+        self.install(c, right)
+        return right.bottom() + 20
 
-    def resizeEvent(self, e):
-        super().resizeEvent(e)
-        self.fetch()
-
-    def paint_page(self, p, r) -> None:
-        p.fillRect(r, QColor(BACK))
-        if self.picture is not None and not self.picture.isNull():
-            size = self.picture.deviceIndependentSize()
-            left = QRectF(0, 0, r.width() * 0.47, r.height())
-            scale = max(left.width() / size.width(), left.height() / size.height())
-            wide, tall = size.width() * scale, size.height() * scale
-            p.save()
-            p.setClipRect(left)
-            p.drawPixmap(QRectF((left.width() - wide) / 2, (left.height() - tall) / 2, wide, tall), self.picture, QRectF(self.picture.rect()))
-            p.restore()
-            g = QLinearGradient(left.width() * 0.42, 0, left.width(), 0)
-            g.setColorAt(0, QColor(10, 16, 18, 0))
-            g.setColorAt(1, QColor(BACK))
-            p.fillRect(left.adjusted(0, 0, 1, 0), g)
-
-    def paint_head(self, p, r) -> None:
-        if self.game is None:
-            return
-        write(p, QRectF(0, 0, r.width(), 46), self.game.name, 32, INK, bold=500)
-        facts, x = details(self.game), 0.0
-        for genre in facts.get("genres", [])[:5]:
-            chip = QRectF(x, 54, breadth(genre, 13, 600) + 20, 26)
-            if chip.right() > r.width():
+    def about(self, c, box) -> None:
+        h, p, game = self.h, c.p, c.game
+        art = QRectF(box.left() + 2, box.top() + 2, box.width() - 4, min(280.0, box.height() * 0.34))
+        c.picture(art, "hero", radius=14)
+        g = QLinearGradient(art.topLeft(), art.bottomLeft())
+        g.setColorAt(0.2, QColor(7, 10, 11, 0))
+        g.setColorAt(1.0, QColor(7, 10, 11, 255))
+        p.fillRect(art.adjusted(0, 14, 0, 1), g)
+        x, wide = box.left() + 70, box.width() - 140
+        y = art.bottom() - 52
+        write(p, QRectF(x, y, wide, 48), game.name, 34, INK, bold=500)
+        loved = h.is_favorite(game)
+        star = QRectF(box.right() - 58, box.top() + 16, 40, 40)
+        panel(p, star, QColor(7, 10, 11, 215), 9)
+        sign(p, "star_filled" if loved else "star", star.center(), 20, LILAC if loved else PALE)
+        c.hot(star, lambda: (h.favorite(game), c.viewport().update()), tr("menu_unfavorite" if loved else "menu_favorite"))
+        y += 62
+        known = details(game)
+        makers = ", ".join(known.get("developers", [])[:2])
+        if makers:
+            write(p, QRectF(x, y, wide, 22), makers, 15, SOFT)
+            y += 30
+        genres = known.get("genres", [])[:5]
+        at = x
+        for one in genres:
+            chip = QRectF(at, y, breadth(one, 13) + 22, 26)
+            if chip.right() > x + wide:
                 break
-            panel(p, chip, QColor(LILAC), 6)
-            write(p, chip, genre, 13, "#1a1030", bold=600, align=MIDDLE)
-            x = chip.right() + 8
-        write(p, QRectF(0, 94, r.width(), 24), ", ".join(facts.get("developers", [])[:3]), 15, INK)
-        year = release_year(self.game)
-        if year:
-            write(p, QRectF(0, 118, r.width(), 24), f"{tr('gui_released')}: {year}", 15, INK)
+            panel(p, chip, QColor(FIELD), 13)
+            write(p, chip, one, 13, "#a5edfd", align=MIDDLE)
+            at = chip.right() + 8
+        y += 44 if genres else 0
+        foot = box.bottom() - 212
+        lines = max(1, int((foot - y - 16) // 24))
+        c.para(QRectF(x, y, wide, 0), description(game) or tr("gui_no_data"), 15.5, INK, lines=lines, spacing=1.5)
+        for k, (icon, words) in enumerate((("clock", f"{tr('gui_last_played')}: {last_played(h, game)}"), ("refresh", f"{tr('gui_playtime')}: {played(game)}"))):
+            sign(p, icon, QPointF(x + 12, foot + 18 + k * 32), 19, PALE)
+            write(p, QRectF(x + 32, foot + 4 + k * 32, wide - 32, 28), words, 15, PALE)
+        said = h.status_text(game) or (tr("gui_not_installed_word") if c.mode in ("install", "missing") else tr("gui_installed_word"))
+        write(p, QRectF(x, foot + 74, wide, 28), said, 15, "#f8ae79" if c.mode in ("install", "missing") else GREEN)
+        # One button, and what else there is behind the arrow.
+        words = c.words.upper()
+        go = QRectF(x, box.bottom() - 90, max(210.0, breadth(words, 15.5, 500) + 74), 42)
+        arrow = QRectF(go.right() + 1, go.top(), 32, 42)
+        fill = "#f97881" if c.mode == "stop" else DIM if c.mode in ("busy", "stopping", "disabled") else CYAN if c.mode in ("install", "progress", "update", "ext_update") else GREEN
+        panel(p, go, QColor(FIELD) if 0 <= c.share else QColor(fill).lighter(112) if c.over(go) else QColor(fill), 4)
+        if 0 <= c.share:
+            panel(p, QRectF(go.left(), go.top(), go.width() * c.share, go.height()), QColor(CYAN), 4)
+        ink = PALE if 0 <= c.share < 0.5 else BACK
+        at = go.center().x() - (breadth(words, 15.5, 500) + 26) / 2
+        sign(p, {"stop": "stop", "install": "download", "progress": "download", "update": "refresh", "ext_update": "refresh"}.get(c.mode, "play"), QPointF(at + 8, go.center().y()), 16, ink, 3.0)
+        write(p, QRectF(at + 26, go.top(), go.right() - at - 30, 42), words, 15.5, ink, bold=500)
+        c.hot(go, c.play)
+        panel(p, arrow, QColor(fill).lighter(112) if c.over(arrow) else QColor(fill), 4)
+        sign(p, "chevron_up", arrow.center(), 14, BACK, 2.8)
+        c.hot(arrow, lambda: h.game_menu(game, QCursor.pos()), tr("gui_more_word"))
 
-    def paint_facts(self, p, r) -> None:
-        if self.game is None:
-            return
-        from_ = tr("filter_extensions") if self.game.is_extension else "Steam" if self.game.is_steam else "Playrax"
-        for i, (icon, words, ink) in enumerate((("folder", f"{tr('gui_library_label')}: {from_}", INK), ("star", f"{tr('gui_last_played')}: {last_played(self.h, self.game)}", INK),
-                                                ("clock", f"{tr('gui_playtime')}: {played(self.game)}", INK))):
-            sign(p, icon, QPointF(10, 14 + i * 30), 18, CYAN, 2.0)
-            write(p, QRectF(30, i * 30, r.width() - 30, 28), words, 15, ink, bold=500)
-        state = self.h.status_text(self.game) or tr("gui_ready_word" if self.go.mode in ("play", "stop") else "gui_not_installed_word")
-        write(p, QRectF(0, r.height() - 40, r.width(), 28), state, 15, "#f0b429")
-
-    def paint_go(self, p, r, b) -> None:
-        if b.mode == "stop":
-            panel(p, r, QColor("#ff7482" if b.near else "#ff5c6c"), 6)
-        else:
-            panel(p, r, across(r, "#5fe9ff" if b.near else "#39d9f9", "#9fb0ff"), 6)
-        if 0 <= b.share < 1:
-            panel(p, r, QColor("#1f2a2e"), 6)
-            panel(p, QRectF(0, 0, r.width() * b.share, r.height()), across(r, "#39d9f9", "#9fb0ff"), 6)
-        wide = breadth(b.words.upper(), 15, 700)
-        x = (r.width() - wide - 26) / 2
-        sign(p, "stop" if b.mode == "stop" else "download" if b.mode in ("install", "progress") else "play", QPointF(x + 8, r.center().y()), 16, "#07131a", 2.8)
-        write(p, QRectF(x + 26, 0, wide + 6, r.height()), b.words.upper(), 15, "#07131a", bold=700)
+    def install(self, c, box) -> None:
+        """Tabs along its top, and under them a line for each thing there is to know."""
+        h, p, game = self.h, c.p, c.game
+        known = details(game)
+        folder = h.app.library.install_folder(game)
+        first = [(tr("gui_platform_label"), "Windows" if game.platform == "windows" else "Linux"), (tr("gui_library_label"), "Steam" if game.is_steam else "Playrax"),
+                 (tr("gui_size_on_disk"), self.sizes.get(game.id) or "–"), (tr("gui_folder_word"), str(folder) if folder else "–")]
+        second = [*((tr(k), ", ".join(known.get(n, []))) for n, k in (("developers", "gui_developer"), ("publishers", "gui_publisher"), ("genres", "gui_genres"),
+                                                                     ("game_modes", "gui_game_modes"), ("player_perspectives", "gui_perspectives"), ("themes", "gui_themes"))), (tr("gui_released"), release_year(game))]
+        tabs = [("info", tr("gui_install_info"), first), ("star", tr("gui_details_word"), second)]
+        extra = h.tabs()
+        widths = [breadth(words.upper(), 14, 500) + 62 for _i, words, _r in tabs] + [breadth(words.upper(), 14, 500) + 40 for words in extra]
+        x = box.center().x() - (sum(widths) + 10 * (len(widths) - 1)) / 2
+        for i, (icon, words, _rows) in enumerate(tabs):
+            tab = QRectF(x, box.top() + 32, widths[i], 46)
+            on = i == self.tab
+            panel(p, tab, QColor(SIDE if on or c.over(tab) else BACK), 7)
+            ink = "#a5edfd" if on else SOFT
+            sign(p, icon, QPointF(tab.left() + 24, tab.center().y()), 16, ink, 2.2)
+            write(p, tab.adjusted(42, 0, 0, 0), words.upper(), 14, ink, bold=500)
+            c.hot(tab, lambda i=i: (setattr(self, "tab", i), c.viewport().update()))
+            x = tab.right() + 10
+        for k, words in enumerate(extra):
+            tab = QRectF(x, box.top() + 32, widths[len(tabs) + k], 46)
+            panel(p, tab, QColor(SIDE if c.over(tab) else BACK), 7)
+            write(p, tab, words.upper(), 14, SOFT, bold=500, align=MIDDLE)
+            c.hot(tab, lambda words=words: h.show_details(words))
+            x = tab.right() + 10
+        y, left, wide = box.top() + 96, box.left() + 68, box.width() - 136
+        for title, value in tabs[self.tab][2]:
+            if not value:
+                continue
+            at = QRectF(left + 12, y, wide - 24, 56)
+            name = write(p, at, title + ":", 15.5, INK, bold=600)
+            write(p, at.adjusted(name + 20, 0, 0, 0), value, 15.5, PALE, align=RIGHT)
+            p.fillRect(QRectF(left, y + 56, wide, 1), QColor(FIELD))
+            if folder is not None and value == str(folder):
+                c.hot(at, lambda: h.window.open_path(folder), tr("gui_open_file_location"))
+            y += 57
+        more = QRectF(box.center().x() - 100, box.bottom() - 62, 200, 36)
+        write(p, more, tr("gui_all_details"), 14, CYAN if c.over(more) else SOFT, align=MIDDLE)
+        c.hot(more, lambda: h.show_details(""))

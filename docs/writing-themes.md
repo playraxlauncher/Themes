@@ -164,6 +164,18 @@ def build(window, parent):
     return page
 ```
 
+What else there is, since Playrax 2.11:
+
+* `Canvas(host, paint)` is a page that is one painting, for a game's page mostly: `host.set_game_page(canvas)`. In `paint(c)`
+  use `c.picture(box, "hero")`, `c.para(box, words, 14, "#fff")` and `c.hot(box, run)` for what can be pressed, and return
+  how tall it came out. `c.words`, `c.mode` and `c.share` are what the game's button says.
+* `host.menu(button, [Row("Name", run, on=True), None, ...])` opens a menu. Set `host.menu_look = MenuLook(...)` once and
+  all of them look like your window.
+* `host.filter_menu(button)` is every filter Playrax has, extensions' included. `host.filters()` gives them to you to draw,
+  and `host.filtering()` says how many are on. Please do not make filters of your own next to them.
+* `recently(host, games, look)` makes sections of what was played lately, by day.
+* `brand(p, box, "#ffffff")` draws the Playrax logo in one colour, and without a colour the whole of it.
+
 `h.page_area` is where the covers, the game's page and the extensions' screens are shown. Put that in the window and the
 filters and messages over it go on working. `h.set_game_page(widget)` shows a game on a page of yours: it needs a
 `show_game(game)`. [Valhalla](../themes/valhalla/layout.py) and [Frostgate](../themes/frostgate/layout.py) have one.

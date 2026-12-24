@@ -2,28 +2,28 @@
   "key": "valhalla",
   "kind": "launcher",
   "name": "Valhalla",
-  "version": "2.0.1",
+  "version": "3.0.0",
   "author": "Playrax",
-  "description": "The Heroic Games Launcher's window: places down the side, a wide search box, covers with their buttons under them, and a page for a game with its cover fading into it.",
+  "description": "Heroic's window: places down the side, categories and filters over the covers, letters to jump by, a bar with settings and play under each cover, and two panels for a game.",
   "tags": [
     "Heroic",
     "Dark",
     "Turquoise"
   ],
-  "playrax": ">=2.10",
+  "playrax": ">=2.11",
   "preview": "preview.jpg",
   "dark": true,
   "extends": "midnight",
   "colors": {
-    "base": "#0a1012",
-    "surface": "#151c1f",
-    "raised": "#141c1f",
-    "elevated": "#243034",
-    "input": "#1a2326",
-    "accent": "#39d9f9",
-    "accent2": "#8fb4ff",
-    "text": "#f3f7f8",
-    "text_muted": "#a6b2b6",
+    "base": "#070a0b",
+    "surface": "#161c1e",
+    "raised": "#161c1e",
+    "elevated": "#161c1e",
+    "input": "#272f31",
+    "accent": "#1de8f5",
+    "accent2": "#4b93ff",
+    "text": "#d1e4e9",
+    "text_muted": "#a8aeaf",
     "text_faint": "#7d8a8f",
     "border": "rgba(200,230,240,0.13)",
     "success": "#12d18e",
@@ -49,5 +49,6 @@
     "headings": "plain",
     "rule": "none"
   },
-  "backdrop": {}
+  "backdrop": {},
+  "qss": "QMenu { background: #161c1e; border: 1px solid #3a4547; border-radius: 4px; padding: 6px; } QMenu::item { color: #a5edfd; border-radius: 3px; padding: 7px 26px 7px 12px; } QMenu::item:selected { background: #272f31; } QMenu::item:disabled { color: #a8aeaf; } QMenu::separator { height: 1px; background: #3a4547; margin: 5px 8px; }"
 }

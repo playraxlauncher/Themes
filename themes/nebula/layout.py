@@ -1,15 +1,15 @@
 """GOG Galaxy's window: a see-through column of views and bookmarks, a large heading, and covers shoulder to shoulder."""
 
 from PySide6.QtCore import QPointF, QRectF, Qt
-from PySide6.QtGui import QColor, QLinearGradient
+from PySide6.QtGui import QColor, QCursor, QLinearGradient
 from PySide6.QtWidgets import QSlider, QWidget
 
 from playrax.api import theme
-from playrax.api.layout import (Covers, Look, Painted, Press, Search, Section, across, breadth, column, host, last_played, panel, played, row, sign, swap,
-                                tr, write)
+from playrax.api.layout import (MIDDLE, Canvas, Covers, Look, MenuLook, Painted, Press, Row, Search, Section, across, brand, breadth, column, description,
+                                details, host, last_played, panel, played, recently, release_year, row, sign, size_on_disk, swap, tr, write)
 
 INK, SOFT, FAINT, PINK, VIOLET = "#ffffff", "#c3bccd", "#8d859b", "#c06bff", "#7a3ff2"
-ORDER = {"name": "sort_name", "recent": "sort_recent", "playtime": "sort_playtime"}
+MENU = MenuLook(back="#2a2338", line="#40384f", ink="#f4f0fa", soft="#a69bb8", hover="#3d3350", accent=PINK, on_accent="#1a1226", radius=6, round_rows=4, tick="box")
 
 
 def build(window, parent):
@@ -20,6 +20,7 @@ class Nebula(Painted):
     def __init__(self, h, parent):
         super().__init__(lambda p, _r: theme.paint_backdrop(p, self), parent)
         self.h, self.view, self.size = h, "all", 168
+        h.menu_look = MENU
         self.wall = Covers(h, card=self.card, heading=self.heading, margins=(32, 4, 32, 30))
         self.wall.opened.connect(h.open_game)
         self.wall.started.connect(h.play)
@@ -28,6 +29,9 @@ class Nebula(Painted):
         home = QWidget()
         column(self.header(), (self.wall, 1), parent=home)
         h.set_home(home)
+        self.sizes: dict[str, str] = {}
+        self.page = Canvas(h, self.game_page, back=lambda p, _r: theme.paint_backdrop(p, self.page.viewport()))
+        h.set_game_page(Page(self))
         self.shelves = list(h.app.library.collections())
         self.left = self.side()
         self.line = row((self.left, 0), (h.page_area, 1), parent=self)
@@ -63,12 +67,8 @@ class Nebula(Painted):
             return Painted(lambda p, r: write(p, r.adjusted(22, 12, 0, 0), words.upper(), 11, FAINT, bold=600, spacing=1.2), height=40)
 
         def mark(p, r):
-            ring = QPointF(38, r.center().y())
-            p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(across(QRectF(18, 0, 40, 1), PINK, VIOLET))
-            p.drawEllipse(ring, 20, 20)
-            sign(p, "gamepad", ring, 23, INK, 2.0)
-            write(p, QRectF(70, 0, 160, r.height()), "Playrax", 18, INK, bold=600)
+            brand(p, QRectF(20, r.center().y() - 16, 32, 32), "#ffffff")
+            write(p, QRectF(64, 0, 160, r.height()), "Playrax", 18, INK, bold=300, spacing=0.6)
         search = Search(h, "QLineEdit{background:rgba(255,255,255,0.08);border:none;border-radius:4px;color:#fff;padding:0 10px 0 36px;font-size:13px;min-height:34px;}"
                            "QLineEdit:focus{background:rgba(255,255,255,0.14);}", icon_at=12)
         search.textEdited.connect(lambda _t: h.show_home())
@@ -109,6 +109,12 @@ class Nebula(Painted):
             words = next((w for k, _i, w in self.views() if k == self.view), self.view[1:])
             x = write(p, r, words, 30, INK, bold=300) + 14
             write(p, r.adjusted(x, 8, 0, 0), str(sum(len(s.games) for s in self.wall.sections)), 16, FAINT)
+
+        def narrow(p, r, b):
+            many = h.filtering()
+            if b.near or many:
+                panel(p, r, QColor(255, 255, 255, 24), 4)
+            sign(p, "filter", r.center(), 18, PINK if many else INK if b.near else SOFT, 1.8)
         self.title = Painted(title, height=52)
 
         def tool(icon, tip, run):
@@ -127,8 +133,9 @@ class Nebula(Painted):
         size.valueChanged.connect(self.resize_covers)
         bar = QWidget()
         bar.setFixedHeight(96)
-        line = row(32, (self.title, 1), size, 12, tool("sort", tr("sort_title"), lambda b: h.menu(b, [(("✓  " if h.sort == k else "     ") + tr(w), lambda k=k: h.set_sort(k)) for k, w in ORDER.items()])),
-                   tool("filter", tr("gui_filter_panel_title"), lambda _b: h.toggle_filters()), 10)
+        filters = Press(narrow, None, width=38, height=36, tip=tr("gui_filter_panel_title"))
+        filters.clicked.connect(lambda _=False: h.filter_menu(filters, sort=False))
+        line = row(32, (self.title, 1), size, 12, tool("sort", tr("sort_title"), lambda b: h.menu(b, h.order_rows())), filters, 10)
         h.dock_notices(line)
         line.addSpacing(24)
         column(None, line, None, parent=bar)
@@ -147,9 +154,13 @@ class Nebula(Painted):
             if self.view[:1] == "+" and self.view[1:] not in shelves:
                 self.view = "all"
         look = Look(width=self.size, ratio=1.42, gap=(12, 12), radius=3, grey=False, grow=0.0)
-        if self.view == "recent":
-            games = sorted((g for g in games if h.last_played(g)), key=h.last_played, reverse=True)
-        elif self.view == "favorites":
+        self.wall.empty = tr("recent_none") if self.view == "recent" else True
+        if self.view == "recent":                        # wide ones, by when they were played: another page, and not the same one sorted
+            self.wall.show_sections(recently(h, games, Look(width=max(250, self.size * 1.9), ratio=0.47, gap=(14, 16), radius=3, foot=0), heading=48))
+            self.title.update()
+            self.redraw()
+            return
+        if self.view == "favorites":
             games = [g for g in games if h.is_favorite(g)]
         elif self.view == "ready":
             games = [g for g in games if self.wall.state(g) not in ("install", "missing")]
@@ -182,3 +193,142 @@ class Nebula(Painted):
         c.hot("play", go)
         panel(p, box.adjusted(1, 1, -1, -1), QColor(0, 0, 0, 0), 3, QColor(PINK), 2)
         p.setOpacity(1)
+
+    # ── a game ──
+    def measure(self, game) -> None:
+        if game is not None and game.id not in self.sizes:
+            self.sizes[game.id] = ""
+            size_on_disk(self.h, game, lambda words, i=game.id: (self.sizes.__setitem__(i, words), self.page.viewport().update()), until=self)
+
+    def game_page(self, c) -> float:
+        h, p, game = self.h, c.p, c.game
+        if game is None:
+            return 0
+        # Its picture over the whole top of the page, going over into the window.
+        top = QRectF(0, 0, c.w, min(640.0, max(420.0, c.h * 0.66)))
+        layer = Fade.over(c, top)
+        if layer is not None:
+            p.drawPixmap(top.topLeft(), layer)
+        left, wide = 48.0, c.w - 96
+        cover = QRectF(left, 74, 216, 307)
+        for i in range(12):
+            panel(p, cover.adjusted(-i, -i + 4, i, i + 4), QColor(0, 0, 0, 9), 6)
+        if not c.picture(cover, "cover", radius=4, up=0.5):
+            panel(p, cover, QColor("#3a2f52"), 4)
+        back = QRectF(left - 8, 22, 116, 32)
+        ink = INK if c.over(back) else SOFT
+        sign(p, "chevron_left", QPointF(back.left() + 12, back.center().y()), 16, ink, 2.2)
+        write(p, back.adjusted(26, 0, 0, 0), tr("gui_library_label"), 13.5, ink)
+        c.hot(back, h.show_home)
+        x, room = cover.right() + 36, wide - 252
+        write(p, QRectF(x, 112, room, 60), game.name, 42, INK, bold=300)
+        known = details(game)
+        write(p, QRectF(x, 170, room, 24), "   ·   ".join(filter(None, (", ".join(known.get("developers", [])[:2]), release_year(game), ", ".join(known.get("genres", [])[:3])))), 14, SOFT)
+        # Play, with the rest of what can be done behind an arrow.
+        go, arrow = QRectF(x, 222, 218, 48), QRectF(x + 219, 222, 40, 48)
+        stop = c.mode in ("stop", "stopping", "busy")
+        fill = QColor("#4a4060") if stop else across(go, "#d79bff" if c.over(go) else "#b45cff", "#8a48ff" if c.over(go) else "#7a3ff2")
+        panel(p, go, fill if c.share < 0 else QColor("#3d3350"), 4)
+        if 0 <= c.share:
+            panel(p, QRectF(go.left(), go.top(), go.width() * c.share, go.height()), across(go, "#b45cff", "#7a3ff2"), 4)
+        icon = {"stop": "stop", "install": "download", "progress": "download", "update": "refresh", "ext_update": "refresh"}.get(c.mode, "play")
+        at = go.center().x() - (breadth(c.words, 16, 600) + 28) / 2
+        sign(p, icon, QPointF(at + 8, go.center().y()), 17, INK, 2.8)
+        write(p, QRectF(at + 28, go.top(), go.right() - at - 32, go.height()), c.words, 16, INK, bold=600)
+        c.hot(go, c.play, h.status_text(game))
+        panel(p, arrow, QColor("#9a5cff" if c.over(arrow) else "#6a34d8"), 4)
+        sign(p, "chevron_down", arrow.center(), 15, INK, 2.4)
+        c.hot(arrow, lambda: h.game_menu(game, QCursor.pos(), include_play=False), tr("gui_more_word"))
+        at, loved = arrow.right() + 12, h.is_favorite(game)
+        for icon, run, tip in (("star_filled" if loved else "star", lambda: (h.favorite(game), c.viewport().update()), tr("menu_unfavorite" if loved else "menu_favorite")),
+                               ("sliders", lambda: h.open("properties", game), tr("gui_properties")), ("pencil", lambda: h.open("description", game), tr("gui_edit_metadata"))):
+            b = QRectF(at, 222, 48, 48)
+            panel(p, b, QColor(255, 255, 255, 46 if c.over(b) else 22), 4)
+            sign(p, icon, b.center(), 19, PINK if icon == "star_filled" else INK)
+            c.hot(b, run, tip)
+            at += 56
+        # What there is to know, on glass.
+        y, gap = 306.0, 12.0
+        facts = [("clock", tr("gui_playtime"), played(game)), ("refresh", tr("gui_last_played"), last_played(h, game)), ("disk", tr("gui_size_on_disk"), self.sizes.get(game.id) or "–")]
+        each = min(236.0, (room - gap * 2) / 3)
+        for k, (icon, title, value) in enumerate(facts):
+            b = QRectF(x + k * (each + gap), y, each, 75)
+            panel(p, b, QColor(255, 255, 255, 20), 4)
+            sign(p, icon, QPointF(b.left() + 26, b.center().y()), 20, PINK)
+            write(p, QRectF(b.left() + 50, b.top() + 15, each - 56, 18), title.upper(), 10.5, SOFT, bold=600, spacing=0.8)
+            write(p, QRectF(b.left() + 50, b.top() + 34, each - 56, 26), value, 17, INK)
+        # Its tabs: this page, and those extensions have.
+        y, at = 424.0, left
+        for name in ("", *h.tabs(), "*"):
+            words = tr("gui_tab_overview") if not name else tr("gui_all_details") if name == "*" else name
+            b = QRectF(at, y, breadth(words, 14, 600) + 4, 40)
+            write(p, b, words, 14, INK if not name or c.over(b) else SOFT, bold=600 if not name else 500)
+            if not name:
+                p.fillRect(QRectF(b.left(), b.bottom() - 2, b.width() - 2, 2), QColor(PINK))
+            else:
+                c.hot(b, lambda name=name: h.show_details("" if name == "*" else name))
+            at += b.width() + 30
+        p.fillRect(QRectF(left, y + 40, wide, 1), QColor(255, 255, 255, 26))
+        y += 66
+        two = wide > 760
+        side = 330.0 if two else wide
+        text = wide - side - 48 if two else wide
+        write(p, QRectF(left, y, text, 26), tr("gui_about_this_game"), 18, INK, bold=300)
+        foot = y + 38 + c.para(QRectF(left, y + 38, text, 0), description(game) or tr("gui_no_data"), 14.5, "#d8d0e4", spacing=1.6)
+        x, y = (left + text + 48, y) if two else (left, foot + 30)
+        rows = [(tr("gui_platform_label"), "Windows" if game.platform == "windows" else "Linux"), (tr("gui_library_label"), "Steam" if game.is_steam else "Playrax"),
+                *((tr(k), ", ".join(known.get(n, []))) for n, k in (("developers", "gui_developer"), ("publishers", "gui_publisher"), ("genres", "gui_genres"),
+                                                                   ("game_modes", "gui_game_modes"), ("themes", "gui_themes"))), (tr("gui_released"), release_year(game))]
+        for title, value in rows:
+            if value:
+                write(p, QRectF(x, y, 118, 26), title, 13, FAINT)
+                y += max(26.0, c.para(QRectF(x + 124, y + 3, side - 124, 0), value, 13, "#e8e2f2")) + 8
+        return max(foot, y) + 40
+
+
+class Page(QWidget):
+    """The game's page, which the window asks to show one."""
+
+    def __init__(self, window):
+        super().__init__()
+        self.window_ = window
+        column((window.page, 1), parent=self)
+
+    def show_game(self, game) -> None:
+        self.window_.page.show_game(game)
+        self.window_.measure(game)
+
+
+class Fade:
+    """A picture that goes over into whatever is behind it, made once for each size."""
+
+    kept: dict = {}
+
+    @classmethod
+    def over(cls, c, box):
+        from PySide6.QtGui import QPainter, QPixmap
+        dpr = c.devicePixelRatioF()
+        key = (c.game.id, round(box.width()), round(box.height()), dpr)
+        if key in cls.kept:
+            return cls.kept[key]
+        layer = QPixmap(round(box.width() * dpr), round(box.height() * dpr))
+        layer.setDevicePixelRatio(dpr)
+        layer.fill(Qt.GlobalColor.transparent)
+        q, mine = QPainter(layer), c.p
+        q.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        c.p = q
+        there = c.picture(box, "hero")
+        c.p = mine
+        if there:
+            q.setCompositionMode(QPainter.CompositionMode.CompositionMode_DestinationIn)
+            for start, end, stops in ((box.topLeft(), box.bottomLeft(), ((0.0, 150), (0.45, 120), (1.0, 0))),):
+                g = QLinearGradient(start, end)
+                for stop, share in stops:
+                    g.setColorAt(stop, QColor(0, 0, 0, share))
+                q.fillRect(box, g)
+        q.end()
+        if not there or c._came:                       # it is not here yet, or still coming in
+            return layer if there else None
+        cls.kept.clear()
+        cls.kept[key] = layer
+        return layer

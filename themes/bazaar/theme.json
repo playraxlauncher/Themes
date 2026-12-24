@@ -2,7 +2,7 @@
   "key": "bazaar",
   "kind": "launcher",
   "name": "Bazaar",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "author": "Playrax",
   "description": "The itch app's window: near-black, a narrow column of places with the last game you played in it, and a row of small pictures for every collection.",
   "tags": [
@@ -10,7 +10,7 @@
     "Dark",
     "Red"
   ],
-  "playrax": ">=2.10",
+  "playrax": ">=2.11",
   "preview": "preview.jpg",
   "dark": true,
   "extends": "obsidian",
@@ -48,5 +48,6 @@
     "headings": "plain",
     "rule": "line"
   },
-  "backdrop": {}
+  "backdrop": {},
+  "qss": "QMenu { background: #262424; border: 1px solid #443f3f; border-radius: 3px; padding: 6px; } QMenu::item { color: #ffffff; border-radius: 2px; padding: 7px 26px 7px 12px; } QMenu::item:selected { background: #3a3636; } QMenu::item:disabled { color: #a09a9a; } QMenu::separator { height: 1px; background: #443f3f; margin: 5px 8px; }"
 }

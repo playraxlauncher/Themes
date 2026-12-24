@@ -2,15 +2,15 @@
   "key": "vapour",
   "kind": "launcher",
   "name": "Vapour",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "author": "Playrax",
-  "description": "Steam's window: the store, the library and the rest in big words along the top, the list of games down the side, shelves of covers in the middle, and a green Play button.",
+  "description": "Steam's window: the big words along the top, the list down the side, shelves with what was played last in front, a bar along the foot, and a page for a game with its lettering on its picture and the bar with Play under it.",
   "tags": [
     "Steam",
     "Dark",
     "Compact"
   ],
-  "playrax": ">=2.10",
+  "playrax": ">=2.11",
   "preview": "preview.jpg",
   "dark": true,
   "extends": "midnight",
@@ -60,5 +60,6 @@
       "#23272e"
     ],
     "angle": 90
-  }
+  },
+  "qss": "QMenu { background: #3d4450; border: 1px solid #535c69; border-radius: 3px; padding: 6px; } QMenu::item { color: #dcdedf; border-radius: 2px; padding: 7px 26px 7px 12px; } QMenu::item:selected { background: #565f6d; } QMenu::item:disabled { color: #a3abb5; } QMenu::separator { height: 1px; background: #535c69; margin: 5px 8px; }"
 }
