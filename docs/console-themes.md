@@ -23,8 +23,10 @@ screen 1080 high and grow with the screen. Shares go from 0 to 1.
 
 ## layout
 
-`grid`, a wall of covers · `shelf`, one row under the picture of the game · `wheel`, the chosen one large in the
-middle · `list`, the names, with one cover beside them.
+`grid`, a wall of covers · `shelf`, one row under the picture of the game, with buttons for it · `wheel`, the chosen one
+large in the middle · `list`, the names, with the cover of the chosen one and what there is to say about it beside them.
+Along the top of all four are the parts of the library, and buttons for searching, downloads, notifications, the store,
+Settings and the way out. `cards`, `header` and `details` are about these four.
 
 These are whole screens, after a console:
 
@@ -83,7 +85,8 @@ Nothing moves for somebody who has switched animations off, and a slow machine d
 
 ## header, details, motion, fonts
 
-`header`: `title`, `size`, `clock` (`24`, `12` or `none`), `note` – the line about controllers.
+`header`: `title`, `size`, `clock` (`24`, `12` or `none`), `note` – how much is left in the
+controller.
 `details`: `size`, `align` (`left` or `center`), `logo` for the game's own instead of its name, `info`, `hints`
 (`pills`, `outline`, `plain` or `none`), `capitals`.
 `motion`: `time`, in milliseconds.

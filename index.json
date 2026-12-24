@@ -27,7 +27,7 @@
     {
       "id": "arcade",
       "name": "Arcade",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "kind": "console",
       "summary": "A cabinet at midnight. The games turn in front of a neon horizon, and the chosen one lights up the floor.",
       "description": "A cabinet at midnight. The games turn in front of a neon horizon, and the chosen one lights up the floor.",
@@ -40,14 +40,14 @@
       ],
       "preview": "themes/arcade/preview.jpg",
       "playrax": ">=2.8",
-      "download": "dist/arcade-1.0.0.zip",
-      "sha256": "25d760bed0785dbb004808cfa9b7d3a5d2439ce7a5476a5a90b6a2ca1892c789",
-      "size": 816229
+      "download": "dist/arcade-1.0.1.zip",
+      "sha256": "0bc8aaae880753e158c0e388713a216a15c83cc7ca6a705149a49714b795187a",
+      "size": 816227
     },
     {
       "id": "aurora",
       "name": "Aurora",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "kind": "console",
       "summary": "Northern lights over a quiet wall of covers. Every game has its name under it, for a library that has outgrown its pictures.",
       "description": "Northern lights over a quiet wall of covers. Every game has its name under it, for a library that has outgrown its pictures.",
@@ -60,8 +60,8 @@
       ],
       "preview": "themes/aurora/preview.jpg",
       "playrax": ">=2.8",
-      "download": "dist/aurora-1.0.0.zip",
-      "sha256": "1209e55a2584286b0c900ac943275f490fd4bbcc408deb831eec028006896fd4",
+      "download": "dist/aurora-1.0.1.zip",
+      "sha256": "175a2f2fdb3b773b1a7ea3a3efa2e9cac2e2bf4eced236c062719085c7aeb564",
       "size": 122421
     },
     {
@@ -151,7 +151,7 @@
     {
       "id": "cartridge",
       "name": "Cartridge",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "kind": "console",
       "summary": "Four shades and forty-eight pixels: the whole library as it would have looked on a grey brick with two batteries too few.",
       "description": "Four shades and forty-eight pixels: the whole library as it would have looked on a grey brick with two batteries too few.",
@@ -165,9 +165,9 @@
       ],
       "preview": "themes/cartridge/preview.jpg",
       "playrax": ">=2.8",
-      "download": "dist/cartridge-1.0.0.zip",
-      "sha256": "a563f05faee856016026e2d01ae8aac9d5a86e93c21c0ae7822a6c0f1c6e5549",
-      "size": 94932
+      "download": "dist/cartridge-1.0.1.zip",
+      "sha256": "72c8b7d94efb9efb5edb2bd6c0eaf22218144241bf6a30bfe29dc8c38086dfeb",
+      "size": 94931
     },
     {
       "id": "channels",
@@ -193,7 +193,7 @@
     {
       "id": "cinema",
       "name": "Cinema",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "kind": "console",
       "summary": "Curtain up. The game's picture fills the screen between two black bars, with stills from the others along the bottom.",
       "description": "Curtain up. The game's picture fills the screen between two black bars, with stills from the others along the bottom.",
@@ -206,8 +206,8 @@
       ],
       "preview": "themes/cinema/preview.jpg",
       "playrax": ">=2.8",
-      "download": "dist/cinema-1.0.0.zip",
-      "sha256": "db8ac0443411419afe98ebdca2a50821be2b52b6f8ba0aff39ccd43a2e8f06f3",
+      "download": "dist/cinema-1.0.1.zip",
+      "sha256": "823b5d957d6e5d8c12b257ad015bd7d0f688cf890c8a60a8c8039b63db908b25",
       "size": 181627
     },
     {
@@ -488,7 +488,7 @@
     {
       "id": "terminal",
       "name": "Terminal",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "kind": "console",
       "summary": "Every game a line on a green screen, and its cover drawn in the only colour the tube has.",
       "description": "Every game a line on a green screen, and its cover drawn in the only colour the tube has.",
@@ -501,9 +501,9 @@
       ],
       "preview": "themes/terminal/preview.jpg",
       "playrax": ">=2.8",
-      "download": "dist/terminal-1.0.0.zip",
-      "sha256": "3cdeb8b07e44166e1b6a3d66358045db9bb1591c5c5c7f04c9b58506695ec71a",
-      "size": 94888
+      "download": "dist/terminal-1.0.1.zip",
+      "sha256": "accad7365c33d56721038b4bc3b864538d24d5d0da47529bb08be7f048af10d1",
+      "size": 94887
     },
     {
       "id": "undertow",

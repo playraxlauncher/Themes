@@ -2,7 +2,7 @@
   "key": "terminal",
   "kind": "console",
   "name": "Terminal",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Playrax",
   "description": "Every game a line on a green screen, and its cover drawn in the only colour the tube has.",
   "tags": [

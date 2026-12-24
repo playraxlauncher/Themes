@@ -2,7 +2,7 @@
   "key": "cinema",
   "kind": "console",
   "name": "Cinema",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Playrax",
   "description": "Curtain up. The game's picture fills the screen between two black bars, with stills from the others along the bottom.",
   "tags": [
