@@ -132,6 +132,7 @@ class Vapour(QWidget):
         self.fill()
 
     def update_all(self) -> None:
+        self.waiting.setVisible(bool(self.h.app.notices.extension_updates()))
         self.left.setVisible(not self.h.at_place)                # the list of games is the library's, and a shop has all of the window
         for child in self.findChildren(Press):
             child.update()
@@ -158,8 +159,8 @@ class Vapour(QWidget):
             panel(p, box, QColor("#4bb4ff" if b.near else BLUE), 2)
             sign(p, "download", box.center(), 15, "#ffffff", 2.4)
         waiting = Press(updates, lambda: h.open("store", show="updates"), width=48, height=24, tip=tr("gui_updates_word"))
-        waiting.setVisible(False)
-        h.app.notices.changed.connect(lambda: waiting.setVisible(bool(h.app.notices.extension_updates())))
+        waiting.setVisible(bool(h.app.notices.extension_updates()))
+        self.waiting = waiting                                   # see update_all: what listens for itself goes on when this window has gone
         name = getpass.getuser()
 
         def account(p, box, b):
