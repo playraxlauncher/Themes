@@ -2,69 +2,46 @@
   "key": "jade",
   "kind": "console",
   "name": "Jade",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "Playrax",
-  "description": "After the Xbox Series consoles: dark glass, square tiles with a green edge, and the game behind them.",
+  "description": "The Xbox Series home: a row of tiles with a larger first one, panes of glass under it, round buttons along the top, and green light moving behind it all.",
   "tags": [
     "Xbox Series X",
-    "Shelf",
-    "Green"
+    "Xbox"
   ],
-  "playrax": ">=2.9",
+  "playrax": ">=2.10",
   "preview": "preview.jpg",
-  "layout": "shelf",
+  "layout": "home",
   "colors": {
-    "background": "#0f1210",
+    "background": "#0c1210",
     "text": "#ffffff",
-    "text_muted": "#cdd3cf",
-    "text_faint": "#9aa39d",
+    "text_muted": "#d0d7d2",
+    "text_faint": "#9fa9a2",
     "accent": "#3fc13f",
     "accent2": "#107c10",
     "panel": "rgba(255,255,255,0.16)",
-    "shade": "#0a0d0b"
+    "shade": "#070b09"
   },
   "background": {
     "art": "hero",
-    "art_opacity": 0.9,
-    "shade": [
-      0.55,
-      0.18,
-      0.5,
-      0.98
+    "art_opacity": 0.85,
+    "colors": [
+      "#10261a",
+      "#0b120e"
     ],
-    "shade_left": 0.35,
-    "glow": [
-      {
-        "color": "accent2",
-        "x": 0.1,
-        "y": 1.0,
-        "size": 0.6,
-        "opacity": 0.35
-      }
-    ]
-  },
-  "cards": {
-    "width": 206,
-    "ratio": 1.0,
-    "gap": 14,
-    "radius": 8,
-    "grow": 1.18,
-    "dim": 0.08,
-    "outline": 4,
-    "shadow": 0.5,
-    "names": "none"
+    "angle": 80,
+    "moves": "glow",
+    "moves_colors": [
+      "#2fae3a",
+      "#0f7a1c"
+    ],
+    "moves_strength": 0.75
   },
   "header": {
-    "title": "Home",
-    "size": 18,
-    "note": false,
+    "title": "Playrax",
     "clock": "12"
   },
-  "details": {
-    "size": 32,
-    "hints": "outline"
-  },
   "motion": {
-    "time": 200
+    "time": 190
   }
 }

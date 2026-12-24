@@ -24,8 +24,24 @@ screen 1080 high and grow with the screen. Shares go from 0 to 1.
 ## layout
 
 `grid`, a wall of covers · `shelf`, one row under the picture of the game · `wheel`, the chosen one large in the
-middle · `list`, the names, with one cover beside them · `cross`, a column of games through a row of the parts of the
-library: all of it, favourites, played last, and every collection. Left and right go from one to the next.
+middle · `list`, the names, with one cover beside them.
+
+These are whole screens, after a console:
+
+| | |
+|---|---|
+| `cross` | PS3. A row of the parts of the library, and the games of the chosen one in a column through it |
+| `tiles` | PS4. A row of squares, the chosen one large, with what there is to know below it and the system's icons above |
+| `strip` | PS5. Small squares along the top, and the game's own picture over all of the screen |
+| `home` | Xbox Series. The game's picture, a row of squares and a row of wide buttons |
+| `blades` | Xbox 360. Coloured pages next to each other, one of them open |
+| `dock` | Switch. Large squares in a row and round buttons under them |
+| `channels` | Wii. Pages of twelve wide pictures, and a clock |
+| `capsules` | Steam's Big Picture. What was played last in a wide row, and the whole library in tabs under it |
+
+Each has a place for favourites, for what was played last and for every collection, and a button for Settings. LB and RB, or
+Q and E, go from one part of the library to the next. The pictures are the size and shape of that console's. Playrax puts
+them together from a game's hero and logo, and uses a square cover from SteamGridDB where there is one.
 
 ## colors
 
@@ -45,6 +61,11 @@ everything that darkens (or, in a light theme, lightens), `favorite`, `running`.
 | `pattern`, `pattern_opacity` | `none`, 0.12 | `scanlines`, `grid` or `dots` |
 | `vignette` | 0 | Dark corners |
 | `letterbox` | 0 | Black bars, as a share of the height. The clock and the buttons move into them |
+| `moves` | `none` | What moves behind everything: `ribbon`, `currents`, `motes`, `embers`, `glow`, `rings` or `lines` |
+| `moves_speed`, `moves_strength` | 1, 1 | How fast, and how much of it can be seen |
+| `moves_colors` | | Two colours for it. The text's and the accent's if you leave it out |
+
+Nothing moves for somebody who has switched animations off, and a slow machine draws it half as often.
 
 ## cards
 

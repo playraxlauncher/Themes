@@ -2,59 +2,52 @@
   "key": "valhalla",
   "kind": "launcher",
   "name": "Valhalla",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "Playrax",
-  "description": "After the Heroic Games Launcher: near-black blue, one bright turquoise, and soft panels for everything.",
+  "description": "The Heroic Games Launcher's window: places down the side, a wide search box, covers with their buttons under them, and a page for a game with its cover fading into it.",
   "tags": [
     "Heroic",
     "Dark",
     "Turquoise"
   ],
-  "playrax": ">=2.9",
+  "playrax": ">=2.10",
   "preview": "preview.jpg",
   "dark": true,
   "extends": "midnight",
   "colors": {
-    "base": "#0c0e17",
-    "surface": "#121523",
-    "raised": "#161a2b",
-    "elevated": "#1e2339",
-    "input": "#10131f",
-    "accent": "#1becde",
-    "accent2": "#2a8cff",
-    "text": "#eef1fa",
-    "text_muted": "#a3a9c2",
-    "text_faint": "#767d99",
-    "border": "rgba(150,165,220,0.13)",
-    "success": "#3ddc97",
-    "warning": "#ffb84d",
+    "base": "#0a1012",
+    "surface": "#151c1f",
+    "raised": "#141c1f",
+    "elevated": "#243034",
+    "input": "#1a2326",
+    "accent": "#39d9f9",
+    "accent2": "#8fb4ff",
+    "text": "#f3f7f8",
+    "text_muted": "#a6b2b6",
+    "text_faint": "#7d8a8f",
+    "border": "rgba(200,230,240,0.13)",
+    "success": "#12d18e",
+    "warning": "#f0b429",
     "danger": "#ff5c6c"
   },
   "metrics": {
-    "radius": 10,
-    "radius_small": 8,
-    "radius_large": 14,
-    "row_height": 38,
+    "radius": 8,
+    "radius_small": 6,
+    "radius_large": 12,
+    "row_height": 34,
     "padding_x": 16,
-    "sidebar_width": 280,
-    "letter_spacing": 0.6,
-    "icon_weight": 2.0
+    "letter_spacing": 0.4,
+    "icon_weight": 1.9
   },
   "style": {
     "sidebar": "panel",
     "rows": "tint",
     "buttons": "soft",
-    "primary": "solid",
+    "primary": "gradient",
     "tabs": "underline",
     "hero": "full",
     "headings": "plain",
     "rule": "none"
   },
-  "backdrop": {
-    "colors": [
-      "#0f1220",
-      "#0a0c14"
-    ],
-    "angle": 90
-  }
+  "backdrop": {}
 }

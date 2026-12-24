@@ -2,22 +2,23 @@
   "key": "blades",
   "kind": "console",
   "name": "Blades",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "Playrax",
-  "description": "After the Xbox 360: a pale sweep of rings, glossy covers standing on a floor, and green for go.",
+  "description": "The Xbox 360 as it first was: one page for each part of the library, sweeping past each other, with the edges of the others standing to the left and right. The game's box stands beside the list.",
   "tags": [
     "Xbox 360",
-    "Wheel",
-    "Light"
+    "Xbox"
   ],
-  "playrax": ">=2.9",
+  "playrax": ">=2.10",
   "preview": "preview.jpg",
-  "layout": "wheel",
+  "layout": "blades",
+  "dark": false,
+  "extends": "daylight",
   "colors": {
-    "background": "#dfe5e2",
-    "text": "#1d2420",
+    "background": "#dfe6e1",
+    "text": "#26302a",
     "text_muted": "#46504a",
-    "text_faint": "#66716a",
+    "text_faint": "#5f6a63",
     "accent": "#5a9e0f",
     "accent2": "#8cc63f",
     "panel": "rgba(40,60,45,0.14)",
@@ -25,48 +26,25 @@
     "running": "#2f8f2f",
     "favorite": "#e08a00"
   },
-  "dark": false,
-  "extends": "daylight",
   "background": {
     "art": "none",
     "colors": [
-      "#f6f9f7",
-      "#dfe5e2",
-      "#b9c4be"
+      "#fbfdfb",
+      "#dfe6e1",
+      "#aebbb2"
     ],
     "angle": 90,
-    "image": "rings.png",
-    "fit": "cover",
-    "opacity": 1.0,
-    "shade": [
-      0.0,
-      0.0,
-      0.0,
-      0.35
-    ]
-  },
-  "cards": {
-    "width": 270,
-    "ratio": 1.4,
-    "gap": 22,
-    "radius": 8,
-    "grow": 1.0,
-    "dim": 0.16,
-    "outline": 4,
-    "shadow": 0.45,
-    "reflect": 0.32
+    "moves": "rings",
+    "moves_colors": [
+      "#ffffff",
+      "#8fbf3a"
+    ],
+    "moves_strength": 0.9
   },
   "header": {
-    "title": "games",
-    "size": 24,
-    "note": false
-  },
-  "details": {
-    "align": "center",
-    "size": 28,
-    "hints": "pills"
+    "clock": "12"
   },
   "motion": {
-    "time": 230
+    "time": 200
   }
 }

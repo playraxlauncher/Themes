@@ -16,8 +16,8 @@ the theme took Settings away, they are stuck with it.
 
 - The Settings button can be seen, has a readable icon, and does what it says when it is pressed.
 - A stylesheet does not hide, shrink, cover or empty the buttons of the window.
-- A `layout.py` shows Playrax's own `library_panel`, which has the button on it, or a button of its own that calls
-  `host.open("settings")`. That button is on the screen from the start and is not inside a menu.
+- A `layout.py` shows Playrax's own `library_panel`, which has the button on it, everything in `host.entries()`, or a button
+  of its own that calls `host.open("settings")`. That button is on the screen from the start and is not inside a menu.
 - Nothing in a theme changes the settings, takes over Ctrl+, or puts the theme back on after somebody chose another.
 - A console theme leaves T and X alone. They go to the next theme.
 
@@ -32,6 +32,8 @@ has locked you out: Ctrl+, opens Settings under any theme, there is a Settings e
 - A `preview.jpg` of Playrax with the theme on, 1280x792. `python3 tools/shoot.py <key>` takes it.
 - A `name` of its own. A theme can be inspired by another program or a console. Then the description says so and the tags
   have its name in them, and the theme itself is called something else and ships none of its logos, sounds or fonts.
+- One that is after another launcher has that launcher's window, with its own `layout.py`. Its colours on Playrax's window
+  are not enough. One that is after a console uses that console's screen, and what moves behind it.
 - A `description` of one or two sentences that says what it looks like.
 - `version`, `author`, `license`, and `tags` people would search for: light or dark, the main colour, what it is after.
 

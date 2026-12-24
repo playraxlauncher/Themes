@@ -2,30 +2,30 @@
   "key": "frostgate",
   "kind": "launcher",
   "name": "Frostgate",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "Playrax",
-  "description": "After Battle.net: midnight blue with cold light coming in from above, and a wide blue button.",
+  "description": "Battle.net's window: big words along the top, a strip with a picture for every game, and the chosen one's art over all of the rest, with a wide blue button at the foot of it.",
   "tags": [
     "Battle.net",
     "Dark",
     "Blue"
   ],
-  "playrax": ">=2.9",
+  "playrax": ">=2.10",
   "preview": "preview.jpg",
   "dark": true,
   "extends": "midnight",
   "colors": {
-    "base": "#0d111a",
-    "surface": "rgba(18,23,35,0.82)",
-    "raised": "#151b29",
-    "elevated": "#1f283b",
-    "input": "#0f1420",
-    "accent": "#2f9bff",
+    "base": "#0f1116",
+    "surface": "#15171e",
+    "raised": "#1b1e27",
+    "elevated": "#262a36",
+    "input": "#0d0f14",
+    "accent": "#148eff",
     "accent2": "#0a5cc4",
-    "text": "#edf2fb",
-    "text_muted": "#9facc4",
-    "text_faint": "#75829b",
-    "border": "rgba(120,165,235,0.16)"
+    "text": "#ffffff",
+    "text_muted": "#b4b8c4",
+    "text_faint": "#7f8596",
+    "border": "rgba(140,160,210,0.16)"
   },
   "metrics": {
     "radius": 4,
@@ -38,30 +38,14 @@
     "sidebar_margin": 10
   },
   "style": {
-    "sidebar": "floating",
+    "sidebar": "panel",
     "rows": "outline",
     "buttons": "outline",
-    "primary": "gradient",
+    "primary": "solid",
     "tabs": "underline",
     "hero": "full",
     "headings": "upper",
     "rule": "short"
   },
-  "backdrop": {
-    "colors": [
-      "#13233d",
-      "#0d111a",
-      "#0a0d14"
-    ],
-    "angle": 90,
-    "glow": [
-      {
-        "color": "accent",
-        "x": 0.5,
-        "y": -0.12,
-        "size": 0.55,
-        "opacity": 0.26
-      }
-    ]
-  }
+  "backdrop": {}
 }
