@@ -1,14 +1,16 @@
 """Battle.net's window: big words along the top, a strip with a picture for every game, and the chosen one's art over all of the rest."""
 
 from PySide6.QtCore import QPointF, QRectF, Qt
-from PySide6.QtGui import QColor, QLinearGradient, QPen
+from PySide6.QtGui import QColor, QLinearGradient
 from PySide6.QtWidgets import QWidget
 
-from playrax.api.layout import (MIDDLE, Covers, Go, Look, Painted, Press, Search, Section, across, breadth, clear, column, description, details, host,
+from playrax.api.layout import (MIDDLE, Covers, Go, Look, MenuLook, Painted, Press, Search, Section, across, brand, breadth, clear, column, description, details, host,
                                 last_played, lettering, panel, played, release_year, row, sign, tr, write)
 
 BACK, BAR, GLASS, LINE = "#0f1116", "#15171e", "#1b1e27", "#2a2e3a"
 INK, SOFT, FAINT, BLUE = "#ffffff", "#b4b8c4", "#7f8596", "#148eff"
+
+MENU = MenuLook(back="#22252f", line="#343948", ink="#e8eaf0", soft="#9298a8", hover="#313645", accent=BLUE, on_accent=INK, radius=6, round_rows=4, tick="box")
 
 
 def build(window, parent):
@@ -19,6 +21,7 @@ class Frostgate(QWidget):
     def __init__(self, h, parent):
         super().__init__(parent)
         self.h = h
+        h.menu_look = MENU
         self.wall = Covers(h, card=self.card, heading=self.heading, margins=(40, 14, 40, 30), back=lambda p, r: p.fillRect(r, QColor(BACK)))
         self.wall.opened.connect(h.open_game)
         self.wall.started.connect(h.play)
@@ -52,15 +55,7 @@ class Frostgate(QWidget):
         bar = Painted(lambda p, r: (p.fillRect(r, QColor(BAR)), p.fillRect(QRectF(0, r.bottom() - 1, r.width(), 1), QColor(LINE))), height=62)
 
         def mark(p, r):
-            m = QPointF(r.center().x() - 6, r.center().y())
-            p.setBrush(Qt.BrushStyle.NoBrush)
-            for turn in (0, 60, 120):                     # three rings through each other
-                p.save()
-                p.translate(m)
-                p.rotate(turn)
-                p.setPen(QPen(QColor("#3fb4ff"), 2.2))
-                p.drawEllipse(QPointF(0, 0), 17, 7)
-                p.restore()
+            brand(p, QRectF(r.left() + 6, r.center().y() - 19, 38, 38), "#3fb4ff")
             sign(p, "chevron_down", QPointF(r.right() - 10, r.center().y()), 11, SOFT, 2.4)
         entries = {name: (icon, words, run) for name, icon, words, run in h.entries()}
 
@@ -96,6 +91,9 @@ class Frostgate(QWidget):
         right = [tool(icon, words_, run) for key, icon, words_, run in h.extension_entries() if key.startswith("button:")]
         if "console" in entries:
             right.append(tool("gamepad", entries["console"][1], entries["console"][2]))
+        narrow = tool("filter", tr("gui_filter_panel_title"), None)
+        narrow.clicked.connect(lambda _=False: h.filter_menu(narrow))
+        right.insert(0, narrow)
         right.append(tool("gear", tr("gui_settings"), entries["settings"][2]))
         line = row(12, logo, 10, *words, None, search, 10, *right, 6)
         h.dock_notices(line)

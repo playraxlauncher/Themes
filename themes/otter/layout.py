@@ -4,12 +4,12 @@ from PySide6.QtCore import QPointF, QRectF
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QScrollArea, QWidget
 
-from playrax.api.layout import (MIDDLE, Covers, Go, Look, Painted, Press, Search, Section, breadth, column, host, last_played, panel, played, row, sign, swap,
-                                tr, write)
+from playrax.api.layout import (MIDDLE, Covers, Go, Look, MenuLook, Painted, Press, Row, Search, Section, breadth, column, host, last_played, panel, played,
+                                recently, row, sign, swap, tr, write)
 
 BACK, BAR, SIDE, LINE, HOVER = "#242424", "#303030", "#2a2a2a", "#1b1b1b", "#3c3c3c"
 INK, SOFT, AMBER = "#ffffff", "#c0bfbc", "#ff9d2e"
-ORDER = {"name": "sort_name", "recent": "sort_recent", "playtime": "sort_playtime"}
+MENU = MenuLook(back="#383838", line="#4c4c4c", ink="#ffffff", soft="#b0b0b0", hover="#4a4a4a", accent=AMBER, on_accent="#242424", radius=12, round_rows=7, tick="box")
 
 
 def build(window, parent):
@@ -19,8 +19,9 @@ def build(window, parent):
 class Otter(QWidget):
     def __init__(self, h, parent):
         super().__init__(parent)
-        self.h, self.place_, self.big = h, "games", True
-        self.wall = Covers(h, card=self.card, margins=(16, 12, 16, 16), back=lambda p, r: p.fillRect(r, QColor(BACK)))
+        self.h, self.place_, self.wide = h, "games", 168
+        h.menu_look = MENU
+        self.wall = Covers(h, card=self.card, heading=self.heading, margins=(20, 14, 20, 16), back=lambda p, r: p.fillRect(r, QColor(BACK)))
         self.wall.opened.connect(self.choose)
         self.wall.started.connect(h.play)
         self.wall.asked.connect(lambda game, pos: (self.choose(game), h.game_menu(game, pos)))
@@ -44,7 +45,7 @@ class Otter(QWidget):
 
     def choose(self, game) -> None:
         """One click chooses a game, and the foot of the window is about it. Its page is a button there."""
-        self.wall.chosen = game.id
+        self.wall.choose(game.id)
         self.h.select(game)
         self.foot.show_game(game)
 
@@ -69,19 +70,24 @@ class Otter(QWidget):
 
         def more(button):
             h.menu(button, [*(entries[n][1:] for n in ("console", "store") if n in entries), (tr("themes_title"), lambda: h.open("theme_store")),
-                            *(entries[n][1:] for n in ("logs",) if n in entries), None, *((tr(w), lambda k=k: h.set_sort(k)) for k, w in ORDER.items()), None,
+                            *(entries[n][1:] for n in ("logs",) if n in entries), None, Row(tr("sort_title"), heading=True), *h.order_rows(), None,
                             entries["settings"][1:]])
         left = [tool(entries["add"][0], entries["add"][1], lambda _b: entries["add"][2]())] if "add" in entries else []
-        line = row(10, *left, None, (search, 6), None, tool("grid", tr("gui_size_word"), lambda _b: self.resize_covers()),
-                   tool("sliders", tr("gui_filter_panel_title"), lambda _b: h.toggle_filters()), tool("gear", tr("gui_settings"), lambda _b: entries["settings"][2]()),
+        line = row(10, *left, None, (search, 6), None, tool("grid", tr("gui_size_word"), self.sizes),
+                   tool("filter", tr("gui_filter_panel_title"), lambda b: h.filter_menu(b)), tool("gear", tr("gui_settings"), lambda _b: entries["settings"][2]()),
                    tool("more", tr("gui_more_word"), more), 4)
         h.dock_notices(line)
         line.addSpacing(10)
         column(7, line, 7, parent=bar)
         return bar
 
-    def resize_covers(self) -> None:
-        self.big = not self.big
+    SIZES = ((112, "gui_size_small"), (140, "gui_size_medium"), (168, "gui_size_large"), (232, "gui_size_huge"))
+
+    def sizes(self, button) -> None:
+        self.h.menu(button, [Row(tr(words), lambda w=w: self.resize_covers(w), on=lambda w=w: self.wide == w, keep=True, many=False) for w, words in self.SIZES])
+
+    def resize_covers(self, wide: int) -> None:
+        self.wide = wide
         self.fill()
 
     # ── down the side ──
@@ -135,9 +141,13 @@ class Otter(QWidget):
             if self.place_[:1] == "+" and self.place_[1:] not in shelves:
                 self.place_ = "games"
         key = self.place_
-        if key == "recent":
-            games = sorted((g for g in games if h.last_played(g)), key=h.last_played, reverse=True)
-        elif key == "favorites":
+        look = Look(width=self.wide, ratio=4 / 3, gap=(18, 10), radius=6, foot=46, fill=False)
+        self.wall.empty = tr("recent_none") if key == "recent" else True
+        if key == "recent":                              # by when, and wide: not the same page in another order
+            self.wall.show_sections(recently(h, games, Look(width=self.wide * 1.9, ratio=0.47, gap=(18, 10), radius=6, foot=50, fill=False), heading=44))
+            self.redraw()
+            return
+        if key == "favorites":
             games = [g for g in games if h.is_favorite(g)]
         elif key == "missing":
             games = [g for g in games if self.wall.state(g) == "missing"]
@@ -145,20 +155,27 @@ class Otter(QWidget):
             games = [g for g in games if getattr(g, f"is_{key}")]
         elif key.startswith("+"):
             games = h.collections().get(key[1:], [])
-        look = Look(width=150 if self.big else 108, ratio=4 / 3, gap=(18, 6), radius=3, foot=46, fill=False)
         self.wall.show_sections([Section("", games, look, heading=0)])
         self.redraw()
+
+    @staticmethod
+    def heading(p, r, section, _n, _wall) -> None:
+        write(p, r.adjusted(0, 0, 0, -6), section.title, 16, INK, bold=700)
 
     def card(self, c) -> None:
         p, box, foot = c.p, c.box, c.foot
         if c.chosen or c.near:
             line = QColor(AMBER) if c.chosen else QColor(255, 255, 255, round(110 * c.near))
-            panel(p, box.adjusted(-2, -2, 2, 2), QColor(0, 0, 0, 0), 5, line, 2.5 if c.chosen else 1.5)
+            panel(p, box.adjusted(-2, -2, 2, 2), QColor(0, 0, 0, 0), 8, line, 2.5 if c.chosen else 1.5)
         badge = QRectF(box.right() - 23, box.bottom() - 23, 20, 20)
         panel(p, badge, QColor(20, 20, 20, 190), 4)
         sign(p, "grid" if c.game.platform == "windows" else "terminal", badge.center(), 13, INK, 2.0)
         if c.state == "stop":
             panel(p, QRectF(box.left() + 6, box.top() + 6, 12, 12), QColor("#57e389"), 6, QColor(0, 0, 0, 120))
+        if box.width() > box.height():
+            write(p, QRectF(foot.left(), foot.top() + 5, foot.width(), 18), c.game.name, 13, INK, bold=600, align=MIDDLE)
+            write(p, QRectF(foot.left(), foot.top() + 22, foot.width(), 18), f"{last_played(self.h, c.game)}  ·  {played(c.game)}", 12, SOFT, align=MIDDLE)
+            return
         # Two lines, in the middle, as many as the name needs.
         words, lines, line = c.game.name.split(), [], ""
         for word in words:

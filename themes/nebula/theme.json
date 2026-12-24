@@ -2,15 +2,15 @@
   "key": "nebula",
   "kind": "launcher",
   "name": "Nebula",
-  "version": "2.0.1",
+  "version": "3.0.0",
   "author": "Playrax",
-  "description": "GOG Galaxy's window: a see-through column of views and collections, a large thin heading, covers side by side that you make larger or smaller, and violet light behind it.",
+  "description": "GOG Galaxy's window: a see-through column of views and bookmarks, covers shoulder to shoulder with a slider for their size, what was played recently by day, and a page for each game with its cover, its facts on glass and its picture fading into the window.",
   "tags": [
     "GOG Galaxy",
     "Dark",
     "Purple"
   ],
-  "playrax": ">=2.10",
+  "playrax": ">=2.11",
   "preview": "preview.jpg",
   "dark": true,
   "extends": "obsidian",
@@ -72,5 +72,6 @@
         "opacity": 0.12
       }
     ]
-  }
+  },
+  "qss": "QMenu { background: #2a2338; border: 1px solid #40384f; border-radius: 6px; padding: 6px; } QMenu::item { color: #f4f0fa; border-radius: 4px; padding: 7px 26px 7px 12px; } QMenu::item:selected { background: #3d3350; } QMenu::item:disabled { color: #a69bb8; } QMenu::separator { height: 1px; background: #40384f; margin: 5px 8px; }"
 }

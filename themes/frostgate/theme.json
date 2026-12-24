@@ -2,7 +2,7 @@
   "key": "frostgate",
   "kind": "launcher",
   "name": "Frostgate",
-  "version": "2.0.1",
+  "version": "3.0.0",
   "author": "Playrax",
   "description": "Battle.net's window: big words along the top, a strip with a picture for every game, and the chosen one's art over all of the rest, with a wide blue button at the foot of it.",
   "tags": [
@@ -10,7 +10,7 @@
     "Dark",
     "Blue"
   ],
-  "playrax": ">=2.10",
+  "playrax": ">=2.11",
   "preview": "preview.jpg",
   "dark": true,
   "extends": "midnight",
@@ -47,5 +47,6 @@
     "headings": "upper",
     "rule": "short"
   },
-  "backdrop": {}
+  "backdrop": {},
+  "qss": "QMenu { background: #22252f; border: 1px solid #343948; border-radius: 6px; padding: 6px; } QMenu::item { color: #e8eaf0; border-radius: 4px; padding: 7px 26px 7px 12px; } QMenu::item:selected { background: #313645; } QMenu::item:disabled { color: #9298a8; } QMenu::separator { height: 1px; background: #343948; margin: 5px 8px; }"
 }

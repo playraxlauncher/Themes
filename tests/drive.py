@@ -70,7 +70,7 @@ def drive(theme: str, home: str) -> dict:
     host_type.game_menu = lambda _self, game, _pos, **_k: asked.append("game_menu")
     menus: list = []
 
-    def menu(_self, _at, entries):
+    def menu(_self, _at, entries, **_more):
         asked.append("menu")
         menus.append(list(entries))
     host_type.menu = host_type.menu_at = menu

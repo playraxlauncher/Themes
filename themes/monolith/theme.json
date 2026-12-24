@@ -2,23 +2,23 @@
   "key": "monolith",
   "kind": "launcher",
   "name": "Monolith",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "author": "Playrax",
-  "description": "The Epic Games Launcher's window: a dark column of places, the library in tall rounded cards with what they do under them, and filters down the right.",
+  "description": "The Epic Games Launcher of October 2026: places along the top, a wall of bare covers, collections as cards, a downloads page, and a game beside the list with its picture, Play and what is known about it.",
   "tags": [
     "Epic Games",
     "Dark",
     "Neutral"
   ],
-  "playrax": ">=2.10",
+  "playrax": ">=2.11",
   "preview": "preview.jpg",
   "dark": true,
   "extends": "obsidian",
   "colors": {
     "base": "#101014",
     "surface": "#18181c",
-    "raised": "#18181c",
-    "elevated": "#2e2e33",
+    "raised": "#202024",
+    "elevated": "#202024",
     "input": "#202024",
     "accent": "#26bbff",
     "accent2": "#0f7ad6",
@@ -46,5 +46,6 @@
     "hero": "framed",
     "headings": "plain",
     "rule": "none"
-  }
+  },
+  "qss": "QMenu { background: #202024; border: 1px solid #37373d; border-radius: 10px; padding: 6px; } QMenu::item { color: #f5f5f5; border-radius: 6px; padding: 7px 26px 7px 12px; } QMenu::item:selected { background: #34343a; } QMenu::item:disabled { color: #9a9aa2; } QMenu::separator { height: 1px; background: #37373d; margin: 5px 8px; }"
 }

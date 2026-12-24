@@ -4,10 +4,13 @@ from PySide6.QtCore import QPointF, QRectF
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QWidget
 
-from playrax.api.layout import (MIDDLE, Covers, Look, Painted, Press, Search, Section, breadth, column, host, last_played, panel, row, sign, tr, write)
+from playrax.api.layout import (MIDDLE, Covers, Look, MenuLook, Painted, Press, Search, Section, brand, breadth, column, host, last_played, panel, recently,
+                                row, sign, tr, write)
 
 BACK, SIDE, FIELD, LINE = "#151515", "#0f0f0f", "#2b2a2a", "#383434"
 INK, SOFT, FAINT, RED = "#ffffff", "#b9b9b9", "#868686", "#fa5c5c"
+
+MENU = MenuLook(back="#262424", line="#443f3f", ink=INK, soft="#a09a9a", hover="#3a3636", accent=RED, on_accent=INK, radius=3, round_rows=2, tick="box")
 
 
 def build(window, parent):
@@ -18,6 +21,7 @@ class Bazaar(QWidget):
     def __init__(self, h, parent):
         super().__init__(parent)
         self.h, self.place_ = h, "collections"
+        h.menu_look = MENU
         self.wall = Covers(h, card=self.card, heading=self.heading, margins=(26, 10, 26, 30), back=lambda p, r: p.fillRect(r, QColor(BACK)))
         self.wall.opened.connect(h.open_game)
         self.wall.started.connect(h.play)
@@ -51,10 +55,8 @@ class Bazaar(QWidget):
             return Press(paint, run, height=40, on=on)
 
         def mark(p, r):
-            m = QRectF(42, r.center().y() - 17, 40, 34)
-            panel(p, m, QColor(INK), 6)
-            sign(p, "gamepad", m.center(), 26, SIDE, 2.4)
-            write(p, QRectF(92, 0, 120, r.height()), "playrax", 24, INK, bold=800)
+            brand(p, QRectF(36, r.center().y() - 20, 40, 40), RED)
+            write(p, QRectF(86, 0, 120, r.height()), "playrax", 24, INK, bold=800)
         search = Search(h, f"QLineEdit{{background:#191919;border:1px solid {LINE};border-radius:2px;color:{INK};padding:0 8px 0 32px;font-size:13px;min-height:32px;}}"
                            f"QLineEdit:focus{{border-color:{RED};}}", icon_at=10)
         search.textEdited.connect(lambda _t: h.show_home())
@@ -96,7 +98,7 @@ class Bazaar(QWidget):
         bar = Painted(lambda p, r: p.fillRect(r, QColor(BACK)), height=134)
 
         def title(p, r):
-            write(p, r, tr("gui_collections") if self.place_ == "collections" else tr("gui_library_label") if self.place_ == "library" else self.place_[1:], 15, INK, bold=500)
+            write(p, r, tr("gui_collections") if self.place_ == "collections" else tr("gui_library_label") if self.place_ == "library" else {"+recent": tr("sort_recent"), "+favorites": tr("gui_favorites")}.get(self.place_, self.place_[1:]), 15, INK, bold=500)
 
         def address(p, r):
             panel(p, r, QColor(FIELD), 2)
@@ -115,12 +117,14 @@ class Bazaar(QWidget):
                 sign(p, "sort", QPointF(17, r.center().y()), 13, INK if on else SOFT, 2.2)
                 write(p, r.adjusted(30, 0, 0, 0), words, 13, INK if on or b.near else SOFT, bold=600)
             return Press(paint, lambda: (h.set_sort(key), self.redraw()), width=round(breadth(words, 13, 600)) + 46, height=30)
+        narrow = tool("filter", None, tr("gui_filter_panel_title"))
+        narrow.clicked.connect(lambda _=False: h.filter_menu(narrow, sort=False))
         first = row(26, (self.title, 1))
         h.dock_notices(first)
         first.addSpacing(18)
         second = row(20, tool("chevron_left", h.show_home, tr("gui_library_label")), tool("chevron_right", lambda: h.open_game(h.selected()), tr("gui_details_word")),
                      tool("refresh", h.app.look_again, tr("library_refresh_button")), 8, (self.address, 1), 10,
-                     tool("filter", h.toggle_filters, tr("gui_filter_panel_title")), 20)
+                     narrow, 20)
         third = row(None, order("name", tr("sort_name")), order("recent", tr("sort_recent")), order("playtime", tr("sort_playtime")), None)
         column(8, first, 4, second, 14, third, None, parent=bar)
         return bar
@@ -129,15 +133,16 @@ class Bazaar(QWidget):
         h, games = self.h, self.h.visible()
         strip = Look(width=196, ratio=0.794, gap=(14, 30), radius=1, row=True)
         if self.place_ == "collections":
-            recent = sorted((g for g in games if h.last_played(g)), key=h.last_played, reverse=True)[:20]
+            recent = [g for s in recently(h, games, strip) for g in s.games]
             liked = [g for g in games if h.is_favorite(g)]
             sections = [Section(tr("sort_recent"), recent, strip, note="+recent", heading=48), Section(tr("gui_favorites"), liked, strip, note="+favorites", heading=48),
                         *(Section(name, some, strip, note="+" + name, heading=48) for name, some in h.collections().items()),
                         Section(tr("gui_all_games"), games, strip, note="library", heading=48)]
+        elif self.place_ == "+recent":
+            sections = recently(h, games, Look(width=300, ratio=0.5, gap=(14, 14), radius=1, foot=34), heading=48)
         else:
             key = self.place_[1:]
-            some = games if self.place_ == "library" else sorted((g for g in games if h.last_played(g)), key=h.last_played, reverse=True) if key == "recent" \
-                else [g for g in games if h.is_favorite(g)] if key == "favorites" else h.collections().get(key, [])
+            some = games if self.place_ == "library" else [g for g in games if h.is_favorite(g)] if key == "favorites" else h.collections().get(key, [])
             sections = [Section("", some, Look(width=196, ratio=0.794, gap=(14, 14), radius=1, foot=34), heading=0)]
         self.wall.show_sections(sections)
         self.title.update()
@@ -148,6 +153,8 @@ class Bazaar(QWidget):
         x = write(p, line, section.title, 20, INK, bold=300) + 14
         x += write(p, line.adjusted(x, 3, 0, 0), f"{len(section.games)} {tr('gui_games_word').lower()}", 13, FAINT, bold=600) + 18
         words = tr("gui_open_word") + "…"
+        if self.place_ == "+recent":
+            return
         link = QRectF(r.right() - breadth(words, 14, 500) - 8, line.top(), breadth(words, 14, 500) + 8, line.height())
         write(p, link, words, 14, INK if link.contains(wall._pointer) else SOFT, bold=500)
         wall._hot.append((link, "all:" + section.note, None))

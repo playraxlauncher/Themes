@@ -67,7 +67,7 @@
     {
       "id": "bazaar",
       "name": "Bazaar",
-      "version": "2.0.0",
+      "version": "3.0.0",
       "kind": "launcher",
       "summary": "The itch app's window: near-black, a narrow column of places with the last game you played in it, and a row of small pictures for every collection.",
       "description": "The itch app's window: near-black, a narrow column of places with the last game you played in it, and a row of small pictures for every collection.",
@@ -80,11 +80,11 @@
         "Red"
       ],
       "preview": "themes/bazaar/preview.jpg",
-      "playrax": ">=2.10",
+      "playrax": ">=2.11",
       "code": true,
-      "download": "dist/bazaar-2.0.0.zip",
-      "sha256": "d8350700d9a865aa54b81880b1d906d0d11766afeb93d6f42d69bfa7f882f3ca",
-      "size": 4519
+      "download": "dist/bazaar-3.0.0.zip",
+      "sha256": "b020e021895b0215ee47ac7fc86881eb29d6e70d97be45fd58556e3f8b86be6c",
+      "size": 4829
     },
     {
       "id": "bigscreen",
@@ -297,7 +297,7 @@
     {
       "id": "frostgate",
       "name": "Frostgate",
-      "version": "2.0.1",
+      "version": "3.0.0",
       "kind": "launcher",
       "summary": "Battle.net's window: big words along the top, a strip with a picture for every game, and the chosen one's art over all of the rest, with a wide blue button at the foot of it.",
       "description": "Battle.net's window: big words along the top, a strip with a picture for every game, and the chosen one's art over all of the rest, with a wide blue button at the foot of it.",
@@ -310,11 +310,11 @@
         "Blue"
       ],
       "preview": "themes/frostgate/preview.jpg",
-      "playrax": ">=2.10",
+      "playrax": ">=2.11",
       "code": true,
-      "download": "dist/frostgate-2.0.1.zip",
-      "sha256": "8d26449d565fcee943a7d053380b6db14846a93d97917403d15963989f69aab0",
-      "size": 5808
+      "download": "dist/frostgate-3.0.0.zip",
+      "sha256": "2515d9e0a463451688b4708fd7b1891c8508042f1e4acd90b8efaf59e5f3f9e8",
+      "size": 5999
     },
     {
       "id": "graphite",
@@ -380,10 +380,10 @@
     {
       "id": "monolith",
       "name": "Monolith",
-      "version": "2.0.0",
+      "version": "3.0.0",
       "kind": "launcher",
-      "summary": "The Epic Games Launcher's window: a dark column of places, the library in tall rounded cards with what they do under them, and filters down the right.",
-      "description": "The Epic Games Launcher's window: a dark column of places, the library in tall rounded cards with what they do under them, and filters down the right.",
+      "summary": "The Epic Games Launcher of October 2026: places along the top, a wall of bare covers, collections as cards, a downloads page, and a game beside the list with its picture, Play and what is known about it.",
+      "description": "The Epic Games Launcher of October 2026: places along the top, a wall of bare covers, collections as cards, a downloads page, and a game beside the list with its picture, Play and what is known about it.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
@@ -393,19 +393,19 @@
         "Neutral"
       ],
       "preview": "themes/monolith/preview.jpg",
-      "playrax": ">=2.10",
+      "playrax": ">=2.11",
       "code": true,
-      "download": "dist/monolith-2.0.0.zip",
-      "sha256": "42bfe88ec768dd5bc7c1b288e90037ec2a195be9d05d5aa40960cb199bad580b",
-      "size": 4130
+      "download": "dist/monolith-3.0.0.zip",
+      "sha256": "ff7885e064bc88de5fa11bec9e8a06f87b291b3872ad3ca4ee709a725a0fef5a",
+      "size": 9176
     },
     {
       "id": "nebula",
       "name": "Nebula",
-      "version": "2.0.1",
+      "version": "3.0.0",
       "kind": "launcher",
-      "summary": "GOG Galaxy's window: a see-through column of views and collections, a large thin heading, covers side by side that you make larger or smaller, and violet light behind it.",
-      "description": "GOG Galaxy's window: a see-through column of views and collections, a large thin heading, covers side by side that you make larger or smaller, and violet light behind it.",
+      "summary": "GOG Galaxy's window: a see-through column of views and bookmarks, covers shoulder to shoulder with a slider for their size, what was played recently by day, and a page for each game with its cover, its facts on glass and its picture fading into the window.",
+      "description": "GOG Galaxy's window: a see-through column of views and bookmarks, covers shoulder to shoulder with a slider for their size, what was played recently by day, and a page for each game with its cover, its facts on glass and its picture fading into the window.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
@@ -415,16 +415,16 @@
         "Purple"
       ],
       "preview": "themes/nebula/preview.jpg",
-      "playrax": ">=2.10",
+      "playrax": ">=2.11",
       "code": true,
-      "download": "dist/nebula-2.0.1.zip",
-      "sha256": "a25de9fe4305d0d3d8d3531ccc7b5c8ed6eadafe0891ce68ab6d0ccf41e0f0b0",
-      "size": 17020
+      "download": "dist/nebula-3.0.0.zip",
+      "sha256": "bc7422e3c262ee9c8874a213b7d19194f037d6b59eebbc89473878696b41cec9",
+      "size": 20025
     },
     {
       "id": "otter",
       "name": "Otter",
-      "version": "2.0.0",
+      "version": "3.0.0",
       "kind": "launcher",
       "summary": "Lutris' window: one bar along the top, the places games come from down the side, covers with their names under them, and the chosen game along the foot with its button and three facts.",
       "description": "Lutris' window: one bar along the top, the places games come from down the side, covers with their names under them, and the chosen game along the foot with its button and three facts.",
@@ -437,11 +437,11 @@
         "Dark"
       ],
       "preview": "themes/otter/preview.jpg",
-      "playrax": ">=2.10",
+      "playrax": ">=2.11",
       "code": true,
-      "download": "dist/otter-2.0.0.zip",
-      "sha256": "34c4c3d8bde84380194070cd4d4cfd78d313592ad3c7057dde9880e0d82ef507",
-      "size": 4779
+      "download": "dist/otter-3.0.0.zip",
+      "sha256": "70af39ebd58f8a6083c97a21388500897a692497ed43a5f3f991d4c9da904be5",
+      "size": 5272
     },
     {
       "id": "paper",
@@ -528,10 +528,10 @@
     {
       "id": "valhalla",
       "name": "Valhalla",
-      "version": "2.0.1",
+      "version": "3.0.0",
       "kind": "launcher",
-      "summary": "The Heroic Games Launcher's window: places down the side, a wide search box, covers with their buttons under them, and a page for a game with its cover fading into it.",
-      "description": "The Heroic Games Launcher's window: places down the side, a wide search box, covers with their buttons under them, and a page for a game with its cover fading into it.",
+      "summary": "Heroic's window: places down the side, categories and filters over the covers, letters to jump by, a bar with settings and play under each cover, and two panels for a game.",
+      "description": "Heroic's window: places down the side, categories and filters over the covers, letters to jump by, a bar with settings and play under each cover, and two panels for a game.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
@@ -541,19 +541,19 @@
         "Turquoise"
       ],
       "preview": "themes/valhalla/preview.jpg",
-      "playrax": ">=2.10",
+      "playrax": ">=2.11",
       "code": true,
-      "download": "dist/valhalla-2.0.1.zip",
-      "sha256": "d2b5cb970915c970e7494988075ae55d957a2f4e4bd72dbdbd5ee9706ba8fb66",
-      "size": 6611
+      "download": "dist/valhalla-3.0.0.zip",
+      "sha256": "81e77fbf7dfeca9ff9d24341dc136dbd029083ebdb1112c7f50990d44d4e55eb",
+      "size": 8325
     },
     {
       "id": "vapour",
       "name": "Vapour",
-      "version": "2.0.0",
+      "version": "3.0.0",
       "kind": "launcher",
-      "summary": "Steam's window: the store, the library and the rest in big words along the top, the list of games down the side, shelves of covers in the middle, and a green Play button.",
-      "description": "Steam's window: the store, the library and the rest in big words along the top, the list of games down the side, shelves of covers in the middle, and a green Play button.",
+      "summary": "Steam's window: the big words along the top, the list down the side, shelves with what was played last in front, a bar along the foot, and a page for a game with its lettering on its picture and the bar with Play under it.",
+      "description": "Steam's window: the big words along the top, the list down the side, shelves with what was played last in front, a bar along the foot, and a page for a game with its lettering on its picture and the bar with Play under it.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
@@ -563,11 +563,11 @@
         "Compact"
       ],
       "preview": "themes/vapour/preview.jpg",
-      "playrax": ">=2.10",
+      "playrax": ">=2.11",
       "code": true,
-      "download": "dist/vapour-2.0.0.zip",
-      "sha256": "db93104dd4a5a0a09514c18ed67f98ef3fc09a6f68e9abdc1866303b12fbfa57",
-      "size": 5002
+      "download": "dist/vapour-3.0.0.zip",
+      "sha256": "10eecbd8b480d7336e15a30a3d92db0991550f6a747b611fed847bba345721cc",
+      "size": 7727
     }
   ],
   "sources": []
