@@ -216,9 +216,12 @@ def drive(theme: str, home: str) -> dict:
     wait(0.1)
     if window.stack.currentWidget() is not before or host.at_place:
         problems.append("the way back from the store does not lead back")
-    # And back: Playrax's own window has everything it had.
+    # And back: Playrax's own window has everything it had, and nothing of this one goes on listening.
     settings.set("theme", "obsidian")
     wait(0.3)
+    app.notices.changed.emit()
+    app.extensions.emit("page_changed", "")
+    wait(0.05)
     window.grab()
     found["stock"] = (window._shell_id == "" and window.library_panel.isVisible() and window.game_view.isVisible()
                       and window.splitter.count() == 2 and window.notices.parentWidget() is window.right)

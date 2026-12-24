@@ -550,7 +550,7 @@
     {
       "id": "vapour",
       "name": "Vapour",
-      "version": "4.3.0",
+      "version": "4.3.1",
       "kind": "launcher",
       "summary": "Steam's window: what is new along the top, shelves under it, the list down the side in groups that fold, and a page for a game with Play, its links and what was written about it lately.",
       "description": "Steam's window: what is new along the top, shelves under it, the list down the side in groups that fold, and a page for a game with Play, its links and what was written about it lately.",
@@ -565,9 +565,9 @@
       "preview": "themes/vapour/preview.jpg",
       "playrax": ">=2.20",
       "code": true,
-      "download": "dist/vapour-4.3.0.zip",
-      "sha256": "6fd484f5c4bd3291cd69a44b837c6ce1702b3095c7ac6caa3e29ba7b3b82e9a9",
-      "size": 14471
+      "download": "dist/vapour-4.3.1.zip",
+      "sha256": "eefd8c46a994068ebb2ef4db766346d44ae5019a2dd56403eebc5f7fbf7197ff",
+      "size": 14517
     }
   ],
   "sources": []
