@@ -2,7 +2,7 @@
 
 Console mode is one picture across a whole screen, read from a sofa, so its themes say other things than the
 launcher's do. They live in the same folder, `~/.config/playrax/themes`, with `"kind": "console"`. There is no code in
-one, and there cannot be. T on a keyboard goes to the next theme, and the menu button of a controller opens a menu with Settings in it, whatever a theme says, so nobody is stuck
+one, and there cannot be. T on a keyboard goes to the next theme (unless that key was changed), and the menu button of a controller opens a menu with Settings in it, whatever a theme says, so nobody is stuck
 with one.
 
 ```json
@@ -88,6 +88,8 @@ Nothing moves for somebody who has switched animations off, and a slow machine d
 (`pills`, `outline`, `plain` or `none`), `capitals`.
 `motion`: `time`, in milliseconds.
 `fonts`: as in a launcher theme.
+
+The symbols on the buttons are not up to a theme. They follow the controller in use, or what was chosen in Settings → Controls.
 
 ## What Playrax does with it
 
