@@ -1,0 +1,54 @@
+{
+  "key": "otter",
+  "kind": "launcher",
+  "name": "Otter",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "After Lutris on a GNOME desktop: warm greys, raised buttons, tabs in a tray, and an amber that is easy to find.",
+  "tags": [
+    "Lutris",
+    "GNOME",
+    "Dark"
+  ],
+  "playrax": ">=2.9",
+  "preview": "preview.jpg",
+  "dark": true,
+  "extends": "obsidian",
+  "colors": {
+    "base": "#242424",
+    "surface": "#2b2b2b",
+    "raised": "#303030",
+    "elevated": "#3d3d3d",
+    "input": "#1e1e1e",
+    "accent": "#ff9d2e",
+    "accent2": "#d9730d",
+    "text": "#ffffff",
+    "text_muted": "#c6c6c6",
+    "text_faint": "#9b9b9b",
+    "border": "rgba(255,255,255,0.10)",
+    "success": "#57c785",
+    "warning": "#f8e45c",
+    "danger": "#ff7b63"
+  },
+  "metrics": {
+    "radius": 9,
+    "radius_small": 7,
+    "radius_large": 13,
+    "row_height": 38,
+    "padding_x": 17,
+    "padding_y": 8,
+    "sidebar_width": 270,
+    "letter_spacing": 0.2,
+    "icon_weight": 2.0
+  },
+  "style": {
+    "sidebar": "panel",
+    "rows": "solid",
+    "buttons": "raised",
+    "primary": "solid",
+    "tabs": "segments",
+    "hero": "framed",
+    "headings": "plain",
+    "rule": "none"
+  }
+}

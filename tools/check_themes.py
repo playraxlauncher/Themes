@@ -19,8 +19,8 @@ REPO = Path(__file__).resolve().parents[1]
 THEMES = REPO / "themes"
 
 # What Playrax knows. ``tests/test_themes.py`` compares these with Playrax itself, where there is one to ask.
-COLORS = {"base", "surface", "raised", "elevated", "input", "accent", "accent2", "text", "text_muted", "text_faint",
-          "border", "success", "warning", "danger"}
+COLORS = {"base", "surface", "raised", "elevated", "input", "accent", "accent2", "play", "play2", "text", "text_muted",
+          "text_faint", "border", "success", "warning", "danger"}
 METRICS = {"radius", "radius_small", "radius_large", "border_width", "padding_x", "padding_y", "control_height",
            "scrollbar", "font_size", "font_size_small", "font_size_title", "row_height", "icon_weight", "hero_height",
            "sidebar_width", "hero_margin", "sidebar_margin", "letter_spacing"}
@@ -35,12 +35,12 @@ CONSOLE = {
     "background": {"art", "art_opacity", "shade", "shade_left", "colors", "angle", "glow", "image", "fit", "opacity",
                    "tint", "pattern", "pattern_opacity", "vignette", "letterbox"},
     "cards": {"art", "width", "ratio", "gap", "radius", "grow", "dim", "outline", "glow", "shadow", "reflect", "names",
-              "tint", "levels", "pixels"},
+              "place", "tint", "levels", "pixels"},
     "header": {"title", "size", "clock", "note"},
     "details": {"size", "align", "logo", "info", "hints", "capitals"},
     "motion": {"time"},
 }
-LAYOUTS = {"grid", "shelf", "wheel", "list"}
+LAYOUTS = {"grid", "shelf", "wheel", "list", "cross"}
 ABOUT = {"key", "kind", "name", "version", "author", "description", "tags", "playrax", "preview", "license", "homepage",
          "dark", "extends", "fonts", "colors"}
 FONTS = {"sans", "mono", "display", "files"}
@@ -75,6 +75,33 @@ def _reads(problems: list[str], where: str, words: str, ink, paper, least: float
     got = contrast(over(ink, paper), paper)
     if got < least:
         problems.append(f"{where}: {words} has a contrast of {got:.1f}, and needs {least:g}")
+
+
+#: Ways a stylesheet has of making a button disappear, and what they are said about.
+GONE = re.compile(r"(?<![\w-])(?:max-|min-)?(?:width|height|font-size)\s*:\s*0(?:px|pt|em)?\s*(?:;|!|$)|display\s*:\s*none"
+                  r"|visibility\s*:\s*hidden|(?<![\w-])opacity\s*:\s*0(?:\.0+)?\s*(?:;|$)", re.IGNORECASE)
+BUTTONS = re.compile(r"QToolButton|QPushButton|QAbstractButton|QWidget|QDialog|(?:^|[\s,>])\*|#\w*settings", re.IGNORECASE)
+
+
+def way_out(folder: Path, theme: dict) -> list[str]:
+    """Settings has to be there to be pressed, whatever a theme does: it is how somebody gets rid of the theme."""
+    problems = []
+    sheets = [(p.name, p.read_text(encoding="utf-8", errors="replace")) for p in sorted(folder.rglob("*.qss"))]
+    for sheet, text in [*sheets, ("theme.json", str(theme.get("qss") or ""))]:
+        text = re.sub(r"/\*.*?\*/", " ", text, flags=re.DOTALL)
+        for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", text):
+            # A part of a button, its arrow say, may go. So may an extension's own.
+            whole = [one for one in selector.split(",") if "::" not in one and "[extension=" not in one]
+            if any(BUTTONS.search(one) for one in whole) and GONE.search(body.strip()):
+                problems.append(f"{folder.name}: {sheet} makes buttons disappear, and Settings is one "
+                                f"({' '.join(selector.split())[:60]})")
+    layout = folder / str(theme.get("layout") or "layout.py")
+    if theme.get("kind", "launcher") == "launcher" and layout.is_file():
+        code = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in sorted(layout.parent.rglob("*.py")))
+        if not re.search(r"open\(\s*[\"']settings[\"']|open_settings|\blibrary_panel\b", code):
+            problems.append(f"{folder.name}: its window has no way to Settings. Show Playrax's library_panel, or a button "
+                            "that calls host.open(\"settings\")")
+    return problems
 
 
 def check(folder: Path) -> list[str]:
@@ -143,6 +170,7 @@ def check(folder: Path) -> list[str]:
                 if ink in colours:
                     _reads(problems, name, f"{ink} on background", colours[ink], colours["background"], least)
 
+    problems += way_out(folder, theme)
     fonts = (theme.get("fonts") or {}).get("files") or []
     for file in [p for p in pictures if p] + list(fonts):
         if not (folder / "assets" / file).is_file():

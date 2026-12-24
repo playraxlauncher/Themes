@@ -1,0 +1,60 @@
+{
+  "key": "valhalla",
+  "kind": "launcher",
+  "name": "Valhalla",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "After the Heroic Games Launcher: near-black blue, one bright turquoise, and soft panels for everything.",
+  "tags": [
+    "Heroic",
+    "Dark",
+    "Turquoise"
+  ],
+  "playrax": ">=2.9",
+  "preview": "preview.jpg",
+  "dark": true,
+  "extends": "midnight",
+  "colors": {
+    "base": "#0c0e17",
+    "surface": "#121523",
+    "raised": "#161a2b",
+    "elevated": "#1e2339",
+    "input": "#10131f",
+    "accent": "#1becde",
+    "accent2": "#2a8cff",
+    "text": "#eef1fa",
+    "text_muted": "#a3a9c2",
+    "text_faint": "#767d99",
+    "border": "rgba(150,165,220,0.13)",
+    "success": "#3ddc97",
+    "warning": "#ffb84d",
+    "danger": "#ff5c6c"
+  },
+  "metrics": {
+    "radius": 10,
+    "radius_small": 8,
+    "radius_large": 14,
+    "row_height": 38,
+    "padding_x": 16,
+    "sidebar_width": 280,
+    "letter_spacing": 0.6,
+    "icon_weight": 2.0
+  },
+  "style": {
+    "sidebar": "panel",
+    "rows": "tint",
+    "buttons": "soft",
+    "primary": "solid",
+    "tabs": "underline",
+    "hero": "full",
+    "headings": "plain",
+    "rule": "none"
+  },
+  "backdrop": {
+    "colors": [
+      "#0f1220",
+      "#0a0c14"
+    ],
+    "angle": 90
+  }
+}

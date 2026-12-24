@@ -131,7 +131,97 @@ def fern() -> None:
     save(Image.fromarray(out, "RGBA"), "fern", "contours.png")
 
 
+def nebula() -> None:
+    """Dust with light in it, and a few stars in front."""
+    w, h = 1600, 1000
+    cloud = noise(w, h, 460, 14, 5) * (0.5 + 0.8 * noise(w, h, 700, 31, 3))
+    a = np.clip((cloud - 0.42) * 2.6, 0, 1) ** 1.6 * 96
+    mix = np.clip(noise(w, h, 600, 6, 2) * 1.6 - 0.3, 0, 1)[..., None]
+    colour = rgb("#6a4cf0") + (rgb("#d977ff") - rgb("#6a4cf0")) * mix
+    rng = np.random.default_rng(21)
+    for _ in range(170):
+        y, x, bright = int(rng.uniform(1, h - 1)), int(rng.uniform(1, w - 1)), rng.uniform(40, 170)
+        a[y, x], colour[y, x] = max(a[y, x], bright), rgb("#efe4ff")
+    save(Image.fromarray(np.dstack([colour, a]).astype(np.uint8), "RGBA").quantize(220, dither=Image.Dither.NONE),
+         "nebula", "dust.png")
+
+
 # ── console themes ───────────────────────────────────────────────────────────
+def _strands(w: int, h: int, count: int, foot: float, spread: float, seed: int, colour: str, strength: float,
+             width: float) -> np.ndarray:
+    """Lines of light that run side by side, cross and part again. The light they add, as one layer."""
+    x = np.arange(w) / w
+    yy = np.arange(h)[:, None]
+    rng = np.random.default_rng(seed)
+    a, b, c = rng.uniform(0, 6.28, 3)
+    out = np.zeros((h, w))
+    for k in range(count):
+        s = k / max(1, count - 1) - 0.5
+        line = foot + 0.075 * np.sin(x * 4.4 + a + s * 1.5) + 0.05 * np.sin(x * 8.1 + b - s * 2.4)
+        line = (line + s * spread * (0.35 + 0.65 * np.sin(x * 3.3 + c) ** 2)) * h
+        out += np.exp(-((yy - line[None, :]) / width) ** 2) * (1 - abs(s) * 1.1)
+    return np.clip(out * strength, 0, 1)[..., None] * rgb(colour)
+
+
+def _light(picture: np.ndarray, theme: str, name: str) -> None:
+    """A layer that only adds light, as white of more or less strength."""
+    strength = np.clip(picture.max(axis=2), 0, 255)
+    colour = np.where(strength[..., None] > 0, picture / np.maximum(strength, 1)[..., None] * 255, 255)
+    out = np.dstack([np.clip(colour, 0, 255), strength]).astype(np.uint8)
+    save(Image.fromarray(out, "RGBA").resize((1920, 1080), Image.Resampling.LANCZOS), theme, name)
+
+
+def crossbar() -> None:
+    """One broad ribbon, folded over itself, with a bright hem."""
+    w, h = 1280, 720
+    out = _strands(w, h, 46, 0.60, 0.26, 5, "#cfe6ff", 0.055, 9.0)
+    out += _strands(w, h, 3, 0.60, 0.26, 5, "#ffffff", 0.30, 1.5)
+    out += _strands(w, h, 26, 0.68, 0.18, 12, "#8fc4ff", 0.05, 13.0)
+    _light(out, "crossbar", "ribbon.png")
+
+
+def undertow() -> None:
+    """Thin currents across deep water, and what drifts in them."""
+    w, h = 1280, 720
+    out = sum((_strands(w, h, 9, foot, spread, seed, colour, 0.20, 1.1) for foot, spread, seed, colour in (
+        (0.30, 0.20, 3, "#7fb4ff"), (0.66, 0.30, 8, "#a9ceff"), (0.80, 0.16, 19, "#5f9cff"))), np.zeros((h, w, 3)))
+    out += _strands(w, h, 30, 0.70, 0.40, 8, "#4d8fff", 0.03, 24.0)
+    motes = Image.new("L", (w, h))
+    pen, rng = ImageDraw.Draw(motes), np.random.default_rng(44)
+    for _ in range(90):
+        x, y, r = rng.uniform(0, w), rng.uniform(h * 0.2, h), rng.uniform(0.6, 2.6)
+        pen.ellipse((x - r, y - r, x + r, y + r), fill=int(rng.uniform(30, 120)))
+    out += np.asarray(motes.filter(ImageFilter.GaussianBlur(0.8))).astype(float)[..., None]
+    _light(out, "undertow", "currents.png")
+
+
+def blades() -> None:
+    """Rings round a point off to the side, wide apart and very faint."""
+    w, h, up = 1920, 1080, 2
+    out = Image.new("RGBA", (w * up, h * up))
+    cx, cy = w * up * 0.80, h * up * 0.40
+    for r, wide, ink in ((190, 70, (90, 158, 15, 46)), (330, 26, (255, 255, 255, 150)), (420, 120, (255, 255, 255, 80)),
+                                        (640, 18, (90, 158, 15, 34)), (760, 190, (120, 140, 130, 26)), (1080, 90, (255, 255, 255, 70)),
+                                        (1320, 260, (120, 140, 130, 20))):
+        a, b = r * up, (r + wide) * up
+        ring = Image.new("L", out.size)
+        inner = ImageDraw.Draw(ring)
+        inner.ellipse((cx - b, cy - b, cx + b, cy + b), fill=ink[3])
+        inner.ellipse((cx - a, cy - a, cx + a, cy + a), fill=0)
+        layer = Image.new("RGBA", out.size, (*ink[:3], 0))
+        layer.putalpha(ring)
+        out.alpha_composite(layer)
+    save(out.resize((w, h), Image.Resampling.LANCZOS), "blades", "rings.png")
+
+
+def channels() -> None:
+    """The fine lines of an old television, on white."""
+    tile = Image.new("RGBA", (4, 4))
+    for x in range(4):
+        tile.putpixel((x, 3), (90, 120, 140, 16))
+    save(_tiled(tile, 16), "channels", "lines.png")
+
+
 def arcade() -> None:
     """A sun going down behind a floor of light."""
     w, h = 1920, 1080
@@ -248,7 +338,7 @@ def fonts() -> None:
                 print(f"  {theme}/{name}  {out.stat().st_size // 1024} KiB")
 
 
-PICTURES = (paper, fjord, phosphor, blossom, fern, arcade, aurora)
+PICTURES = (paper, fjord, phosphor, blossom, fern, nebula, arcade, aurora, crossbar, undertow, blades, channels)
 
 
 def main() -> int:

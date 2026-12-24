@@ -65,6 +65,69 @@
       "size": 122421
     },
     {
+      "id": "bazaar",
+      "name": "Bazaar",
+      "version": "1.0.0",
+      "kind": "launcher",
+      "summary": "After itch.io: a white page, dark words, thin outlines and one loud coral. Bring your own games.",
+      "description": "After itch.io: a white page, dark words, thin outlines and one loud coral. Bring your own games.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "itch.io",
+        "Light",
+        "Coral"
+      ],
+      "preview": "themes/bazaar/preview.jpg",
+      "playrax": ">=2.9",
+      "download": "dist/bazaar-1.0.0.zip",
+      "sha256": "b6b40a2089fe9cfe8fb70ae81d2ca025ae3f26ed8e881234af925bf52440f8d4",
+      "size": 692
+    },
+    {
+      "id": "bigscreen",
+      "name": "Big Screen",
+      "version": "1.0.0",
+      "kind": "console",
+      "summary": "After Steam's Big Picture mode: the game's own picture up to the edges, a row of covers along the foot, and blue light round the chosen one.",
+      "description": "After Steam's Big Picture mode: the game's own picture up to the edges, a row of covers along the foot, and blue light round the chosen one.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Steam Big Picture",
+        "Steam Deck",
+        "Shelf"
+      ],
+      "preview": "themes/bigscreen/preview.jpg",
+      "playrax": ">=2.9",
+      "download": "dist/bigscreen-1.0.0.zip",
+      "sha256": "e34d9981f893060f5e89988aed5a3e41870167a7f9319380ae2d9b694c7d5bea",
+      "size": 697
+    },
+    {
+      "id": "blades",
+      "name": "Blades",
+      "version": "1.0.0",
+      "kind": "console",
+      "summary": "After the Xbox 360: a pale sweep of rings, glossy covers standing on a floor, and green for go.",
+      "description": "After the Xbox 360: a pale sweep of rings, glossy covers standing on a floor, and green for go.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Xbox 360",
+        "Wheel",
+        "Light"
+      ],
+      "preview": "themes/blades/preview.jpg",
+      "playrax": ">=2.9",
+      "download": "dist/blades-1.0.0.zip",
+      "sha256": "6942e07b6e873092f077eb4ea8a9e26cfd48e2c46ca43ded2c3124f37aceb969",
+      "size": 147610
+    },
+    {
       "id": "blossom",
       "name": "Blossom",
       "version": "1.0.0",
@@ -107,6 +170,27 @@
       "size": 94932
     },
     {
+      "id": "channels",
+      "name": "Channels",
+      "version": "1.0.0",
+      "kind": "console",
+      "summary": "After the Wii: a white wall of wide, rounded channels with a pale blue ring round the one under your hand.",
+      "description": "After the Wii: a white wall of wide, rounded channels with a pale blue ring round the one under your hand.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Wii",
+        "Grid",
+        "Light"
+      ],
+      "preview": "themes/channels/preview.jpg",
+      "playrax": ">=2.9",
+      "download": "dist/channels-1.0.0.zip",
+      "sha256": "01cf75a5457c1999243f0f0eb0ccc970f1c4e1171542e4e1eb01de4881155226",
+      "size": 992
+    },
+    {
       "id": "cinema",
       "name": "Cinema",
       "version": "1.0.0",
@@ -125,6 +209,48 @@
       "download": "dist/cinema-1.0.0.zip",
       "sha256": "db8ac0443411419afe98ebdca2a50821be2b52b6f8ba0aff39ccd43a2e8f06f3",
       "size": 181627
+    },
+    {
+      "id": "crossbar",
+      "name": "Crossbar",
+      "version": "1.0.0",
+      "kind": "console",
+      "summary": "After the PlayStation 3: a ribbon of light, a column of games and a row to go through the library by. Left and right open favourites, recent games and your collections.",
+      "description": "After the PlayStation 3: a ribbon of light, a column of games and a row to go through the library by. Left and right open favourites, recent games and your collections.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "PS3",
+        "PSP",
+        "Cross"
+      ],
+      "preview": "themes/crossbar/preview.jpg",
+      "playrax": ">=2.9",
+      "download": "dist/crossbar-1.0.0.zip",
+      "sha256": "dec1e0b71b79bec81c02918f81ff9fe4d4de5901269b6ade209821dc4053f866",
+      "size": 385739
+    },
+    {
+      "id": "dock",
+      "name": "Dock",
+      "version": "1.0.0",
+      "kind": "console",
+      "summary": "After the Nintendo Switch: light grey, big square tiles in one row, and the name over the one you are on.",
+      "description": "After the Nintendo Switch: light grey, big square tiles in one row, and the name over the one you are on.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Switch",
+        "Shelf",
+        "Light"
+      ],
+      "preview": "themes/dock/preview.jpg",
+      "playrax": ">=2.9",
+      "download": "dist/dock-1.0.0.zip",
+      "sha256": "20e2ac263876f27ba172a5b8496220223f18491288012445f6ba32677fea7bf4",
+      "size": 698
     },
     {
       "id": "fern",
@@ -169,6 +295,27 @@
       "size": 33362
     },
     {
+      "id": "frostgate",
+      "name": "Frostgate",
+      "version": "1.0.0",
+      "kind": "launcher",
+      "summary": "After Battle.net: midnight blue with cold light coming in from above, and a wide blue button.",
+      "description": "After Battle.net: midnight blue with cold light coming in from above, and a wide blue button.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Battle.net",
+        "Dark",
+        "Blue"
+      ],
+      "preview": "themes/frostgate/preview.jpg",
+      "playrax": ">=2.9",
+      "download": "dist/frostgate-1.0.0.zip",
+      "sha256": "6a7491d872ac073304c096237f788dfa3ddd74172ffc46e9222758202edfe549",
+      "size": 776
+    },
+    {
       "id": "graphite",
       "name": "Graphite",
       "version": "1.0.0",
@@ -188,6 +335,111 @@
       "download": "dist/graphite-1.0.0.zip",
       "sha256": "8b569c178dcf0fdf1d4f90001f27fe408530afe9c9d7d4b66e455909e1742d7e",
       "size": 758
+    },
+    {
+      "id": "jade",
+      "name": "Jade",
+      "version": "1.0.0",
+      "kind": "console",
+      "summary": "After the Xbox Series consoles: dark glass, square tiles with a green edge, and the game behind them.",
+      "description": "After the Xbox Series consoles: dark glass, square tiles with a green edge, and the game behind them.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Xbox Series X",
+        "Shelf",
+        "Green"
+      ],
+      "preview": "themes/jade/preview.jpg",
+      "playrax": ">=2.9",
+      "download": "dist/jade-1.0.0.zip",
+      "sha256": "ff324d39fa84a7e569322f1d538a019ec842e809af4b2c8a18334f19896194f4",
+      "size": 705
+    },
+    {
+      "id": "lumen",
+      "name": "Lumen",
+      "version": "1.0.0",
+      "kind": "console",
+      "summary": "After the PlayStation 5: small rounded tiles along the top, and the rest of the screen left to the game.",
+      "description": "After the PlayStation 5: small rounded tiles along the top, and the rest of the screen left to the game.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "PS5",
+        "Shelf",
+        "Minimal"
+      ],
+      "preview": "themes/lumen/preview.jpg",
+      "playrax": ">=2.9",
+      "download": "dist/lumen-1.0.0.zip",
+      "sha256": "962acaf4f591a5d99cc09b9becc9d441fed770cb746a168692170f90c10f7135",
+      "size": 664
+    },
+    {
+      "id": "monolith",
+      "name": "Monolith",
+      "version": "1.0.0",
+      "kind": "launcher",
+      "summary": "After the Epic Games Store: charcoal on charcoal, white words, and a clear blue for what can be pressed.",
+      "description": "After the Epic Games Store: charcoal on charcoal, white words, and a clear blue for what can be pressed.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Epic Games",
+        "Dark",
+        "Neutral"
+      ],
+      "preview": "themes/monolith/preview.jpg",
+      "playrax": ">=2.9",
+      "download": "dist/monolith-1.0.0.zip",
+      "sha256": "0688c8f69573cf33cc9b91bfcd9353e80d17afb6c0ebccba95688f04947597e3",
+      "size": 693
+    },
+    {
+      "id": "nebula",
+      "name": "Nebula",
+      "version": "1.0.0",
+      "kind": "launcher",
+      "summary": "After GOG Galaxy: dusk purple drifting behind a see-through library, and one line of light down the chosen game.",
+      "description": "After GOG Galaxy: dusk purple drifting behind a see-through library, and one line of light down the chosen game.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "GOG Galaxy",
+        "Dark",
+        "Purple"
+      ],
+      "preview": "themes/nebula/preview.jpg",
+      "playrax": ">=2.9",
+      "download": "dist/nebula-1.0.0.zip",
+      "sha256": "ea2511bf00a908086865e11e2835b84193460f97074e96bab601b257ad75815c",
+      "size": 13470
+    },
+    {
+      "id": "otter",
+      "name": "Otter",
+      "version": "1.0.0",
+      "kind": "launcher",
+      "summary": "After Lutris on a GNOME desktop: warm greys, raised buttons, tabs in a tray, and an amber that is easy to find.",
+      "description": "After Lutris on a GNOME desktop: warm greys, raised buttons, tabs in a tray, and an amber that is easy to find.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Lutris",
+        "GNOME",
+        "Dark"
+      ],
+      "preview": "themes/otter/preview.jpg",
+      "playrax": ">=2.9",
+      "download": "dist/otter-1.0.0.zip",
+      "sha256": "f56701af7fd0af270f0694cf1940296f09cc16646a3c947668560b2a62339b11",
+      "size": 713
     },
     {
       "id": "paper",
@@ -250,6 +502,70 @@
       "download": "dist/terminal-1.0.0.zip",
       "sha256": "3cdeb8b07e44166e1b6a3d66358045db9bb1591c5c5c7f04c9b58506695ec71a",
       "size": 94888
+    },
+    {
+      "id": "undertow",
+      "name": "Undertow",
+      "version": "1.0.0",
+      "kind": "console",
+      "summary": "After the PlayStation 4: deep blue with slow currents in it, and square tiles across the middle that swell as you pass.",
+      "description": "After the PlayStation 4: deep blue with slow currents in it, and square tiles across the middle that swell as you pass.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "PS4",
+        "Shelf",
+        "Blue"
+      ],
+      "preview": "themes/undertow/preview.jpg",
+      "playrax": ">=2.9",
+      "download": "dist/undertow-1.0.0.zip",
+      "sha256": "09fda853bbd4ecf5f208240fe27f521ded5f3e154c4557d5e5df75578630547c",
+      "size": 679685
+    },
+    {
+      "id": "valhalla",
+      "name": "Valhalla",
+      "version": "1.0.0",
+      "kind": "launcher",
+      "summary": "After the Heroic Games Launcher: near-black blue, one bright turquoise, and soft panels for everything.",
+      "description": "After the Heroic Games Launcher: near-black blue, one bright turquoise, and soft panels for everything.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Heroic",
+        "Dark",
+        "Turquoise"
+      ],
+      "preview": "themes/valhalla/preview.jpg",
+      "playrax": ">=2.9",
+      "download": "dist/valhalla-1.0.0.zip",
+      "sha256": "631a0d11fdbb12a8d9e8b852a3059adcb2c502ccc3a56b77e538e6f17ccc5c7b",
+      "size": 770
+    },
+    {
+      "id": "vapour",
+      "name": "Vapour",
+      "version": "1.0.0",
+      "kind": "launcher",
+      "summary": "After the Steam library: slate blue, a tight list down the side, square corners, and a green Play button.",
+      "description": "After the Steam library: slate blue, a tight list down the side, square corners, and a green Play button.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Steam",
+        "Dark",
+        "Compact"
+      ],
+      "preview": "themes/vapour/preview.jpg",
+      "playrax": ">=2.9",
+      "download": "dist/vapour-1.0.0.zip",
+      "sha256": "f897b7911f6c07b2832080201bcbfca02336182302584425d4e0501fef16ae49",
+      "size": 790
     }
-  ]
+  ],
+  "sources": []
 }

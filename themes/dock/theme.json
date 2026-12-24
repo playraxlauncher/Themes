@@ -1,0 +1,69 @@
+{
+  "key": "dock",
+  "kind": "console",
+  "name": "Dock",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "After the Nintendo Switch: light grey, big square tiles in one row, and the name over the one you are on.",
+  "tags": [
+    "Switch",
+    "Shelf",
+    "Light"
+  ],
+  "playrax": ">=2.9",
+  "preview": "preview.jpg",
+  "layout": "shelf",
+  "dark": false,
+  "extends": "daylight",
+  "colors": {
+    "background": "#ebebeb",
+    "text": "#2d2d2d",
+    "text_muted": "#505050",
+    "text_faint": "#6c6c6c",
+    "accent": "#0a7f96",
+    "accent2": "#00c3e3",
+    "panel": "rgba(45,45,45,0.12)",
+    "shade": "#ebebeb",
+    "favorite": "#e6a100",
+    "running": "#1f9d63"
+  },
+  "background": {
+    "art": "none",
+    "colors": [
+      "#efefef",
+      "#e8e8e8"
+    ],
+    "angle": 90,
+    "image": "",
+    "shade": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "cards": {
+    "width": 322,
+    "ratio": 1.0,
+    "gap": 20,
+    "radius": 3,
+    "grow": 1.0,
+    "dim": 0.0,
+    "outline": 6,
+    "shadow": 0.22,
+    "names": "above",
+    "place": "middle"
+  },
+  "header": {
+    "title": "Playrax",
+    "size": 17,
+    "note": false
+  },
+  "details": {
+    "size": 22,
+    "hints": "plain"
+  },
+  "motion": {
+    "time": 170
+  }
+}

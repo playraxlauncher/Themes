@@ -2,7 +2,8 @@
 
 Console mode is one picture across a whole screen, read from a sofa, so its themes say other things than the
 launcher's do. They live in the same folder, `~/.config/playrax/themes`, with `"kind": "console"`. There is no code in
-one, and there cannot be.
+one, and there cannot be. T on a keyboard and X on a controller go to the next theme whatever a theme says, so nobody is stuck
+with one.
 
 ```json
 {
@@ -23,7 +24,8 @@ screen 1080 high and grow with the screen. Shares go from 0 to 1.
 ## layout
 
 `grid`, a wall of covers · `shelf`, one row under the picture of the game · `wheel`, the chosen one large in the
-middle · `list`, the names, with one cover beside them.
+middle · `list`, the names, with one cover beside them · `cross`, a column of games through a row of the parts of the
+library: all of it, favourites, played last, and every collection. Left and right go from one to the next.
 
 ## colors
 
@@ -54,7 +56,8 @@ everything that darkens (or, in a light theme, lightens), `favorite`, `running`.
 | `dim` | 0.27 | How far the others are darkened |
 | `outline`, `glow`, `shadow` | 4, 0, 0 | |
 | `reflect` | 0 | In the floor, on a `wheel` |
-| `names` | `none` | Under them: `none`, `chosen` or `all` |
+| `names` | `none` | Under them: `none`, `chosen` or `all`. On a `shelf` also `above`, for the chosen one's over its card |
+| `place` | `foot` | Where the row of a `shelf` is: `foot`, `middle` or `top` |
 | `tint`, `levels`, `pixels` | | Two colours, how many steps between them, and how many squares across |
 
 ## header, details, motion, fonts

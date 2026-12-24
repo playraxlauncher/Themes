@@ -42,6 +42,7 @@ Say only what you change. `extends` names the built-in theme to start from: `obs
 | `input` | Text fields and lists |
 | `accent` | The one colour that is yours. People can choose another for your theme, and it stays with your theme |
 | `accent2` | The other end of a gradient. A darker accent if you leave it out |
+| `play`, `play2` | The big button on a game's page, where it is another colour than everything else that is pressed. With both it is a gradient. The accent if you leave them out |
 | `text`, `text_muted`, `text_faint` | Words, in the order they matter |
 | `border` | Hairlines |
 | `success`, `warning`, `danger` | What they say |
@@ -127,7 +128,11 @@ An extension can say in its manifest that it keeps a look of its own. Then your 
 
 Replaces the window outright, and is Python: `build(window, parent)` returns the widget to show. Only the theme in use
 has its layout loaded. The store tells people when a theme has one, because it runs like an extension does.
-[Replacing the layout](https://playrax.org/docs/layout.html) has the rest.
+[Replacing the layout](https://playraxlauncher.github.io/docs/layout.html) has the rest.
+
+**It has to show the way to Settings.** That is where somebody switches your theme off. Put `host.library_panel` in the
+window, which has the button on it, or draw a button of your own that calls `host.open("settings")`. A stylesheet may not
+make the window's buttons disappear either. A theme that does is not taken here and not listed.
 
 ## Before you show it to anybody
 

@@ -1,0 +1,67 @@
+{
+  "key": "undertow",
+  "kind": "console",
+  "name": "Undertow",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "After the PlayStation 4: deep blue with slow currents in it, and square tiles across the middle that swell as you pass.",
+  "tags": [
+    "PS4",
+    "Shelf",
+    "Blue"
+  ],
+  "playrax": ">=2.9",
+  "preview": "preview.jpg",
+  "layout": "shelf",
+  "colors": {
+    "background": "#052a6b",
+    "text": "#ffffff",
+    "text_muted": "#d0ddf5",
+    "text_faint": "#a3b8de",
+    "accent": "#ffffff",
+    "accent2": "#4d9bff",
+    "panel": "rgba(255,255,255,0.18)",
+    "shade": "#021236"
+  },
+  "background": {
+    "art": "none",
+    "colors": [
+      "#0b4bb3",
+      "#06347f",
+      "#031b4a"
+    ],
+    "angle": 100,
+    "image": "currents.png",
+    "fit": "cover",
+    "opacity": 1.0,
+    "shade": [
+      0.2,
+      0.0,
+      0.05,
+      0.4
+    ]
+  },
+  "cards": {
+    "width": 214,
+    "ratio": 1.0,
+    "gap": 12,
+    "radius": 2,
+    "grow": 1.42,
+    "dim": 0.0,
+    "outline": 3,
+    "shadow": 0.45,
+    "place": "middle"
+  },
+  "header": {
+    "title": "Playrax",
+    "size": 16,
+    "note": false
+  },
+  "details": {
+    "size": 30,
+    "hints": "plain"
+  },
+  "motion": {
+    "time": 230
+  }
+}

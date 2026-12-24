@@ -1,0 +1,62 @@
+{
+  "key": "lumen",
+  "kind": "console",
+  "name": "Lumen",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "After the PlayStation 5: small rounded tiles along the top, and the rest of the screen left to the game.",
+  "tags": [
+    "PS5",
+    "Shelf",
+    "Minimal"
+  ],
+  "playrax": ">=2.9",
+  "preview": "preview.jpg",
+  "layout": "shelf",
+  "colors": {
+    "background": "#0a0b0f",
+    "text": "#ffffff",
+    "text_muted": "#d2d5dc",
+    "text_faint": "#a2a7b2",
+    "accent": "#ffffff",
+    "accent2": "#6aa8ff",
+    "panel": "rgba(255,255,255,0.18)",
+    "shade": "#07080c"
+  },
+  "background": {
+    "art": "hero",
+    "art_opacity": 1.0,
+    "shade": [
+      0.72,
+      0.12,
+      0.4,
+      0.9
+    ],
+    "shade_left": 0.5,
+    "vignette": 0.2
+  },
+  "cards": {
+    "width": 104,
+    "ratio": 1.0,
+    "gap": 16,
+    "radius": 22,
+    "grow": 1.5,
+    "dim": 0.0,
+    "outline": 3,
+    "shadow": 0.4,
+    "place": "top"
+  },
+  "header": {
+    "title": "Games",
+    "size": 17,
+    "note": false
+  },
+  "details": {
+    "logo": true,
+    "size": 40,
+    "hints": "plain"
+  },
+  "motion": {
+    "time": 260
+  }
+}
