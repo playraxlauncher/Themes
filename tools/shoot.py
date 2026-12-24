@@ -7,6 +7,7 @@ touched: it runs against an empty data folder that is deleted afterwards.
 
     python3 tools/shoot.py                 # all of them
     python3 tools/shoot.py paper arcade    # those
+    python3 tools/shoot.py --own           # the ones that come with Playrax, into its own checkout
 """
 
 from __future__ import annotations
@@ -28,7 +29,9 @@ GAMES = ("hytale", "luanti", "mindustry", "minecraft_java", "minecraft_bedrock",
 SHOWN = {"cinema": "Hytale", "afterglow": "Hytale", "graphite": "Mindustry", "fern": "Minecraft: Bedrock",
          "vapour": "Hytale", "monolith": "Neverness", "frostgate": "Hytale", "otter": "Mindustry", "nebula": "Neverness",
          "bigscreen": "Hytale", "lumen": "Neverness", "jade": "Minecraft: Bedrock", "undertow": "Minecraft: Java"}
-SIZE, KEPT = (1600, 990), (1280, 792)
+SIZE, KEPT, SMALL = (1600, 990), (1280, 792), (640, 396)
+#: Where the pictures of Playrax's own themes go: ``window-<theme>.jpg`` and ``console-<theme>.jpg``.
+OWN = REPO.parent / "Playrax" / "assets" / "images" / "themes"
 
 
 def shoot(keys: list[str]) -> None:
@@ -49,7 +52,8 @@ def shoot(keys: list[str]) -> None:
         for name in GAMES:
             (paths.EXTENSIONS_DIR / name).symlink_to(REPO.parent / "Extensions" / "extensions" / name)
         for key in keys:
-            (paths.THEMES_DIR / key).symlink_to(THEMES / key)
+            if ":" not in key:
+                (paths.THEMES_DIR / key).symlink_to(THEMES / key)
         from playrax.app import PlayraxApp
         from playrax.core.settings import settings
         from playrax.ui.console_mode import ConsoleMode
@@ -78,25 +82,27 @@ def shoot(keys: list[str]) -> None:
             app.library.set_in_collection(game, "With friends", True)
         app.refresh_library()
         for key in keys:
-            theme = json.loads((THEMES / key / "theme.json").read_text(encoding="utf-8"))
+            own, _, name = key.rpartition(":")
+            theme = {"kind": own} if own else json.loads((THEMES / key / "theme.json").read_text(encoding="utf-8"))
             wanted = SHOWN.get(key, "Luanti")
             app.window.select_game(next(g.id for g in app.library.games() if g.name.startswith(wanted)))
             if theme.get("kind") == "console":
-                settings.set("console_theme", key)
+                settings.set("console_theme", name)
                 view = ConsoleMode(app, None)
                 view.resize(*SIZE)
                 view.show()
             else:
-                settings.set("theme", key)
+                settings.set("theme", name)
                 view = app.window
             wait(1.8)
             if view is not app.window:
                 view.dwell = 0.0               # as when a game has just been chosen: what moves behind it can be seen
                 wait(0.6)
-            out = THEMES / key / theme["preview"]
-            view.grab().toImage().scaled(*KEPT, Qt.AspectRatioMode.IgnoreAspectRatio,
+            out = OWN / f"{own}-{name}.jpg" if own else THEMES / key / theme["preview"]
+            out.parent.mkdir(parents=True, exist_ok=True)
+            view.grab().toImage().scaled(*(SMALL if own else KEPT), Qt.AspectRatioMode.IgnoreAspectRatio,
                                          Qt.TransformationMode.SmoothTransformation).save(str(out), "JPEG", 88)
-            print(f"  {out.relative_to(REPO)}  {out.stat().st_size // 1024} KiB")
+            print(f"  {out.relative_to(REPO.parent)}  {out.stat().st_size // 1024} KiB")
             if view is not app.window:
                 view.close()
         sys.stdout.flush()
@@ -108,6 +114,10 @@ def shoot(keys: list[str]) -> None:
 def main() -> int:
     if sys.argv[1:2] == ["--these"]:
         shoot(sys.argv[2:])
+    if sys.argv[1:] == ["--own"]:
+        sys.path.insert(0, str(REPO.parent / "Playrax" / "src"))
+        from playrax.ui import console_theme, theme
+        sys.argv[1:] = [*(f"window:{key}" for key in theme.PRESETS), *(f"console:{key}" for key in console_theme.PRESETS)]
     keys = sys.argv[1:] or sorted(p.parent.name for p in THEMES.glob("*/theme.json"))
     # A few Playraxes at once: most of the time is spent waiting for a picture to have faded in.
     many = max(1, min(6, (os.cpu_count() or 2) // 2))
