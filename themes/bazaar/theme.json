@@ -2,7 +2,7 @@
   "key": "bazaar",
   "kind": "launcher",
   "name": "Bazaar",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "author": "Playrax",
   "description": "The itch app's window: near-black, a narrow column of places with the last game you played in it, and a row of small pictures for every collection.",
   "tags": [
@@ -49,5 +49,21 @@
     "rule": "line"
   },
   "backdrop": {},
-  "qss": "QMenu { background: #262424; border: 1px solid #443f3f; border-radius: 3px; padding: 6px; } QMenu::item { color: #ffffff; border-radius: 2px; padding: 7px 26px 7px 12px; } QMenu::item:selected { background: #3a3636; } QMenu::item:disabled { color: #a09a9a; } QMenu::separator { height: 1px; background: #443f3f; margin: 5px 8px; }"
+  "qss": "QMenu { background: #262424; border: 1px solid #443f3f; border-radius: 3px; padding: 6px; } QMenu::item { color: #ffffff; border-radius: 2px; padding: 7px 26px 7px 12px; } QMenu::item:selected { background: #3a3636; } QMenu::item:disabled { color: #a09a9a; } QMenu::separator { height: 1px; background: #443f3f; margin: 5px 8px; }",
+  "sketch": [
+    [0, 0, 36, 100, "#0d0d0d"],
+    [9, 8, 8, 8, "accent", 2],
+    [9, 25, 20, 3, "rgba(255,255,255,0.38)", 1.5],
+    [9, 34, 16, 3, "text", 1.5],
+    [9, 43, 22, 3, "rgba(255,255,255,0.38)", 1.5],
+    [9, 52, 18, 3, "rgba(255,255,255,0.38)", 1.5],
+    [0, 32, 2, 7, "accent"],
+    [44, 8, 98, 6, "rgba(255,255,255,0.13)", 2],
+    [44, 22, 30, 20, "accent", 1.5],
+    [78, 22, 30, 20, "rgba(255,255,255,0.24)", 1.5],
+    [112, 22, 30, 20, "rgba(255,255,255,0.24)", 1.5],
+    [44, 49, 30, 20, "rgba(255,255,255,0.24)", 1.5],
+    [78, 49, 30, 20, "rgba(255,255,255,0.24)", 1.5],
+    [112, 49, 30, 20, "rgba(255,255,255,0.24)", 1.5]
+  ]
 }

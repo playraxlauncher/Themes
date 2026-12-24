@@ -106,6 +106,17 @@ def way_out(folder: Path, theme: dict) -> list[str]:
     return problems
 
 
+def sketched(name: str, shapes) -> list[str]:
+    """The drawing on a theme's card in the settings: ``[x, y, width, height, colour, radius]``, on 150 by 100."""
+    problems = []
+    for n, shape in enumerate(shapes or [], 1):
+        fits = isinstance(shape, list) and len(shape) in (5, 6) and all(isinstance(v, (int, float)) for v in [*shape[:4], *shape[5:]])
+        inks = (shape[4] if isinstance(shape[4], list) else [shape[4]]) if fits else []
+        if not fits or not all(isinstance(i, str) and (i in COLORS or colour(i) is not None) for i in inks):
+            problems.append(f"{name}: shape {n} of the sketch is not [x, y, width, height, colour, radius]")
+    return problems
+
+
 def check(folder: Path) -> list[str]:
     name, problems = folder.name, []
     try:
@@ -141,7 +152,8 @@ def check(folder: Path) -> list[str]:
     known(said, COLORS if kind == "launcher" else CONSOLE["colors"], "colour")
 
     if kind == "launcher":
-        known(theme, ABOUT | {"metrics", "style", "backdrop", "qss", "qss_file", "assets", "layout", "shell"}, "setting")
+        known(theme, ABOUT | {"metrics", "style", "backdrop", "qss", "qss_file", "assets", "layout", "shell", "sketch"}, "setting")
+        problems += sketched(name, theme.get("sketch"))
         known(theme.get("metrics"), METRICS, "metric")
         known(theme.get("style"), set(STYLES), "style")
         known(theme.get("backdrop"), BACKDROP, "part of a backdrop")

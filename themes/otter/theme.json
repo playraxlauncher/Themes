@@ -2,7 +2,7 @@
   "key": "otter",
   "kind": "launcher",
   "name": "Otter",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "author": "Playrax",
   "description": "Lutris' window: one bar along the top, the places games come from down the side, covers with their names under them, and the chosen game along the foot with its button and three facts.",
   "tags": [
@@ -51,5 +51,27 @@
     "headings": "plain",
     "rule": "none"
   },
-  "qss": "QMenu { background: #383838; border: 1px solid #4c4c4c; border-radius: 12px; padding: 6px; } QMenu::item { color: #ffffff; border-radius: 7px; padding: 7px 26px 7px 12px; } QMenu::item:selected { background: #4a4a4a; } QMenu::item:disabled { color: #b0b0b0; } QMenu::separator { height: 1px; background: #4c4c4c; margin: 5px 8px; }"
+  "qss": "QMenu { background: #383838; border: 1px solid #4c4c4c; border-radius: 12px; padding: 6px; } QMenu::item { color: #ffffff; border-radius: 7px; padding: 7px 26px 7px 12px; } QMenu::item:selected { background: #4a4a4a; } QMenu::item:disabled { color: #b0b0b0; } QMenu::separator { height: 1px; background: #4c4c4c; margin: 5px 8px; }",
+  "sketch": [
+    [0, 0, 150, 11, "#343434"],
+    [46, 3, 58, 5, "#1c1c1c", 2],
+    [0, 11, 34, 89, "#2d2d2d"],
+    [4, 17, 27, 8, "rgba(255,255,255,0.14)", 2],
+    [9, 19.5, 18, 3, "text", 1.5],
+    [9, 28.5, 14, 3, "rgba(255,255,255,0.38)", 1.5],
+    [9, 37.5, 20, 3, "rgba(255,255,255,0.38)", 1.5],
+    [9, 46.5, 16, 3, "rgba(255,255,255,0.38)", 1.5],
+    [43.0, 17, 20, 24, "accent", 1.5],
+    [69.5, 17, 20, 24, "rgba(255,255,255,0.24)", 1.5],
+    [96.0, 17, 20, 24, "rgba(255,255,255,0.24)", 1.5],
+    [122.5, 17, 20, 24, "rgba(255,255,255,0.24)", 1.5],
+    [45.0, 43.5, 16, 2.4, "rgba(255,255,255,0.45)", 1.2],
+    [71.5, 43.5, 16, 2.4, "rgba(255,255,255,0.45)", 1.2],
+    [98.0, 43.5, 16, 2.4, "rgba(255,255,255,0.45)", 1.2],
+    [124.5, 43.5, 16, 2.4, "rgba(255,255,255,0.45)", 1.2],
+    [34, 52, 116, 20, "#3b3b3b"],
+    [43, 57, 28, 10, "rgba(255,255,255,0.26)", 2],
+    [80, 58, 18, 2.6, "rgba(255,255,255,0.38)", 1.3],
+    [80, 63.5, 26, 2.6, "text", 1.3]
+  ]
 }

@@ -124,6 +124,14 @@ QWidget[extension="achievements"] QLabel[role="title"] { color: #d6b166; }
 
 An extension can say in its manifest that it keeps a look of its own. Then your theme leaves it alone.
 
+## The drawing in Settings
+
+Settings shows every theme as a small drawing of Playrax's own window in the theme's colours. A theme with a `layout.py`
+looks different from that, so it can bring a drawing of its own: `"sketch"`, a list of shapes `[x, y, width, height, colour, radius]`
+on a card of 150 by 100. A colour is `#rrggbb`, `rgba(r, g, b, a)`, one of the theme's own like `"accent"`, or two in a list for a
+gradient. Use a few large shapes, and leave the lowest quarter free on the left: the theme's name is written there.
+[Vapour](../themes/vapour/theme.json) has one. Needs Playrax 2.13.1.
+
 ## layout.py
 
 Replaces the window outright, and is Python: `build(window, parent)` returns the widget to show. Only the theme in use

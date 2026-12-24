@@ -2,7 +2,7 @@
   "key": "vapour",
   "kind": "launcher",
   "name": "Vapour",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "author": "Playrax",
   "description": "Steam's window: what is new along the top, shelves under it, the list down the side in groups that fold, and a page for a game with Play, its links and what was written about it lately.",
   "tags": [
@@ -61,5 +61,23 @@
     ],
     "angle": 90
   },
-  "qss": "QMenu { background: #3d4450; border: 1px solid #535c69; border-radius: 3px; padding: 6px; } QMenu::item { color: #dcdedf; border-radius: 2px; padding: 7px 26px 7px 12px; } QMenu::item:selected { background: #565f6d; } QMenu::item:disabled { color: #a3abb5; } QMenu::separator { height: 1px; background: #535c69; margin: 5px 8px; }"
+  "qss": "QMenu { background: #3d4450; border: 1px solid #535c69; border-radius: 3px; padding: 6px; } QMenu::item { color: #dcdedf; border-radius: 2px; padding: 7px 26px 7px 12px; } QMenu::item:selected { background: #565f6d; } QMenu::item:disabled { color: #a3abb5; } QMenu::separator { height: 1px; background: #535c69; margin: 5px 8px; }",
+  "sketch": [
+    [0, 0, 150, 16, "#171d25"],
+    [9, 5, 18, 4, "text", 1],
+    [33, 5, 20, 4, "accent", 1],
+    [33, 11, 20, 1.6, "accent"],
+    [59, 5, 18, 4, "text", 1],
+    [130, 4.5, 12, 6, "#6f9612", 1],
+    [0, 16, 38, 84, "#1f2329"],
+    [9, 25, 20, 3, "text", 1.5],
+    [9, 34, 24, 3, "rgba(255,255,255,0.38)", 1.5],
+    [9, 43, 17, 3, "rgba(255,255,255,0.38)", 1.5],
+    [9, 52, 22, 3, "rgba(255,255,255,0.38)", 1.5],
+    [46, 25, 44, 38, ["#4a9ade", "#2b5a86"]],
+    [46, 49, 44, 14, "rgba(18,22,28,0.72)"],
+    [49, 51.5, 9, 9, "#3cc44a", 1],
+    [96, 25, 24, 38, "rgba(255,255,255,0.24)"],
+    [126, 25, 24, 38, "rgba(255,255,255,0.24)"]
+  ]
 }

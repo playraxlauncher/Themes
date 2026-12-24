@@ -2,7 +2,7 @@
   "key": "nebula",
   "kind": "launcher",
   "name": "Nebula",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "author": "Playrax",
   "description": "GOG Galaxy's window: a see-through column of views and bookmarks, covers shoulder to shoulder with a slider for their size, what was played recently by day, and a page for each game with its cover, its facts on glass and its picture fading into the window.",
   "tags": [
@@ -73,5 +73,27 @@
       }
     ]
   },
-  "qss": "QMenu { background: #2a2338; border: 1px solid #40384f; border-radius: 6px; padding: 6px; } QMenu::item { color: #f4f0fa; border-radius: 4px; padding: 7px 26px 7px 12px; } QMenu::item:selected { background: #3d3350; } QMenu::item:disabled { color: #a69bb8; } QMenu::separator { height: 1px; background: #40384f; margin: 5px 8px; }"
+  "qss": "QMenu { background: #2a2338; border: 1px solid #40384f; border-radius: 6px; padding: 6px; } QMenu::item { color: #f4f0fa; border-radius: 4px; padding: 7px 26px 7px 12px; } QMenu::item:selected { background: #3d3350; } QMenu::item:disabled { color: #a69bb8; } QMenu::separator { height: 1px; background: #40384f; margin: 5px 8px; }",
+  "sketch": [
+    [0, 0, 150, 100, ["#33224f", "#1a1428"]],
+    [0, 0, 38, 100, ["#3a2759", "#1f1730"]],
+    [0, 21, 38, 9, ["#a855e8", "rgba(168,85,232,0.10)"]],
+    [9, 15.0, 18, 3, "rgba(255,255,255,0.38)", 1.5],
+    [9, 23.7, 22, 3, "text", 1.5],
+    [9, 32.4, 15, 3, "rgba(255,255,255,0.38)", 1.5],
+    [9, 41.1, 20, 3, "rgba(255,255,255,0.38)", 1.5],
+    [9, 49.8, 17, 3, "rgba(255,255,255,0.38)", 1.5],
+    [46, 7, 34, 5.5, "text", 2],
+    [114, 9, 28, 1.8, "rgba(255,255,255,0.25)", 0.9],
+    [114, 9, 14, 1.8, "accent", 0.9],
+    [125, 6.9, 6, 6, "text", 3],
+    [46.0, 20, 22, 26, "accent", 1.5],
+    [70.6, 20, 22, 26, "rgba(255,255,255,0.24)", 1.5],
+    [95.2, 20, 22, 26, "rgba(255,255,255,0.24)", 1.5],
+    [119.8, 20, 22, 26, "rgba(255,255,255,0.24)", 1.5],
+    [46.0, 48.5, 22, 26, "rgba(255,255,255,0.24)", 1.5],
+    [70.6, 48.5, 22, 26, "rgba(255,255,255,0.24)", 1.5],
+    [95.2, 48.5, 22, 26, "rgba(255,255,255,0.24)", 1.5],
+    [119.8, 48.5, 22, 26, "rgba(255,255,255,0.24)", 1.5]
+  ]
 }
