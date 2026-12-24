@@ -25,7 +25,7 @@ def drive(theme: str, home: str) -> dict:
     folder = (REPO / "themes" / theme) if "/" not in theme else Path(theme).expanduser().resolve()
     key = folder.name
     os.environ.update(PLAYRAX_HOME=home, XDG_CACHE_HOME=f"{home}/.cache", QT_QPA_PLATFORM="offscreen",
-                      DBUS_SESSION_BUS_ADDRESS=f"unix:path={home}/no-bus", PLAYRAX_SILENT="1")
+                      DBUS_SESSION_BUS_ADDRESS=f"unix:path={home}/no-bus", PLAYRAX_SILENT="1", PLAYRAX_PADS="0")
     sys.path.insert(0, str(REPO.parent / "Playrax" / "src"))
     from PySide6.QtCore import QEvent, QPoint, QPointF, Qt
     from PySide6.QtTest import QTest

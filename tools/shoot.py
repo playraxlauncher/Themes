@@ -36,7 +36,7 @@ def shoot(keys: list[str]) -> None:
     os.environ.update(PLAYRAX_HOME=home, XDG_CACHE_HOME=f"{home}/.cache",
                       # SHOOT_ON=xcb under a headless gamescope has what moves drawn by the graphics card.
                       QT_QPA_PLATFORM=os.environ.get("SHOOT_ON", "offscreen"),
-                      DBUS_SESSION_BUS_ADDRESS=f"unix:path={home}/no-bus", PLAYRAX_SILENT="1")
+                      DBUS_SESSION_BUS_ADDRESS=f"unix:path={home}/no-bus", PLAYRAX_SILENT="1", PLAYRAX_PADS="0")
     sys.path.insert(0, str(REPO.parent / "Playrax" / "src"))
     try:
         from PySide6.QtCore import Qt

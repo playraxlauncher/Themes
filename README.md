@@ -61,7 +61,8 @@ in the background.
 They are drawn from scratch, after the look of the thing they are named with. None of them is made or approved by those
 companies, and none has their logos, sounds or fonts in it.
 
-In console mode, **T** on a keyboard tries the next one, and the store for them is in its menu (**M**, or the menu button on a controller).
+In console mode, **T** on a keyboard tries the next one, and the store for them is in its menu (**M**, or the menu button on a controller). Both keys can be changed in Settings → Controls.
+In the window, **Ctrl+T** opens a list of the installed ones.
 
 ## Make one
 
@@ -79,7 +80,7 @@ Put it in `~/.config/playrax/themes/forest/` and it is in **Settings → Appeara
 * [CONTRIBUTING.md](CONTRIBUTING.md) – getting a theme in here, or having your source listed
 
 One rule comes before all the others: **Settings can always be seen and pressed**, whatever a theme does, so that anybody
-can switch it off again. If a theme has locked you out, press Ctrl+, or start `playrax --default-look`.
+can switch it off again. If a theme has locked you out, press Ctrl+, (unless you moved it to another key) or start `playrax --default-look`.
 
 ## What is where
 
