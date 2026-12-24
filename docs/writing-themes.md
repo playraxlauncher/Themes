@@ -166,6 +166,9 @@ def build(window, parent):
 
 What else there is, since Playrax 2.11:
 
+* `news(host, games, done, until=self)` asks Steam what was written about some games lately. `done` gets a list with `title`,
+  `when`, `words`, `url`, `game` and `picture`, a file that `c.file(box, picture)` paints on a `Canvas`. Needs Playrax 2.13.
+* `Section(title, [], heading=200, alone=True)` is a part of a wall that is only its heading, painted by you.
 * `Canvas(host, paint)` is a page that is one painting, for a game's page mostly: `host.set_game_page(canvas)`. In `paint(c)`
   use `c.picture(box, "hero")`, `c.para(box, words, 14, "#fff")` and `c.hot(box, run)` for what can be pressed, and return
   how tall it came out. `c.words`, `c.mode` and `c.share` are what the game's button says.
