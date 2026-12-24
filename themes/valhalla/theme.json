@@ -2,7 +2,7 @@
   "key": "valhalla",
   "kind": "launcher",
   "name": "Valhalla",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "author": "Playrax",
   "description": "Heroic's window: places down the side, categories and filters over the covers, letters to jump by, a bar with settings and play under each cover, and two panels for a game.",
   "tags": [
@@ -50,5 +50,27 @@
     "rule": "none"
   },
   "backdrop": {},
-  "qss": "QMenu { background: #161c1e; border: 1px solid #3a4547; border-radius: 4px; padding: 6px; } QMenu::item { color: #a5edfd; border-radius: 3px; padding: 7px 26px 7px 12px; } QMenu::item:selected { background: #272f31; } QMenu::item:disabled { color: #a8aeaf; } QMenu::separator { height: 1px; background: #3a4547; margin: 5px 8px; }"
+  "qss": "QMenu { background: #161c1e; border: 1px solid #3a4547; border-radius: 4px; padding: 6px; } QMenu::item { color: #a5edfd; border-radius: 3px; padding: 7px 26px 7px 12px; } QMenu::item:selected { background: #272f31; } QMenu::item:disabled { color: #a8aeaf; } QMenu::separator { height: 1px; background: #3a4547; margin: 5px 8px; }",
+  "sketch": [
+    [0, 0, 34, 100, "#151d20"],
+    [12, 7, 10, 10, "accent", 3],
+    [9, 25, 18, 3, "text", 1.5],
+    [9, 34, 14, 3, "rgba(255,255,255,0.38)", 1.5],
+    [9, 43, 20, 3, "rgba(255,255,255,0.38)", 1.5],
+    [9, 52, 15, 3, "rgba(255,255,255,0.38)", 1.5],
+    [42, 7, 58, 7, "#1d282c", 3.5],
+    [108, 7, 34, 7, "accent", 3.5],
+    [42.0, 22, 22, 34, "rgba(255,255,255,0.24)", 1.5],
+    [68.6, 22, 22, 34, "rgba(255,255,255,0.24)", 1.5],
+    [95.2, 22, 22, 34, "rgba(255,255,255,0.24)", 1.5],
+    [121.8, 22, 22, 34, "rgba(255,255,255,0.24)", 1.5],
+    [42.0, 56, 22, 10, "#1c272b", 1.5],
+    [68.6, 56, 22, 10, "#1c272b", 1.5],
+    [95.2, 56, 22, 10, "#1c272b", 1.5],
+    [121.8, 56, 22, 10, "#1c272b", 1.5],
+    [55.5, 58, 6, 6, "accent", 3],
+    [82.1, 58, 6, 6, "#1fdf8f", 3],
+    [108.7, 58, 6, 6, "accent", 3],
+    [135.3, 58, 6, 6, "#1fdf8f", 3]
+  ]
 }
