@@ -1,0 +1,21 @@
+name: Something looks wrong
+description: A theme from this repository cannot be read, or breaks a part of the window.
+labels: ["bug"]
+body:
+  - type: input
+    id: which
+    attributes:
+      label: Which theme, and which version
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where, and what is wrong there
+      description: A screenshot says most of it.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Playrax version and screen scaling

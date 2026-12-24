@@ -27,6 +27,7 @@ REPO = Path(__file__).resolve().parents[1]
 THEMES = REPO / "themes"
 DIST = REPO / "dist"
 INDEX = REPO / "index.json"
+SOURCES = REPO / "sources.json"
 
 NAME = "Playrax Themes"
 DESCRIPTION = "The official source of themes for Playrax: looks for the launcher, and looks for console mode."
@@ -102,6 +103,12 @@ def entry_for(folder: Path, check: bool) -> dict:
     return {k: v for k, v in entry.items() if v not in ("", [], None, False)}
 
 
+def others() -> list[dict]:
+    """The sources other people keep, from ``sources.json``. Playrax offers them, and calls them unofficial."""
+    listed = json.loads(SOURCES.read_text(encoding="utf-8"))
+    return [{k: str(s[k]) for k in ("name", "url", "homepage", "description")} for s in listed]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="fail if anything is not what a build would write")
@@ -120,7 +127,8 @@ def main() -> int:
     except OutOfDate as exc:
         print(f"\n{exc} – run: python3 tools/build_index.py")
         return 1
-    text = json.dumps({"name": NAME, "description": DESCRIPTION, "homepage": HOMEPAGE, "themes": entries},
+    text = json.dumps({"name": NAME, "description": DESCRIPTION, "homepage": HOMEPAGE, "themes": entries,
+                       "sources": others()},
                       indent=2, ensure_ascii=False) + "\n"
     if args.check:
         if not INDEX.exists() or INDEX.read_text(encoding="utf-8") != text:

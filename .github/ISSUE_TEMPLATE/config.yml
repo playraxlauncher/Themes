@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: An extension, not a theme
+    url: https://github.com/playraxlauncher/Extensions/issues
+    about: Extensions have a repository of their own.

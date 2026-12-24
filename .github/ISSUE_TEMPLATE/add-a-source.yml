@@ -1,0 +1,55 @@
+name: List my source
+description: You keep themes of your own somewhere and want Playrax to offer the address to people.
+title: "Source: "
+labels: ["source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [what a theme has to have](https://github.com/playraxlauncher/Themes/blob/main/CONTRIBUTING.md#what-is-asked-of-every-theme) first. You can run the same check yourself:
+
+        `python3 tools/check_source.py https://…/index.json`
+
+        A listed source shows up under **Sources** in the theme store. It stays marked **Unofficial**, and people are warned before they install a theme from it.
+  - type: input
+    id: index
+    attributes:
+      label: Address of your index.json
+      description: The file itself, not the page of the repository.
+      placeholder: https://raw.githubusercontent.com/you/your-themes/main/index.json
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Where the themes can be looked at
+      placeholder: https://github.com/you/your-themes
+    validations:
+      required: true
+  - type: input
+    id: line
+    attributes:
+      label: One line about them
+      description: This is what people see next to the name.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Does any of them bring a layout.py? What does it do?
+      description: Write "no" if there is no Python in them.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you send it
+      options:
+        - label: Settings can be seen and pressed in every one of them, so that anybody can switch the theme off again.
+          required: true
+        - label: Every theme has a preview, a description, an author, a licence and tags.
+          required: true
+        - label: I made the pictures and fonts or I am allowed to ship them, and the fonts have their licence next to them.
+          required: true
+        - label: I will write to this issue if the source changes hands or closes.
+          required: true

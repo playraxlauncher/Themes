@@ -1,0 +1,53 @@
+{
+  "key": "bazaar",
+  "kind": "launcher",
+  "name": "Bazaar",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "After itch.io: a white page, dark words, thin outlines and one loud coral. Bring your own games.",
+  "tags": [
+    "itch.io",
+    "Light",
+    "Coral"
+  ],
+  "playrax": ">=2.9",
+  "preview": "preview.jpg",
+  "dark": false,
+  "extends": "daylight",
+  "colors": {
+    "base": "#f7f6f5",
+    "surface": "#ffffff",
+    "raised": "#ffffff",
+    "elevated": "#efedeb",
+    "input": "#ffffff",
+    "accent": "#de3f3f",
+    "accent2": "#f0605c",
+    "text": "#222222",
+    "text_muted": "#575451",
+    "text_faint": "#76726e",
+    "border": "rgba(30,20,20,0.14)",
+    "success": "#1d8a55",
+    "warning": "#a86a10",
+    "danger": "#c22f2f"
+  },
+  "metrics": {
+    "radius": 4,
+    "radius_small": 3,
+    "radius_large": 6,
+    "border_width": 1,
+    "row_height": 34,
+    "padding_x": 16,
+    "sidebar_width": 276,
+    "letter_spacing": 0.3
+  },
+  "style": {
+    "sidebar": "panel",
+    "rows": "solid",
+    "buttons": "outline",
+    "primary": "solid",
+    "tabs": "underline",
+    "hero": "full",
+    "headings": "plain",
+    "rule": "line"
+  }
+}

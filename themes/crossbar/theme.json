@@ -1,0 +1,67 @@
+{
+  "key": "crossbar",
+  "kind": "console",
+  "name": "Crossbar",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "After the PlayStation 3: a ribbon of light, a column of games and a row to go through the library by. Left and right open favourites, recent games and your collections.",
+  "tags": [
+    "PS3",
+    "PSP",
+    "Cross"
+  ],
+  "playrax": ">=2.9",
+  "preview": "preview.jpg",
+  "layout": "cross",
+  "colors": {
+    "background": "#0c2340",
+    "text": "#ffffff",
+    "text_muted": "#d3deeb",
+    "text_faint": "#a4b6cb",
+    "accent": "#ffffff",
+    "accent2": "#7fb2e6",
+    "panel": "rgba(255,255,255,0.16)",
+    "shade": "#04101f"
+  },
+  "background": {
+    "art": "none",
+    "colors": [
+      "#16457a",
+      "#0c2a4d",
+      "#071628"
+    ],
+    "angle": 70,
+    "image": "ribbon.png",
+    "fit": "cover",
+    "opacity": 1.0,
+    "shade": [
+      0.25,
+      0.0,
+      0.05,
+      0.35
+    ]
+  },
+  "cards": {
+    "art": "hero",
+    "width": 150,
+    "ratio": 0.56,
+    "gap": 26,
+    "radius": 3,
+    "grow": 1.45,
+    "dim": 0.0,
+    "outline": 0,
+    "glow": 0.35
+  },
+  "header": {
+    "title": "",
+    "size": 16,
+    "note": false
+  },
+  "details": {
+    "size": 25,
+    "hints": "plain"
+  },
+  "motion": {
+    "time": 190
+  }
+}

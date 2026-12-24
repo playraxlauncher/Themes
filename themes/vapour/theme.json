@@ -1,0 +1,65 @@
+{
+  "key": "vapour",
+  "kind": "launcher",
+  "name": "Vapour",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "After the Steam library: slate blue, a tight list down the side, square corners, and a green Play button.",
+  "tags": [
+    "Steam",
+    "Dark",
+    "Compact"
+  ],
+  "playrax": ">=2.9",
+  "preview": "preview.jpg",
+  "dark": true,
+  "extends": "midnight",
+  "colors": {
+    "base": "#1b222d",
+    "surface": "#20252d",
+    "raised": "#232a35",
+    "elevated": "#3a4352",
+    "input": "#171b22",
+    "accent": "#3aa6ff",
+    "accent2": "#2a78d8",
+    "play": "#70d61d",
+    "play2": "#01a75b",
+    "text": "#e4e8ec",
+    "text_muted": "#a9b4c0",
+    "text_faint": "#7f8c9b",
+    "border": "rgba(170,195,225,0.12)",
+    "success": "#90ba3c",
+    "warning": "#e5b143",
+    "danger": "#ec5f4e"
+  },
+  "metrics": {
+    "radius": 3,
+    "radius_small": 2,
+    "radius_large": 4,
+    "row_height": 30,
+    "padding_x": 14,
+    "padding_y": 6,
+    "sidebar_width": 272,
+    "hero_height": 520,
+    "letter_spacing": 1.0,
+    "scrollbar": 9
+  },
+  "style": {
+    "sidebar": "panel",
+    "rows": "tint",
+    "buttons": "flat",
+    "primary": "solid",
+    "tabs": "underline",
+    "hero": "full",
+    "headings": "upper",
+    "rule": "line"
+  },
+  "backdrop": {
+    "colors": [
+      "#26364b",
+      "#1b222d",
+      "#171d26"
+    ],
+    "angle": 90
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "key": "nebula",
+  "kind": "launcher",
+  "name": "Nebula",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "After GOG Galaxy: dusk purple drifting behind a see-through library, and one line of light down the chosen game.",
+  "tags": [
+    "GOG Galaxy",
+    "Dark",
+    "Purple"
+  ],
+  "playrax": ">=2.9",
+  "preview": "preview.jpg",
+  "dark": true,
+  "extends": "obsidian",
+  "colors": {
+    "base": "#1a1524",
+    "surface": "rgba(28,22,40,0.66)",
+    "raised": "#231c31",
+    "elevated": "#312744",
+    "input": "#1d1729",
+    "accent": "#c06bff",
+    "accent2": "#6a4cf0",
+    "text": "#f1ecf8",
+    "text_muted": "#b7abc9",
+    "text_faint": "#8f82a3",
+    "border": "rgba(210,185,255,0.12)"
+  },
+  "metrics": {
+    "radius": 5,
+    "radius_small": 3,
+    "radius_large": 8,
+    "row_height": 36,
+    "padding_x": 18,
+    "sidebar_width": 286,
+    "border_width": 1
+  },
+  "style": {
+    "sidebar": "panel",
+    "rows": "line",
+    "buttons": "outline",
+    "primary": "gradient",
+    "tabs": "underline",
+    "hero": "full",
+    "headings": "upper",
+    "rule": "fade"
+  },
+  "backdrop": {
+    "colors": [
+      "#2a1f3d",
+      "#1a1524",
+      "#15111d"
+    ],
+    "angle": 60,
+    "image": "dust.png",
+    "fit": "cover",
+    "opacity": 0.8,
+    "glow": [
+      {
+        "color": "accent2",
+        "x": 0.05,
+        "y": 0.1,
+        "size": 0.55,
+        "opacity": 0.22
+      },
+      {
+        "color": "accent",
+        "x": 0.95,
+        "y": 0.95,
+        "size": 0.5,
+        "opacity": 0.12
+      }
+    ]
+  }
+}

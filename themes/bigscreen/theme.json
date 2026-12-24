@@ -1,0 +1,61 @@
+{
+  "key": "bigscreen",
+  "kind": "console",
+  "name": "Big Screen",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "After Steam's Big Picture mode: the game's own picture up to the edges, a row of covers along the foot, and blue light round the chosen one.",
+  "tags": [
+    "Steam Big Picture",
+    "Steam Deck",
+    "Shelf"
+  ],
+  "playrax": ">=2.9",
+  "preview": "preview.jpg",
+  "layout": "shelf",
+  "colors": {
+    "background": "#0e141b",
+    "text": "#ffffff",
+    "text_muted": "#c3ccd6",
+    "text_faint": "#93a0ae",
+    "accent": "#1a9fff",
+    "accent2": "#0b5fa8",
+    "panel": "rgba(255,255,255,0.18)",
+    "shade": "#0e141b"
+  },
+  "background": {
+    "art": "hero",
+    "art_opacity": 1.0,
+    "shade": [
+      0.4,
+      0.05,
+      0.5,
+      0.99
+    ],
+    "shade_left": 0.45
+  },
+  "cards": {
+    "width": 176,
+    "ratio": 1.5,
+    "gap": 20,
+    "radius": 4,
+    "grow": 1.12,
+    "dim": 0.12,
+    "outline": 0,
+    "glow": 0.75,
+    "shadow": 0.6
+  },
+  "header": {
+    "title": "Library",
+    "size": 18,
+    "note": false
+  },
+  "details": {
+    "logo": true,
+    "size": 32,
+    "hints": "pills"
+  },
+  "motion": {
+    "time": 240
+  }
+}

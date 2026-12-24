@@ -25,14 +25,16 @@ THEMES = REPO / "themes"
 GAMES = ("hytale", "luanti", "mindustry", "minecraft_java", "minecraft_bedrock", "osu", "roblox_sober",
          "vintage_story", "neverness_to_everness")
 #: Which game each is photographed with, where it is not Luanti.
-SHOWN = {"cinema": "Hytale", "afterglow": "Hytale", "graphite": "Mindustry", "fern": "Minecraft: Bedrock"}
+SHOWN = {"cinema": "Hytale", "afterglow": "Hytale", "graphite": "Mindustry", "fern": "Minecraft: Bedrock",
+         "vapour": "Hytale", "monolith": "Neverness", "frostgate": "Hytale", "otter": "Mindustry", "nebula": "Neverness",
+         "bigscreen": "Hytale", "lumen": "Neverness", "jade": "Minecraft: Bedrock", "undertow": "Minecraft: Java"}
 SIZE, KEPT = (1600, 990), (1280, 792)
 
 
 def shoot(keys: list[str]) -> None:
     home = tempfile.mkdtemp(prefix="playrax-shoot-")
     os.environ.update(PLAYRAX_HOME=home, XDG_CACHE_HOME=f"{home}/.cache", QT_QPA_PLATFORM="offscreen",
-                      DBUS_SESSION_BUS_ADDRESS=f"unix:path={home}/no-bus")
+                      DBUS_SESSION_BUS_ADDRESS=f"unix:path={home}/no-bus", PLAYRAX_SILENT="1")
     sys.path.insert(0, str(REPO.parent / "Playrax" / "src"))
     try:
         from PySide6.QtCore import Qt
@@ -96,7 +98,8 @@ def main() -> int:
         shoot(sys.argv[2:])
     keys = sys.argv[1:] or sorted(p.parent.name for p in THEMES.glob("*/theme.json"))
     # A few Playraxes at once: most of the time is spent waiting for a picture to have faded in.
-    hands = [keys[i::3] for i in range(3)]
+    many = max(1, min(6, (os.cpu_count() or 2) // 2))
+    hands = [keys[i::many] for i in range(many)]
     running = [subprocess.Popen([sys.executable, __file__, "--these", *some], stderr=subprocess.DEVNULL)
                for some in hands if some]
     return max(p.wait() for p in running)

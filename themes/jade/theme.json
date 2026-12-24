@@ -1,0 +1,70 @@
+{
+  "key": "jade",
+  "kind": "console",
+  "name": "Jade",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "After the Xbox Series consoles: dark glass, square tiles with a green edge, and the game behind them.",
+  "tags": [
+    "Xbox Series X",
+    "Shelf",
+    "Green"
+  ],
+  "playrax": ">=2.9",
+  "preview": "preview.jpg",
+  "layout": "shelf",
+  "colors": {
+    "background": "#0f1210",
+    "text": "#ffffff",
+    "text_muted": "#cdd3cf",
+    "text_faint": "#9aa39d",
+    "accent": "#3fc13f",
+    "accent2": "#107c10",
+    "panel": "rgba(255,255,255,0.16)",
+    "shade": "#0a0d0b"
+  },
+  "background": {
+    "art": "hero",
+    "art_opacity": 0.9,
+    "shade": [
+      0.55,
+      0.18,
+      0.5,
+      0.98
+    ],
+    "shade_left": 0.35,
+    "glow": [
+      {
+        "color": "accent2",
+        "x": 0.1,
+        "y": 1.0,
+        "size": 0.6,
+        "opacity": 0.35
+      }
+    ]
+  },
+  "cards": {
+    "width": 206,
+    "ratio": 1.0,
+    "gap": 14,
+    "radius": 8,
+    "grow": 1.18,
+    "dim": 0.08,
+    "outline": 4,
+    "shadow": 0.5,
+    "names": "none"
+  },
+  "header": {
+    "title": "Home",
+    "size": 18,
+    "note": false,
+    "clock": "12"
+  },
+  "details": {
+    "size": 32,
+    "hints": "outline"
+  },
+  "motion": {
+    "time": 200
+  }
+}

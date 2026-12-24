@@ -1,6 +1,8 @@
 # Playrax Themes
 
-The official themes for [Playrax](https://github.com/playraxlauncher), and the source its theme store reads.
+The official themes for [Playrax](https://github.com/playraxlauncher), and the source its theme store reads. It also keeps
+the list of other people's theme sources that Playrax offers. Those are marked **Unofficial**, and Playrax warns before it
+installs anything from them.
 
 Open **Settings → Appearance → Browse themes**, press **Install**, press **Use**. Nothing needs a restart, and
 **Remove** puts everything back.
@@ -19,6 +21,17 @@ theme is the whole look of console mode. You choose one of each.
 | ![Fern](themes/fern/preview.jpg) | | |
 | **Fern** – green and brass, library on the right | | |
 
+### Like something you know
+
+| | | |
+|---|---|---|
+| ![Bazaar](themes/bazaar/preview.jpg) | ![Frostgate](themes/frostgate/preview.jpg) | ![Monolith](themes/monolith/preview.jpg) |
+| **Bazaar**, after itch.io | **Frostgate**, after Battle.net | **Monolith**, after the Epic Games Store |
+| ![Nebula](themes/nebula/preview.jpg) | ![Otter](themes/otter/preview.jpg) | ![Valhalla](themes/valhalla/preview.jpg) |
+| **Nebula**, after GOG Galaxy | **Otter**, after Lutris | **Valhalla**, after Heroic |
+| ![Vapour](themes/vapour/preview.jpg) |  |  |
+| **Vapour**, after Steam |  |  |
+
 ## For console mode
 
 | | | |
@@ -27,6 +40,20 @@ theme is the whole look of console mode. You choose one of each.
 | **Arcade** – a neon horizon | **Cinema** – black bars and stills | **Terminal** – covers in the tube's one colour |
 | ![Cartridge](themes/cartridge/preview.jpg) | ![Aurora](themes/aurora/preview.jpg) | |
 | **Cartridge** – four shades, 48 pixels | **Aurora** – northern lights, names under covers | |
+
+### Like a console you know
+
+| | | |
+|---|---|---|
+| ![Big Screen](themes/bigscreen/preview.jpg) | ![Blades](themes/blades/preview.jpg) | ![Channels](themes/channels/preview.jpg) |
+| **Big Screen**, after Steam's Big Picture | **Blades**, after the Xbox 360 | **Channels**, after the Wii |
+| ![Crossbar](themes/crossbar/preview.jpg) | ![Dock](themes/dock/preview.jpg) | ![Jade](themes/jade/preview.jpg) |
+| **Crossbar**, after the PS3 | **Dock**, after the Switch | **Jade**, after the Xbox Series X |
+| ![Lumen](themes/lumen/preview.jpg) | ![Undertow](themes/undertow/preview.jpg) |  |
+| **Lumen**, after the PS5 | **Undertow**, after the PS4 |  |
+
+They are drawn from scratch, after the look of the thing they are named with. None of them is made or approved by those
+companies, and none has their logos, sounds or fonts in it.
 
 In console mode, **T** on a keyboard or **X** on a controller tries the next one.
 
@@ -42,7 +69,11 @@ Put it in `~/.config/playrax/themes/forest/` and it is in **Settings → Appeara
 
 * [docs/writing-themes.md](docs/writing-themes.md) – themes for the launcher
 * [docs/console-themes.md](docs/console-themes.md) – themes for console mode
-* [docs/publishing.md](docs/publishing.md) – getting yours in here, or hosting a source of your own
+* [docs/publishing.md](docs/publishing.md) – hosting a source of your own
+* [CONTRIBUTING.md](CONTRIBUTING.md) – getting a theme in here, or having your source listed
+
+One rule comes before all the others: **Settings can always be seen and pressed**, whatever a theme does, so that anybody
+can switch it off again. If a theme has locked you out, press Ctrl+, or start `playrax --default-look`.
 
 ## What is where
 
@@ -50,7 +81,8 @@ Put it in `~/.config/playrax/themes/forest/` and it is in **Settings → Appeara
 themes/<key>/        one theme: theme.json, preview.jpg, and what it ships in assets/
 index.json           the source Playrax reads      (generated)
 dist/<key>-<v>.zip   what Playrax downloads        (generated)
-tools/               build_index.py, check_themes.py, shoot.py for the previews, draw_art.py for the pictures
+sources.json         other people's sources, which Playrax offers as unofficial
+tools/               build_index.py, check_themes.py, check_source.py, shoot.py for the previews, draw_art.py for the pictures
 ```
 
 ## Licence

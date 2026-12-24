@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shutil
@@ -45,6 +46,55 @@ def test_what_is_wrong_is_found(tmp_path, key, change, complaint):
     said = json.loads((folder / "theme.json").read_text(encoding="utf-8"))
     (folder / "theme.json").write_text(json.dumps({**said, **change}))
     assert any(complaint in problem for problem in check_themes.check(folder))
+
+
+@pytest.mark.parametrize("files, complaint", [
+    ({"style.qss": "QToolButton { max-width: 0; }"}, "makes buttons disappear"),
+    ({"style.qss": "/* sorry */ QWidget#top, QPushButton:hover { font-size: 0px }"}, "makes buttons disappear"),
+    ({"layout.py": "def build(window, parent):\n    return None\n"}, "no way to Settings"),
+    ({"layout.py": "def build(w, p):\n    host.open('settings')\n"}, ""),
+    ({"layout.py": "def build(w, p):\n    row.addWidget(host.library_panel)\n"}, ""),
+    ({"style.qss": "QToolButton::menu-indicator { width: 0; } QToolButton { min-width: 10px; }"}, ""),
+    ({"style.qss": 'QWidget[extension="x"] QPushButton { max-height: 0 }'}, ""),
+])
+def test_settings_stays_within_reach(tmp_path, files, complaint):
+    folder = tmp_path / "paper"
+    shutil.copytree(REPO / "themes" / "paper", folder)
+    for name, text in files.items():
+        (folder / name).write_text(text)
+    found = check_themes.check(folder)
+    assert any(complaint in p for p in found) if complaint else found == []
+
+
+def test_somebody_elses_source_is_looked_over(tmp_path):
+    import check_source
+    folder = tmp_path / "copy"
+    shutil.copytree(REPO / "themes" / "paper", folder)
+    said = json.loads((folder / "theme.json").read_text(encoding="utf-8"))
+    said.update(key="parchment", name="Parchment", author="Someone")
+    archive = tmp_path / "parchment.zip"
+    with zipfile.ZipFile(archive, "w") as zf:
+        for path in folder.rglob("*"):
+            if path.is_file() and path.name not in ("theme.json", "preview.jpg"):
+                zf.write(path, f"parchment/{path.relative_to(folder)}")
+        zf.writestr("parchment/theme.json", json.dumps(said))
+        zf.writestr("parchment/layout.py", "PANEL = 'library_panel'\n")
+    entry = {"id": "parchment", "name": "Parchment", "version": said["version"], "kind": "launcher", "author": "Someone",
+             "license": "MIT", "description": said["description"], "tags": ["Light"], "preview": "copy/preview.jpg",
+             "repository": "https://example.com/x", "download": "parchment.zip",
+             "sha256": hashlib.sha256(archive.read_bytes()).hexdigest()}
+    index = tmp_path / "index.json"
+    for extra, wrong in (({}, ['parchment: brings Python, and its entry has to say "code": true']), ({"code": True}, [])):
+        index.write_text(json.dumps({"name": "Mine", "description": "x", "homepage": "https://example.com",
+                                     "themes": [{**entry, **extra}]}))
+        assert check_source.check(str(index)).wrong == wrong
+
+
+def test_both_repositories_check_sources_the_same_way():
+    other = REPO.parent / "Extensions" / "tools" / "check_source.py"
+    if not other.is_file():
+        pytest.skip("no Extensions next to this")
+    assert other.read_bytes() == (REPO / "tools" / "check_source.py").read_bytes()
 
 
 def test_the_index_is_up_to_date():

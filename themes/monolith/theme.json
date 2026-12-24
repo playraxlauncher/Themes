@@ -1,0 +1,51 @@
+{
+  "key": "monolith",
+  "kind": "launcher",
+  "name": "Monolith",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "After the Epic Games Store: charcoal on charcoal, white words, and a clear blue for what can be pressed.",
+  "tags": [
+    "Epic Games",
+    "Dark",
+    "Neutral"
+  ],
+  "playrax": ">=2.9",
+  "preview": "preview.jpg",
+  "dark": true,
+  "extends": "obsidian",
+  "colors": {
+    "base": "#121216",
+    "surface": "#17171b",
+    "raised": "#1c1c21",
+    "elevated": "#2c2c33",
+    "input": "#202026",
+    "accent": "#26bbff",
+    "accent2": "#0f7ad6",
+    "text": "#f5f5f7",
+    "text_muted": "#aeaeb6",
+    "text_faint": "#83838d",
+    "border": "rgba(255,255,255,0.09)"
+  },
+  "metrics": {
+    "radius": 8,
+    "radius_small": 6,
+    "radius_large": 12,
+    "row_height": 42,
+    "padding_x": 20,
+    "padding_y": 9,
+    "sidebar_width": 264,
+    "hero_margin": 18,
+    "letter_spacing": 0.4
+  },
+  "style": {
+    "sidebar": "plain",
+    "rows": "tint",
+    "buttons": "flat",
+    "primary": "solid",
+    "tabs": "pills",
+    "hero": "framed",
+    "headings": "plain",
+    "rule": "none"
+  }
+}

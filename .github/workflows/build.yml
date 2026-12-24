@@ -6,9 +6,9 @@ name: Build the theme index
 on:
   push:
     branches: [main]
-    paths: ["themes/**", "tools/build_index.py", "tools/check_themes.py"]
+    paths: ["themes/**", "sources.json", "tools/build_index.py", "tools/check_themes.py"]
   pull_request:
-    paths: ["themes/**", "tools/**"]
+    paths: ["themes/**", "sources.json", "tools/**"]
   workflow_dispatch:
 
 permissions:

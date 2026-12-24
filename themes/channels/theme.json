@@ -1,0 +1,72 @@
+{
+  "key": "channels",
+  "kind": "console",
+  "name": "Channels",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "After the Wii: a white wall of wide, rounded channels with a pale blue ring round the one under your hand.",
+  "tags": [
+    "Wii",
+    "Grid",
+    "Light"
+  ],
+  "playrax": ">=2.9",
+  "preview": "preview.jpg",
+  "layout": "grid",
+  "dark": false,
+  "extends": "daylight",
+  "colors": {
+    "background": "#eef1f4",
+    "text": "#30373d",
+    "text_muted": "#515b63",
+    "text_faint": "#69747d",
+    "accent": "#1f94bd",
+    "accent2": "#8fd8f0",
+    "panel": "rgba(60,90,110,0.14)",
+    "shade": "#f4f6f8",
+    "favorite": "#f0a800",
+    "running": "#1f9d63"
+  },
+  "background": {
+    "art": "none",
+    "colors": [
+      "#ffffff",
+      "#eef1f4",
+      "#d3dbe1"
+    ],
+    "angle": 90,
+    "image": "lines.png",
+    "fit": "tile",
+    "opacity": 1.0,
+    "shade": [
+      0.0,
+      0.0,
+      0.0,
+      0.45
+    ]
+  },
+  "cards": {
+    "art": "hero",
+    "width": 386,
+    "ratio": 0.5625,
+    "gap": 30,
+    "radius": 28,
+    "grow": 1.05,
+    "dim": 0.0,
+    "outline": 6,
+    "shadow": 0.26
+  },
+  "header": {
+    "title": "Playrax",
+    "size": 18,
+    "note": false
+  },
+  "details": {
+    "align": "center",
+    "size": 24,
+    "hints": "pills"
+  },
+  "motion": {
+    "time": 160
+  }
+}
