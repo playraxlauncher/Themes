@@ -47,6 +47,7 @@ class Frostgate(QWidget):
         chosen = self.h.selected()
         self.strip.chosen = chosen.id if chosen is not None and self.h.looking_at in ("game", "details") else ""
         self.strip.viewport().update()
+        self.strip.setVisible(not self.h.at_place)               # games to go on with, beside a page that has none
         for child in self.findChildren(Press):
             child.update()
 
@@ -72,17 +73,16 @@ class Frostgate(QWidget):
                     p.fillRect(QRectF(r.left() + 12, r.bottom() - 3, r.width() - 24, 3), QColor(BLUE))
             return Press(paint, run, width=round(breadth(words.upper(), 15, 700, spacing=0.4)) + 34, height=61, on=on)
 
-        def tool(icon, tip, run):
+        def tool(icon, tip, run, on=None):
             def paint(p, r, b):
-                if b.near:
+                if b.near or b.on:
                     panel(p, r, QColor(255, 255, 255, 20), 4)
-                sign(p, icon, r.center(), 20, INK if b.near else SOFT, 1.8)
-            return Press(paint, run, width=40, height=40, tip=tip)
+                sign(p, icon, r.center(), 20, INK if b.near or b.on else SOFT, 1.8)
+            return Press(paint, run, width=40, height=40, tip=tip, on=on)
         words = [word(tr("gui_home_word"), lambda: h.open_game(h.selected()), lambda: h.looking_at in ("game", "details")),
                  word(tr("gui_games_word"), h.show_home, lambda: h.at_home)]
         if "store" in entries:
-            words.append(word(tr("gui_store_word"), entries["store"][2]))
-        words.append(word(tr("themes_title"), lambda: h.open("theme_store")))
+            words.append(word(tr("gui_store_word"), entries["store"][2], lambda: h.looking_at == "store"))
         words += [word(name, run, (lambda n=key: h.looking_at == n[5:])) for key, _icon, name, run in h.extension_entries() if key.startswith("page:")]
         search = Search(h, f"QLineEdit{{background:#0d0f14;border:1px solid {LINE};border-radius:4px;color:{INK};padding:0 10px 0 34px;font-size:13px;min-height:32px;}}"
                            f"QLineEdit:focus{{border-color:{BLUE};}}", icon_at=11)
@@ -94,7 +94,7 @@ class Frostgate(QWidget):
         narrow = tool("filter", tr("gui_filter_panel_title"), None)
         narrow.clicked.connect(lambda _=False: h.filter_menu(narrow))
         right.insert(0, narrow)
-        right.append(tool("gear", tr("gui_settings"), entries["settings"][2]))
+        right.append(tool("gear", tr("gui_settings"), entries["settings"][2], lambda: h.looking_at == "settings"))
         line = row(12, logo, 10, *words, None, search, 10, *right, 6)
         h.dock_notices(line)
         line.addSpacing(18)

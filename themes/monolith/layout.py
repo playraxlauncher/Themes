@@ -76,7 +76,7 @@ class Monolith(QWidget):
             sign(p, "chevron_down", QPointF(56, r.center().y() + 1), 13, SOFT, 2.4)
         menu = Press(mark, None, width=72, height=50, tip="Playrax")
         menu.clicked.connect(lambda _=False: h.menu(menu, [
-            *(Row(w, run, icon=icon) for n, (icon, w, run) in entries.items() if n in ("add", "console", "logs")), Row(tr("themes_title"), lambda: h.open("theme_store"), icon="palette"),
+            *(Row(w, run, icon=icon) for n, (icon, w, run) in entries.items() if n in ("add", "console", "logs")),
             Row(tr("library_refresh_button"), h.app.look_again, icon="refresh"), None, Row(tr("gui_settings"), entries["settings"][2], icon="gear"),
             Row(tr("tray_quit"), h.app.request_quit, icon="power")]))
 
@@ -93,23 +93,23 @@ class Monolith(QWidget):
                 write(p, box.adjusted(36, 0, -6, 0), words, 13.5, ink, bold=500)
             return Press(paint, run, width=round(breadth(words, 13.5, 500)) + 52, height=50, on=on)
 
-        def tool(icon, tip, run):
+        def tool(icon, tip, run, on=None):
             def paint(p, r, b):
-                if b.near:
-                    panel(p, QRectF(r.center().x() - 16, r.center().y() - 16, 32, 32), QColor("#2e2e34"), 6)
-                sign(p, icon, r.center(), 17, INK if b.near else SOFT)
-            return Press(paint, run, width=38, height=50, tip=tip)
+                if b.near or b.on:
+                    panel(p, QRectF(r.center().x() - 16, r.center().y() - 16, 32, 32), QColor("#3a3a41" if b.on else "#2e2e34"), 6)
+                sign(p, icon, r.center(), 17, INK if b.near or b.on else SOFT)
+            return Press(paint, run, width=38, height=50, tip=tip, on=on)
         first = row(menu, 4, arrow("chevron_left", self.go_back, lambda: h.looking_at != "home" or self.pages.currentIndex() == 2),
                     arrow("chevron_right", lambda: h.open_game(h.selected()), lambda: h.at_home and h.selected() is not None), 14)
         if "store" in entries:
-            first.addWidget(place("bag", tr("gui_store_word"), entries["store"][2]))
+            first.addWidget(place("bag", tr("gui_store_word"), entries["store"][2], lambda: h.looking_at == "store"))
         first.addWidget(place("logs", tr("gui_library_label"), self.library, lambda: h.looking_at in ("home", "game", "details") and self.pages.currentIndex() != 2))
         for name, icon, words, run in h.extension_entries():
             first.addWidget(place(icon, words, run, (lambda n=name: h.looking_at == n[5:]) if name.startswith("page:") else None))
         first.addStretch(1)
         if "console" in entries:
             first.addWidget(tool("fullscreen", entries["console"][1], entries["console"][2]))
-        first.addWidget(tool("gear", tr("gui_settings"), entries["settings"][2]))
+        first.addWidget(tool("gear", tr("gui_settings"), entries["settings"][2], lambda: h.looking_at == "settings"))
         h.dock_notices(first)
         first.addSpacing(14)
         bar = Painted(lambda p, r: p.fillRect(r, QColor(CHROME)), height=50)
@@ -117,7 +117,9 @@ class Monolith(QWidget):
         return bar
 
     def go_back(self) -> None:
-        if self.h.at_home and self.pages.currentIndex() == 2:
+        if self.h.at_place:
+            self.h.go_back()
+        elif self.h.at_home and self.pages.currentIndex() == 2:
             self.show_tab(self.tab)
         else:
             self.library()

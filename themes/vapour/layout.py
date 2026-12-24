@@ -123,7 +123,8 @@ class Vapour(QWidget):
         h.set_game_page(GamePage(h))
         self.list = Games(h)
         h.park(h.library_view)
-        column(self.top(), (row((self.side(), 0), (h.page_area, 1)), 1), self.foot(), parent=self)
+        self.left = self.side()
+        column(self.top(), (row((self.left, 0), (h.page_area, 1)), 1), self.foot(), parent=self)
         h.on_games(self.fill, until=self)
         h.on("page_changed", lambda _key: self.update_all(), until=self)
         h.on("game_stopped", lambda *_: self.fill(), until=self)
@@ -131,6 +132,7 @@ class Vapour(QWidget):
         self.fill()
 
     def update_all(self) -> None:
+        self.left.setVisible(not self.h.at_place)                # the list of games is the library's, and a shop has all of the window
         for child in self.findChildren(Press):
             child.update()
 
@@ -155,7 +157,7 @@ class Vapour(QWidget):
         def updates(p, box, b):
             panel(p, box, QColor("#4bb4ff" if b.near else BLUE), 2)
             sign(p, "download", box.center(), 15, "#ffffff", 2.4)
-        waiting = Press(updates, lambda: h.open("store"), width=48, height=24, tip=tr("gui_updates_word"))
+        waiting = Press(updates, lambda: h.open("store", show="updates"), width=48, height=24, tip=tr("gui_updates_word"))
         waiting.setVisible(False)
         h.app.notices.changed.connect(lambda: waiting.setVisible(bool(h.app.notices.extension_updates())))
         name = getpass.getuser()
@@ -194,12 +196,11 @@ class Vapour(QWidget):
 
         def way(to, run, live):
             return Press(lambda p, box, b: arrow(p, QPointF(box.center().x(), 14), 16, FAINT if live() else "#434953", to), run, width=32, height=38)
-        words = [way(-1, h.show_home, lambda: not h.at_home), way(1, lambda: h.at_home and h.open_game(h.selected()), lambda: h.at_home)]
+        words = [way(-1, lambda: h.go_back() if h.at_place else h.show_home(), lambda: not h.at_home), way(1, lambda: h.at_home and h.open_game(h.selected()), lambda: h.at_home)]
         if "store" in entries:
-            words.append(word(tr("gui_store_word").upper(), entries["store"][1], None))
+            words.append(word(tr("gui_store_word").upper(), entries["store"][1], lambda: h.looking_at == "store"))
         words.append(word(tr("gui_library_label").upper(), h.show_home, lambda: h.looking_at in ("home", "game")))
-        words.append(word(tr("themes_title").upper(), lambda: h.open("theme_store"), None))
-        words.append(word(tr("gui_settings").upper(), entries["settings"][1], None))
+        words.append(word(tr("gui_settings").upper(), entries["settings"][1], lambda: h.looking_at == "settings"))
         column(5, first, 0, row(0, 7, *words, None), 11, parent=bar)
         return bar
 

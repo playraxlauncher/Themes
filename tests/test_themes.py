@@ -198,6 +198,7 @@ def test_a_window_can_be_used(driven, key):
     assert found["problems"] == []
     assert found["shell"] == f"theme:{key}" and found["cards"] == found["games"] > 0
     assert found["settings"], "nothing in it opens Settings"
+    assert found["ways"] == ["open store"], "extensions, themes and the shops are one page, and there is one button for it"
     assert found["played"] and found["menu_on_cover"]
     assert found["search"] or key == "example"
     assert found["stock"], "Playrax's own window did not come back whole"

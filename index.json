@@ -67,7 +67,7 @@
     {
       "id": "bazaar",
       "name": "Bazaar",
-      "version": "3.2.0",
+      "version": "3.3.0",
       "kind": "launcher",
       "summary": "The itch app's window: near-black, a narrow column of places with the last game you played in it, and a row of small pictures for every collection.",
       "description": "The itch app's window: near-black, a narrow column of places with the last game you played in it, and a row of small pictures for every collection.",
@@ -80,11 +80,11 @@
         "Red"
       ],
       "preview": "themes/bazaar/preview.jpg",
-      "playrax": ">=2.15",
+      "playrax": ">=2.20",
       "code": true,
-      "download": "dist/bazaar-3.2.0.zip",
-      "sha256": "edfff2bdd3790994e9a5def7b86df59327f6f066066a36e4749d207260df958d",
-      "size": 5018
+      "download": "dist/bazaar-3.3.0.zip",
+      "sha256": "6db2782649af4f535e9b3082d2adc9ecb48fddae640280e3072707a40dcf604c",
+      "size": 4968
     },
     {
       "id": "bigscreen",
@@ -297,7 +297,7 @@
     {
       "id": "frostgate",
       "name": "Frostgate",
-      "version": "3.2.0",
+      "version": "3.3.0",
       "kind": "launcher",
       "summary": "Battle.net's window: big words along the top, a strip with a picture for every game, and the chosen one's art over all of the rest, with a wide blue button at the foot of it.",
       "description": "Battle.net's window: big words along the top, a strip with a picture for every game, and the chosen one's art over all of the rest, with a wide blue button at the foot of it.",
@@ -310,11 +310,11 @@
         "Blue"
       ],
       "preview": "themes/frostgate/preview.jpg",
-      "playrax": ">=2.15",
+      "playrax": ">=2.20",
       "code": true,
-      "download": "dist/frostgate-3.2.0.zip",
-      "sha256": "9f03c7e9c31453c7d617a62a843071aa3382644465226a580c81677be68fd586",
-      "size": 6196
+      "download": "dist/frostgate-3.3.0.zip",
+      "sha256": "d2ec6bedf8fbd032647621ba6b65ae35399c5557b635dd7f372faedf70a637b9",
+      "size": 6247
     },
     {
       "id": "graphite",
@@ -380,7 +380,7 @@
     {
       "id": "monolith",
       "name": "Monolith",
-      "version": "3.2.0",
+      "version": "3.3.0",
       "kind": "launcher",
       "summary": "The Epic Games Launcher of October 2026: places along the top, a wall of bare covers, collections as cards, a downloads page, and a game beside the list with its picture, Play and what is known about it.",
       "description": "The Epic Games Launcher of October 2026: places along the top, a wall of bare covers, collections as cards, a downloads page, and a game beside the list with its picture, Play and what is known about it.",
@@ -393,16 +393,16 @@
         "Neutral"
       ],
       "preview": "themes/monolith/preview.jpg",
-      "playrax": ">=2.15",
+      "playrax": ">=2.20",
       "code": true,
-      "download": "dist/monolith-3.2.0.zip",
-      "sha256": "74b4dbc42f58014897deea62fee7ba9389e101d9e04f11ecc4f2b7de26fb7c51",
-      "size": 9337
+      "download": "dist/monolith-3.3.0.zip",
+      "sha256": "b2c9704dab3be25c7fe15c447655d3c47240d674bfa47cb981e3e507d757be86",
+      "size": 9339
     },
     {
       "id": "nebula",
       "name": "Nebula",
-      "version": "3.2.0",
+      "version": "3.3.0",
       "kind": "launcher",
       "summary": "GOG Galaxy's window: a see-through column of views and bookmarks, covers shoulder to shoulder with a slider for their size, what was played recently by day, and a page for each game with its cover, its facts on glass and its picture fading into the window.",
       "description": "GOG Galaxy's window: a see-through column of views and bookmarks, covers shoulder to shoulder with a slider for their size, what was played recently by day, and a page for each game with its cover, its facts on glass and its picture fading into the window.",
@@ -415,16 +415,16 @@
         "Purple"
       ],
       "preview": "themes/nebula/preview.jpg",
-      "playrax": ">=2.15",
+      "playrax": ">=2.20",
       "code": true,
-      "download": "dist/nebula-3.2.0.zip",
-      "sha256": "592584f090cc2a9959cff1c4542bc63526885d5d26fff43f3b13447a441b1282",
-      "size": 20282
+      "download": "dist/nebula-3.3.0.zip",
+      "sha256": "34202ac2bf2ff12d25a7150dbbb28b8c589481e36731ef3040167eb27151ea8b",
+      "size": 20268
     },
     {
       "id": "otter",
       "name": "Otter",
-      "version": "3.2.0",
+      "version": "3.3.0",
       "kind": "launcher",
       "summary": "Lutris' window: one bar along the top, the places games come from down the side, covers with their names under them, and the chosen game along the foot with its button and three facts.",
       "description": "Lutris' window: one bar along the top, the places games come from down the side, covers with their names under them, and the chosen game along the foot with its button and three facts.",
@@ -437,11 +437,11 @@
         "Dark"
       ],
       "preview": "themes/otter/preview.jpg",
-      "playrax": ">=2.15",
+      "playrax": ">=2.20",
       "code": true,
-      "download": "dist/otter-3.2.0.zip",
-      "sha256": "070fb50612979047a97842e54ca2b48c6eee211af48ed9a6f2c631726361470b",
-      "size": 5520
+      "download": "dist/otter-3.3.0.zip",
+      "sha256": "924513bd797ece8a11186e05bf25c069699a956d6bae1a8016a479a2359b0e2b",
+      "size": 5598
     },
     {
       "id": "paper",
@@ -528,7 +528,7 @@
     {
       "id": "valhalla",
       "name": "Valhalla",
-      "version": "3.2.0",
+      "version": "3.3.0",
       "kind": "launcher",
       "summary": "Heroic's window: places down the side, categories and filters over the covers, letters to jump by, a bar with settings and play under each cover, and two panels for a game.",
       "description": "Heroic's window: places down the side, categories and filters over the covers, letters to jump by, a bar with settings and play under each cover, and two panels for a game.",
@@ -541,16 +541,16 @@
         "Turquoise"
       ],
       "preview": "themes/valhalla/preview.jpg",
-      "playrax": ">=2.15",
+      "playrax": ">=2.20",
       "code": true,
-      "download": "dist/valhalla-3.2.0.zip",
-      "sha256": "728912a0dcedb6cf84fd4132be02a0b81b4ba6be1ff85de44d1c5b52dca06045",
-      "size": 8729
+      "download": "dist/valhalla-3.3.0.zip",
+      "sha256": "ddd977f75ca49d988581b4ff1f8c41ce42b21f8ad84464d140a17c26e26db4c6",
+      "size": 8717
     },
     {
       "id": "vapour",
       "name": "Vapour",
-      "version": "4.2.0",
+      "version": "4.3.0",
       "kind": "launcher",
       "summary": "Steam's window: what is new along the top, shelves under it, the list down the side in groups that fold, and a page for a game with Play, its links and what was written about it lately.",
       "description": "Steam's window: what is new along the top, shelves under it, the list down the side in groups that fold, and a page for a game with Play, its links and what was written about it lately.",
@@ -563,11 +563,11 @@
         "Compact"
       ],
       "preview": "themes/vapour/preview.jpg",
-      "playrax": ">=2.15",
+      "playrax": ">=2.20",
       "code": true,
-      "download": "dist/vapour-4.2.0.zip",
-      "sha256": "137867bd29dd38fb9b1bbf04b3d58e61e18d80f606d8b7468fb58f71ae272cdb",
-      "size": 14413
+      "download": "dist/vapour-4.3.0.zip",
+      "sha256": "6fd484f5c4bd3291cd69a44b837c6ce1702b3095c7ac6caa3e29ba7b3b82e9a9",
+      "size": 14471
     }
   ],
   "sources": []

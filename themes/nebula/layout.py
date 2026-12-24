@@ -73,12 +73,12 @@ class Nebula(Painted):
                            "QLineEdit:focus{background:rgba(255,255,255,0.14);}", icon_at=12)
         search.textEdited.connect(lambda _t: h.show_home())
         entries = {name: (icon, words, run) for name, icon, words, run in h.entries()}
-        have = lambda name: [place(*entries[name])] if name in entries else []            # noqa: E731
+        have = lambda name: [place(*entries[name], lambda: h.looking_at == name)] if name in entries else []            # noqa: E731
         shelves = [place("folder", name, lambda name=name: self.show_view("+" + name), lambda name=name: self.showing("+" + name), True) for name in self.shelves]
 
         def gear(p, r, b):
-            sign(p, "gear", r.center(), 20, INK if b.near else SOFT)
-        foot = row(16, Press(gear, entries["settings"][2], width=36, height=36, tip=tr("gui_settings")), 4)
+            sign(p, "gear", r.center(), 20, PINK if b.on else INK if b.near else SOFT)
+        foot = row(16, Press(gear, entries["settings"][2], width=36, height=36, tip=tr("gui_settings"), on=lambda: h.looking_at == "settings"), 4)
         if "add" in entries:
             def plus(p, r, b):
                 panel(p, r, QColor(255, 255, 255, 34 if b.near else 18), 4)
@@ -88,8 +88,7 @@ class Nebula(Painted):
         foot.addSpacing(16)
         column(Painted(mark, height=70), row(16, (search, 1), 16), 6, caption(tr("gui_library_label")),
                *(place(icon, words, lambda key=key: self.show_view(key), lambda key=key: self.showing(key)) for key, icon, words in self.views()),
-               *([caption(tr("gui_collections")), *shelves] if shelves else []), caption(tr("gui_more_word")), *have("store"),
-               place("palette", tr("themes_title"), lambda: h.open("theme_store")), *have("console"), *have("logs"),
+               *([caption(tr("gui_collections")), *shelves] if shelves else []), caption(tr("gui_more_word")), *have("store"), *have("console"), *have("logs"),
                *(place(icon, words, run, (lambda n=name: h.looking_at == n[5:]) if name.startswith("page:") else None)
                  for name, icon, words, run in h.extension_entries()), None, foot, 16, parent=box)
         return box

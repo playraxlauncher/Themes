@@ -2,7 +2,7 @@
   "key": "otter",
   "kind": "launcher",
   "name": "Otter",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "author": "Playrax",
   "description": "Lutris' window: one bar along the top, the places games come from down the side, covers with their names under them, and the chosen game along the foot with its button and three facts.",
   "tags": [
@@ -10,7 +10,7 @@
     "GNOME",
     "Dark"
   ],
-  "playrax": ">=2.15",
+  "playrax": ">=2.20",
   "preview": "preview.jpg",
   "dark": true,
   "extends": "obsidian",

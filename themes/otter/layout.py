@@ -40,6 +40,7 @@ class Otter(QWidget):
         self.foot.show_game(h.selected())
 
     def redraw(self) -> None:
+        self.foot.setVisible(not self.h.at_place)                # it is about the chosen game, which is not to be seen there
         for child in self.findChildren(Press):
             child.update()
 
@@ -54,12 +55,12 @@ class Otter(QWidget):
         h = self.h
         bar = Painted(lambda p, r: (p.fillRect(r, QColor(BAR)), p.fillRect(QRectF(0, r.bottom() - 1, r.width(), 1), QColor(LINE))), height=48)
 
-        def tool(icon, tip, run, wide=34):
+        def tool(icon, tip, run, wide=34, on=None):
             def paint(p, r, b):
-                if b.near:
-                    panel(p, r, QColor("#474747"), 6)
+                if b.near or b.on:
+                    panel(p, r, QColor("#525252" if b.on else "#474747"), 6)
                 sign(p, icon, r.center(), 17, INK, 2.0)
-            button = Press(paint, None, width=wide, height=34, tip=tip)
+            button = Press(paint, None, width=wide, height=34, tip=tip, on=on)
             button.clicked.connect(lambda _=False: run(button))
             return button
         entries = {name: (icon, words, run) for name, icon, words, run in h.entries()}
@@ -69,12 +70,13 @@ class Otter(QWidget):
         search.textEdited.connect(lambda _t: h.show_home())
 
         def more(button):
-            h.menu(button, [*(entries[n][1:] for n in ("console", "store") if n in entries), (tr("themes_title"), lambda: h.open("theme_store")),
-                            *(entries[n][1:] for n in ("logs",) if n in entries), None, Row(tr("sort_title"), heading=True), *h.order_rows(), None,
+            h.menu(button, [*(entries[n][1:] for n in ("console", "logs") if n in entries), None, Row(tr("sort_title"), heading=True), *h.order_rows(), None,
                             entries["settings"][1:]])
         left = [tool(entries["add"][0], entries["add"][1], lambda _b: entries["add"][2]())] if "add" in entries else []
+        if "store" in entries:
+            left.append(tool("bag", entries["store"][1], lambda _b: entries["store"][2](), on=lambda: h.looking_at == "store"))
         line = row(10, *left, None, (search, 6), None, tool("grid", tr("gui_size_word"), self.sizes),
-                   tool("filter", tr("gui_filter_panel_title"), lambda b: h.filter_menu(b)), tool("gear", tr("gui_settings"), lambda _b: entries["settings"][2]()),
+                   tool("filter", tr("gui_filter_panel_title"), lambda b: h.filter_menu(b)), tool("gear", tr("gui_settings"), lambda _b: entries["settings"][2](), on=lambda: h.looking_at == "settings"),
                    tool("more", tr("gui_more_word"), more), 4)
         h.dock_notices(line)
         line.addSpacing(10)
