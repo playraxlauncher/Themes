@@ -5,8 +5,8 @@ from PySide6.QtGui import QColor, QCursor, QLinearGradient
 from PySide6.QtWidgets import QSlider, QWidget
 
 from playrax.api import theme
-from playrax.api.layout import (MIDDLE, Canvas, Covers, Look, MenuLook, Painted, Press, Row, Search, Section, across, brand, breadth, column, description,
-                                details, host, last_played, panel, played, recently, release_year, row, sign, size_on_disk, swap, tr, write)
+from playrax.api.layout import (Canvas, Covers, Look, MenuLook, Painted, Press, Search, across, brand, breadth, column, description, details, host, last_played,
+                                panel, played, recently, release_year, row, shelves, sign, size_on_disk, swap, tr, write)
 
 INK, SOFT, FAINT, PINK, VIOLET = "#ffffff", "#c3bccd", "#8d859b", "#c06bff", "#7a3ff2"
 MENU = MenuLook(back="#2a2338", line="#40384f", ink="#f4f0fa", soft="#a69bb8", hover="#3d3350", accent=PINK, on_accent="#1a1226", radius=6, round_rows=4, tick="box")
@@ -147,11 +147,11 @@ class Nebula(Painted):
 
     def fill(self, *_args) -> None:
         h, games = self.h, self.h.visible()
-        shelves = list(h.app.library.collections())
-        if shelves != self.shelves:                      # one more, one less, or another name for it
-            self.shelves = shelves
+        names = list(h.app.library.collections())
+        if names != self.shelves:                      # one more, one less, or another name for it
+            self.shelves = names
             self.left = swap(self.line, self.left, self.side())
-            if self.view[:1] == "+" and self.view[1:] not in shelves:
+            if self.view[:1] == "+" and self.view[1:] not in names:
                 self.view = "all"
         look = Look(width=self.size, ratio=1.42, gap=(12, 12), radius=3, grey=False, grow=0.0)
         self.wall.empty = tr("recent_none") if self.view == "recent" else True
@@ -163,10 +163,10 @@ class Nebula(Painted):
         if self.view == "favorites":
             games = [g for g in games if h.is_favorite(g)]
         elif self.view == "ready":
-            games = [g for g in games if self.wall.state(g) not in ("install", "missing")]
+            games = [g for g in games if h.app.is_here(g)]
         elif self.view.startswith("+"):
             games = h.collections().get(self.view[1:], [])
-        self.wall.show_sections([Section("", games, look, heading=0)])
+        self.wall.show_sections(shelves(h, games, look, heading=48))
         self.title.update()
         self.redraw()
 

@@ -11,7 +11,7 @@ from PySide6.QtGui import QColor, QCursor, QLinearGradient, QPainterPath, QPen, 
 from PySide6.QtWidgets import QWidget
 
 from playrax.api.layout import (MIDDLE, RIGHT, Canvas, Covers, Look, MenuLook, Painted, Press, Search, Section, across, brand, breadth, column, description, details, host,
-                                last_played, news, panel, played, recently, release_year, row, sign, size_on_disk, tr, write)
+                                last_played, mark, news, panel, played, recently, release_year, row, sign, size_on_disk, tr, write)
 
 INK, SOFT, FAINT, DIM, BLUE = "#dcdedf", "#b8bcbf", "#8b929a", "#6b7078", "#1a9fff"
 HEAD, SIDE, PAGE, TOP = "#171d25", "#24282f", "#24282f", "#2d333c"
@@ -309,12 +309,12 @@ class Vapour(QWidget):
         shelves = [Section("news", [], heading=325, alone=True)] if self.told else []
         shelves.append(Section("add", [], heading=36, alone=True))
         recent = [g for s in recently(h, games, Look()) for g in s.games][:14]
-        shelf = dict(width=175, ratio=1.503, gap=(16, 34), radius=0, row=True, grow=0.03)
+        shelf = dict(width=175, ratio=1.503, gap=(16, 34), radius=0, row=True, grow=0.03, marks="")
         if recent:
             shelves.append(Section(tr("gui_recent_games"), recent, Look(first=1.403, **shelf), heading=46))
         for name, some in h.collections().items():
             shelves.append(Section(name, some, Look(**shelf), note=str(len(some)), heading=46))
-        shelves.append(Section(tr("gui_all_games"), games, Look(width=220, ratio=1.5, gap=(40, 40), radius=0, grow=0.03), note=str(len(games)), heading=50))
+        shelves.append(Section(tr("gui_all_games"), games, Look(width=220, ratio=1.5, gap=(40, 40), radius=0, grow=0.03, marks=""), note=str(len(games)), heading=50))
         self.wall.show_sections(shelves)
         self.list.fill()
         lately = [g for g in recent if g.is_steam][:10]
@@ -434,6 +434,8 @@ class Vapour(QWidget):
         if c.state == "install" and not c.first:                                 # not here yet: a little darker, with the arrow in its corner
             p.fillRect(box, QColor(20, 24, 30, 70))
             sign(p, "download", QPointF(box.left() + 24, box.bottom() - 24), 26, QColor(255, 255, 255, 120), 2.0)
+        elif c.standing in ("update", "missing") and not c.first:                # and in the same corner what else there is to say
+            mark(p, QPointF(box.left() + 24, box.bottom() - 24), c.standing, 30, BLUE)
         if not c.first:
             return
         # The one played last: how long, and the square button to go on with it.

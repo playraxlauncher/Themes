@@ -2,7 +2,7 @@
   "key": "monolith",
   "kind": "launcher",
   "name": "Monolith",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "author": "Playrax",
   "description": "The Epic Games Launcher of October 2026: places along the top, a wall of bare covers, collections as cards, a downloads page, and a game beside the list with its picture, Play and what is known about it.",
   "tags": [
@@ -10,7 +10,7 @@
     "Dark",
     "Neutral"
   ],
-  "playrax": ">=2.11",
+  "playrax": ">=2.15",
   "preview": "preview.jpg",
   "dark": true,
   "extends": "obsidian",

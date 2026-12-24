@@ -5,7 +5,7 @@ from PySide6.QtGui import QColor, QCursor, QLinearGradient
 from PySide6.QtWidgets import QStackedWidget, QWidget
 
 from playrax.api.layout import (MIDDLE, RIGHT, Canvas, Covers, Look, MenuLook, Painted, Press, Row, Search, Section, brand, breadth, column, description,
-                                details, host, last_played, panel, played, recently, release_year, row, sign, size_on_disk, tr, write)
+                                details, host, last_played, panel, played, recently, release_year, row, shelves, sign, size_on_disk, tr, write)
 
 CHROME, BACK, RAISED, HOVER, LINE = "#18181c", "#101014", "#18181c", "#36363c", "#2b2b31"
 INK, SOFT, FAINT, BLUE = "#ffffff", "#ababb2", "#7d7d86", "#26bbff"
@@ -193,7 +193,7 @@ class Monolith(QWidget):
         elif self.tab.startswith("+"):
             sections, self.wall.empty = [Section(self.tab[1:], h.collections().get(self.tab[1:], []), look, heading=46)], True
         else:
-            sections, self.wall.empty = [Section("", games, look, heading=0)], True
+            sections, self.wall.empty = shelves(h, games, look, heading=42), True
         self.wall.show_sections(sections)
         self.shelves.viewport().update()
         self.redraw()
@@ -223,10 +223,8 @@ class Monolith(QWidget):
         if c.foot.height():
             write(p, QRectF(c.foot.left(), c.foot.top() + 5, c.foot.width(), 18), c.game.name, 13, INK, bold=600)
             write(p, QRectF(c.foot.left(), c.foot.top() + 22, c.foot.width(), 16), f"{last_played(self.h, c.game)}  ·  {played(c.game)}", 11.5, SOFT)
-        busy = c.state in ("progress", "stop", "update", "ext_update")
-        if busy and c.near <= 0:
-            dot = QRectF(box.right() - 24, box.top() + 10, 14, 14)
-            panel(p, dot, QColor("#3ecf6b" if c.state == "stop" else BLUE), 7, QColor(0, 0, 0, 120), 2)
+        if c.state == "stop" and c.near <= 0:
+            panel(p, QRectF(box.right() - 24, box.top() + 10, 14, 14), QColor("#3ecf6b"), 7, QColor(0, 0, 0, 120), 2)
         if c.near <= 0:
             return
         p.setOpacity(c.near)

@@ -4,8 +4,8 @@ from PySide6.QtCore import QPointF, QRectF
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QScrollArea, QWidget
 
-from playrax.api.layout import (MIDDLE, Covers, Go, Look, MenuLook, Painted, Press, Row, Search, Section, breadth, column, host, last_played, panel, played,
-                                recently, row, sign, swap, tr, write)
+from playrax.api.layout import (MIDDLE, Covers, Go, Look, MenuLook, Painted, Press, Row, Search, breadth, column, host, last_played, panel, played, recently,
+                                row, shelves, sign, swap, tr, write)
 
 BACK, BAR, SIDE, LINE, HOVER = "#242424", "#303030", "#2a2a2a", "#1b1b1b", "#3c3c3c"
 INK, SOFT, AMBER = "#ffffff", "#c0bfbc", "#ff9d2e"
@@ -110,10 +110,10 @@ class Otter(QWidget):
                 write(p, r.adjusted(44, 0, -14, 0), words, 14, INK, bold=500 if b.on else False)
             return Press(paint, run, height=31, on=on)
         go = lambda key: (lambda: self.show_place(key), lambda: self.place_ == key and h.looking_at in ("home", "game"))      # noqa: E731
+        self.sources = h.sources()
         parts = [caption(tr("gui_library_label")), place("gamepad", tr("gui_games_word"), *go("games")), place("clock", tr("gui_recent_games"), *go("recent")),
                  place("star", tr("gui_favorites"), *go("favorites")), place("warning", tr("gui_missing_word"), *go("missing")),
-                 caption(tr("store_sources")), place("folder", "Playrax", *go("playrax")), place("globe", "Steam", *go("steam")),
-                 place("puzzle", tr("settings_extensions"), *go("extension"))]
+                 caption(tr("store_sources")), *(place(icon, words, *go("from:" + key)) for key, words, icon in self.sources)]
         if self.shelves:
             parts += [caption(tr("gui_collections")), *(place("folder", name, *go("+" + name)) for name in self.shelves)]
         others = h.extension_entries()
@@ -134,11 +134,11 @@ class Otter(QWidget):
         self.fill()
 
     def fill(self, *_args) -> None:
-        h, games, shelves = self.h, self.h.visible(), list(self.h.app.library.collections())
-        if shelves != self.shelves:                      # one more, one less, or another name for it
-            self.shelves = shelves
+        h, games, names = self.h, self.h.visible(), list(self.h.app.library.collections())
+        if names != self.shelves or h.sources() != self.sources:     # one more, one less, or another name for it
+            self.shelves = names
             self.left = swap(self.line, self.left, self.side())
-            if self.place_[:1] == "+" and self.place_[1:] not in shelves:
+            if self.place_[:1] == "+" and self.place_[1:] not in names or self.place_.startswith("from:") and self.place_[5:] not in [s[0] for s in self.sources]:
                 self.place_ = "games"
         key = self.place_
         look = Look(width=self.wide, ratio=4 / 3, gap=(18, 10), radius=6, foot=46, fill=False)
@@ -150,12 +150,12 @@ class Otter(QWidget):
         if key == "favorites":
             games = [g for g in games if h.is_favorite(g)]
         elif key == "missing":
-            games = [g for g in games if self.wall.state(g) == "missing"]
-        elif key in ("playrax", "steam", "extension"):
-            games = [g for g in games if getattr(g, f"is_{key}")]
+            games = [g for g in games if self.wall.standing(g) == "missing"]
+        elif key.startswith("from:"):
+            games = [g for g in games if h.source(g) == key[5:]]
         elif key.startswith("+"):
             games = h.collections().get(key[1:], [])
-        self.wall.show_sections([Section("", games, look, heading=0)])
+        self.wall.show_sections(shelves(h, games, look, heading=44))
         self.redraw()
 
     @staticmethod
