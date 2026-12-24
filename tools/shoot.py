@@ -63,6 +63,7 @@ def shoot(keys: list[str]) -> None:
             while time.monotonic() < end:
                 qapp.processEvents()
                 time.sleep(0.005)
+        settings.set("installed_first", False)     # none of them is, and a wall of four is no wall
         app.window.resize(*SIZE)
         app.window.show()
         wait(0.6)

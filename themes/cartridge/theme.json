@@ -2,7 +2,7 @@
   "key": "cartridge",
   "kind": "console",
   "name": "Cartridge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Playrax",
   "description": "Four shades and forty-eight pixels: the whole library as it would have looked on a grey brick with two batteries too few.",
   "tags": [
