@@ -2,7 +2,7 @@
   "key": "valhalla",
   "kind": "launcher",
   "name": "Valhalla",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "author": "Playrax",
   "description": "Heroic's window: places down the side, categories and filters over the covers, letters to jump by, a bar with settings and play under each cover, and two panels for a game.",
   "tags": [
@@ -10,7 +10,7 @@
     "Dark",
     "Turquoise"
   ],
-  "playrax": ">=2.11",
+  "playrax": ">=2.15",
   "preview": "preview.jpg",
   "dark": true,
   "extends": "midnight",

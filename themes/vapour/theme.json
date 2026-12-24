@@ -2,7 +2,7 @@
   "key": "vapour",
   "kind": "launcher",
   "name": "Vapour",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "author": "Playrax",
   "description": "Steam's window: what is new along the top, shelves under it, the list down the side in groups that fold, and a page for a game with Play, its links and what was written about it lately.",
   "tags": [
@@ -10,7 +10,7 @@
     "Dark",
     "Compact"
   ],
-  "playrax": ">=2.13",
+  "playrax": ">=2.15",
   "preview": "preview.jpg",
   "dark": true,
   "extends": "midnight",

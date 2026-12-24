@@ -4,8 +4,8 @@ from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QLinearGradient
 from PySide6.QtWidgets import QWidget
 
-from playrax.api.layout import (MIDDLE, Covers, Go, Look, MenuLook, Painted, Press, Search, Section, across, brand, breadth, clear, column, description, details, host,
-                                last_played, lettering, panel, played, release_year, row, sign, tr, write)
+from playrax.api.layout import (MIDDLE, Covers, Go, Look, MenuLook, Painted, Press, Search, Section, across, brand, breadth, clear, column, description,
+                                details, host, last_played, lettering, panel, played, release_year, row, shelves, sign, tr, write)
 
 BACK, BAR, GLASS, LINE = "#0f1116", "#15171e", "#1b1e27", "#2a2e3a"
 INK, SOFT, FAINT, BLUE = "#ffffff", "#b4b8c4", "#7f8596", "#148eff"
@@ -106,9 +106,7 @@ class Frostgate(QWidget):
         favorites = [g for g in games if h.is_favorite(g)]
         self.strip.show_sections([Section("", [*favorites, *(g for g in games if not h.is_favorite(g))], Look(width=50, ratio=1.0, gap=(12, 0), radius=9, row=True, icon=True), heading=0)])
         look = Look(width=290, ratio=0.5625, gap=(20, 20), radius=6, foot=64, grow=0.0)
-        ready = [g for g in games if self.wall.state(g) not in ("install", "missing")]
-        rest = [g for g in games if g not in ready]
-        self.wall.show_sections([Section(tr("gui_installed_word"), ready, look, heading=54), Section(tr("gui_not_installed_word"), rest, look, heading=54)])
+        self.wall.show_sections(shelves(h, games, look, heading=54, title=tr("gui_installed_word")))
         self.redraw()
 
     def heading(self, p, r, section, _n, _wall) -> None:

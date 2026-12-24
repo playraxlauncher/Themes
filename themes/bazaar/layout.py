@@ -5,7 +5,7 @@ from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QWidget
 
 from playrax.api.layout import (MIDDLE, Covers, Look, MenuLook, Painted, Press, Search, Section, brand, breadth, column, host, last_played, panel, recently,
-                                row, sign, tr, write)
+                                row, shelves, sign, tr, write)
 
 BACK, SIDE, FIELD, LINE = "#151515", "#0f0f0f", "#2b2a2a", "#383434"
 INK, SOFT, FAINT, RED = "#ffffff", "#b9b9b9", "#868686", "#fa5c5c"
@@ -143,7 +143,7 @@ class Bazaar(QWidget):
         else:
             key = self.place_[1:]
             some = games if self.place_ == "library" else [g for g in games if h.is_favorite(g)] if key == "favorites" else h.collections().get(key, [])
-            sections = [Section("", some, Look(width=196, ratio=0.794, gap=(14, 14), radius=1, foot=34), heading=0)]
+            sections = shelves(h, some, Look(width=196, ratio=0.794, gap=(14, 14), radius=1, foot=34), heading=48, count=False)
         self.wall.show_sections(sections)
         self.title.update()
         self.redraw()
@@ -153,7 +153,7 @@ class Bazaar(QWidget):
         x = write(p, line, section.title, 20, INK, bold=300) + 14
         x += write(p, line.adjusted(x, 3, 0, 0), f"{len(section.games)} {tr('gui_games_word').lower()}", 13, FAINT, bold=600) + 18
         words = tr("gui_open_word") + "…"
-        if self.place_ == "+recent":
+        if self.place_ == "+recent" or section.fold or not section.look.row:
             return
         link = QRectF(r.right() - breadth(words, 14, 500) - 8, line.top(), breadth(words, 14, 500) + 8, line.height())
         write(p, link, words, 14, INK if link.contains(wall._pointer) else SOFT, bold=500)

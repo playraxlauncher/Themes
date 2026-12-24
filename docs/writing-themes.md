@@ -144,7 +144,7 @@ yourself. This is a whole window:
 ```python
 from PySide6.QtWidgets import QWidget
 
-from playrax.api.layout import Covers, Look, Press, Section, column, host, row, write
+from playrax.api.layout import Covers, Look, Press, column, host, row, shelves, write
 
 
 def build(window, parent):
@@ -160,7 +160,7 @@ def build(window, parent):
 
     # They follow the search, the filters and the order.
     def fill():
-        wall.show_sections([Section("All games", h.visible(), Look(width=170, ratio=1.5, foot=30))])
+        wall.show_sections(shelves(h, h.visible(), Look(width=170, ratio=1.5, foot=30)))
     h.on_games(fill, until=page)
     fill()
 
@@ -174,6 +174,12 @@ def build(window, parent):
 
 What else there is, since Playrax 2.11:
 
+* `shelves(host, games, look)` makes two sections, what is installed and what is not. A click on a heading folds its games
+  away. Please use it for the page with all the games: somebody with a store or two has hundreds that are not installed.
+  Needs Playrax 2.15, like the two below.
+* `Covers` puts a small sign on a game that is not installed, has an update or has lost its files. `Look(marks="left")` moves
+  it to the other corner and `marks=""` leaves it out. Then paint one yourself with `mark(p, middle, c.standing)`.
+* `host.sources()` is where the games are from, stores included, and `host.source(game)` says which of them one belongs to.
 * `news(host, games, done, until=self)` asks Steam what was written about some games lately. `done` gets a list with `title`,
   `when`, `words`, `url`, `game` and `picture`, a file that `c.file(box, picture)` paints on a `Canvas`. Needs Playrax 2.13.
 * `Section(title, [], heading=200, alone=True)` is a part of a wall that is only its heading, painted by you.

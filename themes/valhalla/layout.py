@@ -5,7 +5,8 @@ from PySide6.QtGui import QColor, QCursor, QLinearGradient
 from PySide6.QtWidgets import QWidget
 
 from playrax.api.layout import (MIDDLE, RIGHT, Canvas, Covers, Look, MenuLook, Painted, Press, Row, Search, Section, across, brand, breadth, column,
-                                description, details, host, last_played, panel, played, recently, release_year, row, sign, size_on_disk, tr, write)
+                                description, details, host, last_played, mark, panel, played, recently, release_year, row, shelves, sign, size_on_disk, tr,
+                                write)
 
 BACK, SIDE, FIELD, DIM = "#070a0b", "#161c1e", "#272f31", "#51595a"
 INK, PALE, SOFT, CYAN, GREEN, LILAC = "#caf3fd", "#d1e4e9", "#a8aeaf", "#1de8f5", "#0ce396", "#bfb3ff"
@@ -178,16 +179,17 @@ class Valhalla(QWidget):
         self.first = {self.begins(g) for g in games}
         if self.letter not in self.first:
             self.letter = ""
-        look = Look(width=162, ratio=4 / 3, gap=(24, 24), radius=0, foot=44)
+        look = Look(width=162, ratio=4 / 3, gap=(24, 24), radius=0, foot=44, marks="")     # they have a place of their own on the card
+        self.icons = {key: icon for key, _name, icon in h.sources()}
         sections = []
         searching = bool(h.library_panel.search.text()) or self.letter or self.loved or h.filtering()
         if not searching:                                # the few that were played lately, over everything
             last = [g for s in recently(h, games, look) for g in s.games][:10]
             if last:
-                sections.append(Section(tr("gui_recent_games"), last, Look(width=162, ratio=4 / 3, gap=(24, 24), radius=0, foot=44, row=True), heading=44))
+                sections.append(Section(tr("gui_recent_games"), last, Look(width=162, ratio=4 / 3, gap=(24, 24), radius=0, foot=44, row=True, marks=""), heading=44))
         if self.letter:
             games = [g for g in games if self.begins(g) == self.letter]
-        sections.append(Section(tr("gui_all_games"), games, look, heading=44 if sections else 0))
+        sections += shelves(h, games, look, heading=44, title=tr("gui_all_games") if sections else "")
         self.wall.show_sections(sections)
         self.title.update()
         self.redraw()
@@ -219,14 +221,15 @@ class Valhalla(QWidget):
             p.setOpacity(1)
         badge = QRectF(box.right() - 38, box.top() + 5, 33, 33)
         panel(p, badge, QColor(7, 10, 11, 225), 9)
-        if c.game.is_steam:
-            sign(p, "globe", badge.center(), 18, "#a5edfd", 2.0)
-        elif c.game.is_extension:
-            sign(p, "puzzle", badge.center(), 18, "#a5edfd", 2.0)
-        else:
+        source = self.h.source(c.game)
+        if source == "playrax":
             brand(p, badge.adjusted(6, 6, -6, -6), CYAN)
-        if self.h.is_favorite(c.game):
+        else:
+            sign(p, self.icons.get(source, "puzzle"), badge.center(), 18, "#a5edfd", 2.0)
+        loved = self.h.is_favorite(c.game)
+        if loved:
             sign(p, "star_filled", QPointF(box.left() + 18, box.top() + 20), 17, LILAC)
+        mark(p, QPointF(box.left() + 19, box.top() + (50 if loved else 21)), c.standing, 27, CYAN)
         go = QRectF(foot.right() - 47, foot.center().y() - 14, 28, 28)
         waiting = c.state in ("install", "progress", "update", "ext_update")
         fill = "#f97881" if c.state == "stop" else CYAN if waiting else GREEN
