@@ -44,7 +44,8 @@ def drive(theme: str, home: str) -> dict:
         def emit(self, record):
             if record.levelno >= logging.ERROR or "failed in" in record.getMessage() or "drew nothing" in record.getMessage():
                 tail = f" – {record.exc_info[1]!r}" if record.exc_info and record.exc_info[1] else ""
-                problems.append(f"{record.name}: {record.getMessage()[:300]}{tail}")
+                said = record.getMessage()                                   # of a traceback the end is what matters
+                problems.append(f"{record.name}: {said if len(said) < 900 else said[:120] + ' … ' + said[-760:]}{tail}")
     from playrax.app import PlayraxApp
     from playrax.core.settings import settings
     from playrax.ui import shell_host
@@ -65,6 +66,7 @@ def drive(theme: str, home: str) -> dict:
     # What would open a dialog or a menu, or start a game, is written down.
     asked: list[str] = []
     host_type = shell_host.ShellHost
+    opens = host_type.open
     host_type.open = lambda _self, what, *_a, **_k: asked.append(f"open {what}")
     host_type.play = lambda _self, game=None: asked.append("play")
     host_type.game_menu = lambda _self, game, _pos, **_k: asked.append("game_menu")
@@ -195,6 +197,25 @@ def drive(theme: str, home: str) -> dict:
     app.refresh_library()
     wait(0.2)
     window.grab()
+    # The store and Settings are pages in it: one way to the store, and out of it again to what was there.
+    found["ways"] = sorted({a for a in asked if "store" in a})
+    host_type.open = opens
+    host.show_home()
+    before = window.stack.currentWidget()
+    for what, key in (("store", "store"), ("settings", "settings"), ("logs", "logs")):
+        host.open(what)
+        wait(0.15)
+        place = window.place
+        if host.looking_at != key or place is None or not place.isVisible():
+            problems.append(f"{what} is not to be seen in it")
+        elif place.width() < 560:
+            problems.append(f"{what} has only {place.width()} pixels")
+        window.grab()
+    for _ in range(3):
+        host.go_back()
+    wait(0.1)
+    if window.stack.currentWidget() is not before or host.at_place:
+        problems.append("the way back from the store does not lead back")
     # And back: Playrax's own window has everything it had.
     settings.set("theme", "obsidian")
     wait(0.3)

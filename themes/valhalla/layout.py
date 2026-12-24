@@ -68,7 +68,7 @@ class Valhalla(QWidget):
             work = h.app.notices.work()
             return f"{work[0].percent}%" if work and work[0].total > 0 else "…" if work else ""
         entries = {name: (icon, words, run) for name, icon, words, run in h.entries()}
-        have = lambda name: [place(*entries[name])] if name in entries else []            # noqa: E731
+        have = lambda name: [place(*entries[name], lambda: h.looking_at == name)] if name in entries else []            # noqa: E731
         downloads = place("disk", tr("gui_downloads_word"), None, note=busy)
         downloads.clicked.connect(lambda _=False: h.app.window.notices.toggle())
         from playrax import __version__
@@ -78,9 +78,8 @@ class Valhalla(QWidget):
             write(p, QRectF(13 + breadth("Playrax", 12.5) + 6, 0, 120, r.height()), __version__, 12.5, PALE, bold=600)
         column(Painted(lambda p, r: brand(p, QRectF(r.center().x() - 23, 18, 46, 46), CYAN), height=76),
                place("gamepad", tr("gui_library_label"), self.library, lambda: h.looking_at in ("home", "game", "details")), *have("store"),
-               place("palette", tr("themes_title"), lambda: h.open("theme_store")),
                *(place(icon, words, run, (lambda n=name: h.looking_at == n[5:]) if name.startswith("page:") else None) for name, icon, words, run in h.extension_entries()),
-               line(), place("sliders", tr("gui_settings"), entries["settings"][2]), *have("console"), downloads,
+               line(), place("sliders", tr("gui_settings"), entries["settings"][2], lambda: h.looking_at == "settings"), *have("console"), downloads,
                place("wine", tr("settings_proton"), lambda: h.open("settings", "runners")), line(), *have("logs"),
                place("power", tr("tray_quit"), h.app.request_quit), None, Painted(foot, height=22), 14, parent=box)
         return box

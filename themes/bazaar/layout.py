@@ -61,7 +61,7 @@ class Bazaar(QWidget):
                            f"QLineEdit:focus{{border-color:{RED};}}", icon_at=10)
         search.textEdited.connect(lambda _t: h.show_home())
         entries = {name: (icon, words, run) for name, icon, words, run in h.entries()}
-        have = lambda name, icon=None: [place(icon or entries[name][0], *entries[name][1:])] if name in entries else []        # noqa: E731
+        have = lambda name: [place(*entries[name], lambda: h.looking_at == name)] if name in entries else []        # noqa: E731
         go = lambda key: (lambda: self.show_place(key), lambda: self.place_ == key and h.looking_at in ("home", "game"))      # noqa: E731
 
         def last():
@@ -81,10 +81,10 @@ class Bazaar(QWidget):
             sign(p, "play", box_.center() + QPointF(1, 2), 26, INK, 2.2)
             write(p, QRectF(box_.left() + 6, box_.bottom() - 28, box_.width() - 12, 20), last_played(h, game), 12, INK, align=MIDDLE)
         continue_ = Press(again, lambda: last() is not None and h.play(last()), height=112)
-        column(Painted(mark, height=84), row(16, (search, 1), 16), 14, *have("store", "globe"), place("heart", tr("gui_library_label"), *go("library")),
-               place("grid", tr("gui_collections"), *go("collections")), place("palette", tr("themes_title"), lambda: h.open("theme_store")), *have("console"),
+        column(Painted(mark, height=84), row(16, (search, 1), 16), 14, *have("store"), place("heart", tr("gui_library_label"), *go("library")),
+               place("grid", tr("gui_collections"), *go("collections")), *have("console"),
                *(place(icon, words, run, (lambda n=name: h.looking_at == n[5:]) if name.startswith("page:") else None)
-                 for name, icon, words, run in h.extension_entries()), None, continue_, 10, *have("add"), *have("logs"), place("gear", tr("gui_settings"), entries["settings"][2]),
+                 for name, icon, words, run in h.extension_entries()), None, continue_, 10, *have("add"), *have("logs"), *have("settings"),
                14, parent=box)
         return box
 

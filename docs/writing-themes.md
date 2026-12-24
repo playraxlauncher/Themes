@@ -198,6 +198,11 @@ What else there is, since Playrax 2.11:
 filters and messages over it go on working. `h.set_game_page(widget)` shows a game on a page of yours: it needs a
 `show_game(game)`. [Valhalla](../themes/valhalla/layout.py) and [Frostgate](../themes/frostgate/layout.py) have one.
 
+The store, Settings and the logs open in `h.page_area` as well. There is one button for the store: extensions, themes
+and the shops are all in it. `h.looking_at` is `"store"`, `"settings"` or `"logs"` then, so a button can show where somebody
+is, and `page_changed` says when that changes. `h.at_place` is true for all three. Hide a list of games beside the page while
+it is, because a shop needs the room. `h.go_back()` leads out again.
+
 `python3 tests/drive.py <folder>` opens your window without showing it, presses everything in it and says what went wrong.
 
 **It has to show the way to Settings.** That is where somebody switches your theme off. Put `host.library_panel` in the

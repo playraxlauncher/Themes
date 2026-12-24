@@ -2,7 +2,7 @@
   "key": "bazaar",
   "kind": "launcher",
   "name": "Bazaar",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "author": "Playrax",
   "description": "The itch app's window: near-black, a narrow column of places with the last game you played in it, and a row of small pictures for every collection.",
   "tags": [
@@ -10,7 +10,7 @@
     "Dark",
     "Red"
   ],
-  "playrax": ">=2.15",
+  "playrax": ">=2.20",
   "preview": "preview.jpg",
   "dark": true,
   "extends": "obsidian",
