@@ -67,65 +67,65 @@
     {
       "id": "bazaar",
       "name": "Bazaar",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "kind": "launcher",
-      "summary": "After itch.io: a white page, dark words, thin outlines and one loud coral. Bring your own games.",
-      "description": "After itch.io: a white page, dark words, thin outlines and one loud coral. Bring your own games.",
+      "summary": "The itch app's window: near-black, a narrow column of places with the last game you played in it, and a row of small pictures for every collection.",
+      "description": "The itch app's window: near-black, a narrow column of places with the last game you played in it, and a row of small pictures for every collection.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
       "tags": [
         "itch.io",
-        "Light",
-        "Coral"
+        "Dark",
+        "Red"
       ],
       "preview": "themes/bazaar/preview.jpg",
-      "playrax": ">=2.9",
-      "download": "dist/bazaar-1.0.0.zip",
-      "sha256": "b6b40a2089fe9cfe8fb70ae81d2ca025ae3f26ed8e881234af925bf52440f8d4",
-      "size": 692
+      "playrax": ">=2.10",
+      "code": true,
+      "download": "dist/bazaar-2.0.0.zip",
+      "sha256": "d8350700d9a865aa54b81880b1d906d0d11766afeb93d6f42d69bfa7f882f3ca",
+      "size": 4519
     },
     {
       "id": "bigscreen",
       "name": "Big Screen",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "kind": "console",
-      "summary": "After Steam's Big Picture mode: the game's own picture up to the edges, a row of covers along the foot, and blue light round the chosen one.",
-      "description": "After Steam's Big Picture mode: the game's own picture up to the edges, a row of covers along the foot, and blue light round the chosen one.",
+      "summary": "Steam's Big Picture on a television or a Deck: what you played last in one row with a wide first one, the library in tabs under it, and the picture of the game out of focus behind.",
+      "description": "Steam's Big Picture on a television or a Deck: what you played last in one row with a wide first one, the library in tabs under it, and the picture of the game out of focus behind.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
       "tags": [
         "Steam Big Picture",
         "Steam Deck",
-        "Shelf"
+        "Steam"
       ],
       "preview": "themes/bigscreen/preview.jpg",
-      "playrax": ">=2.9",
-      "download": "dist/bigscreen-1.0.0.zip",
-      "sha256": "e34d9981f893060f5e89988aed5a3e41870167a7f9319380ae2d9b694c7d5bea",
-      "size": 697
+      "playrax": ">=2.10",
+      "download": "dist/bigscreen-2.0.0.zip",
+      "sha256": "89f1fdfbc313b7bac0006062d417cd3db00ef78ae9cbf5426832da2105419e93",
+      "size": 640
     },
     {
       "id": "blades",
       "name": "Blades",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "kind": "console",
-      "summary": "After the Xbox 360: a pale sweep of rings, glossy covers standing on a floor, and green for go.",
-      "description": "After the Xbox 360: a pale sweep of rings, glossy covers standing on a floor, and green for go.",
+      "summary": "The Xbox 360 as it first was: one page for each part of the library, sweeping past each other, with the edges of the others standing to the left and right. The game's box stands beside the list.",
+      "description": "The Xbox 360 as it first was: one page for each part of the library, sweeping past each other, with the edges of the others standing to the left and right. The game's box stands beside the list.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
       "tags": [
         "Xbox 360",
-        "Wheel",
-        "Light"
+        "Xbox"
       ],
       "preview": "themes/blades/preview.jpg",
-      "playrax": ">=2.9",
-      "download": "dist/blades-1.0.0.zip",
-      "sha256": "6942e07b6e873092f077eb4ea8a9e26cfd48e2c46ca43ded2c3124f37aceb969",
-      "size": 147610
+      "playrax": ">=2.10",
+      "download": "dist/blades-2.0.0.zip",
+      "sha256": "15e80e418b71e6ab113513efbeb6896cf48ad355792b2a2c93530be28711e155",
+      "size": 667
     },
     {
       "id": "blossom",
@@ -172,23 +172,23 @@
     {
       "id": "channels",
       "name": "Channels",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "kind": "console",
-      "summary": "After the Wii: a white wall of wide, rounded channels with a pale blue ring round the one under your hand.",
-      "description": "After the Wii: a white wall of wide, rounded channels with a pale blue ring round the one under your hand.",
+      "summary": "The Wii Menu: twelve channels to a page, a curved shelf with a digital clock along the bottom, and snow on the channels with nothing on them. Press one and it fills the screen.",
+      "description": "The Wii Menu: twelve channels to a page, a curved shelf with a digital clock along the bottom, and snow on the channels with nothing on them. Press one and it fills the screen.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
       "tags": [
         "Wii",
-        "Grid",
+        "Nintendo",
         "Light"
       ],
       "preview": "themes/channels/preview.jpg",
-      "playrax": ">=2.9",
-      "download": "dist/channels-1.0.0.zip",
-      "sha256": "01cf75a5457c1999243f0f0eb0ccc970f1c4e1171542e4e1eb01de4881155226",
-      "size": 992
+      "playrax": ">=2.10",
+      "download": "dist/channels-2.0.0.zip",
+      "sha256": "ee4add8cbcca4d429832db1b11f3856adccb48ed3b758fb5385b0ad8f43865a5",
+      "size": 661
     },
     {
       "id": "cinema",
@@ -213,44 +213,44 @@
     {
       "id": "crossbar",
       "name": "Crossbar",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "kind": "console",
-      "summary": "After the PlayStation 3: a ribbon of light, a column of games and a row to go through the library by. Left and right open favourites, recent games and your collections.",
-      "description": "After the PlayStation 3: a ribbon of light, a column of games and a row to go through the library by. Left and right open favourites, recent games and your collections.",
+      "summary": "The PlayStation 3's screen: a ribbon of light with glitter in it, a row of icons to go through the library by, and a column of games. Stay on a game and its picture comes up behind it.",
+      "description": "The PlayStation 3's screen: a ribbon of light with glitter in it, a row of icons to go through the library by, and a column of games. Stay on a game and its picture comes up behind it.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
       "tags": [
         "PS3",
         "PSP",
-        "Cross"
+        "PlayStation"
       ],
       "preview": "themes/crossbar/preview.jpg",
-      "playrax": ">=2.9",
-      "download": "dist/crossbar-1.0.0.zip",
-      "sha256": "dec1e0b71b79bec81c02918f81ff9fe4d4de5901269b6ade209821dc4053f866",
-      "size": 385739
+      "playrax": ">=2.10",
+      "download": "dist/crossbar-2.0.0.zip",
+      "sha256": "3978d325ce0dd507590f5cd487bb6dd03aee3733e55fa2cb15b3fb288a9db280",
+      "size": 628
     },
     {
       "id": "dock",
       "name": "Dock",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "kind": "console",
-      "summary": "After the Nintendo Switch: light grey, big square tiles in one row, and the name over the one you are on.",
-      "description": "After the Nintendo Switch: light grey, big square tiles in one row, and the name over the one you are on.",
+      "summary": "The Nintendo Switch's home menu: big squares in one row on light grey, the name over the one you are on, round buttons under them, and a line along the foot.",
+      "description": "The Nintendo Switch's home menu: big squares in one row on light grey, the name over the one you are on, round buttons under them, and a line along the foot.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
       "tags": [
-        "Switch",
-        "Shelf",
+        "Nintendo Switch",
+        "Nintendo",
         "Light"
       ],
       "preview": "themes/dock/preview.jpg",
-      "playrax": ">=2.9",
-      "download": "dist/dock-1.0.0.zip",
-      "sha256": "20e2ac263876f27ba172a5b8496220223f18491288012445f6ba32677fea7bf4",
-      "size": 698
+      "playrax": ">=2.10",
+      "download": "dist/dock-2.0.0.zip",
+      "sha256": "d5eb089050f4cd9e3a4b7d0f3cbdbfb4744392ed750d3300341b76bf9452b392",
+      "size": 580
     },
     {
       "id": "fern",
@@ -297,10 +297,10 @@
     {
       "id": "frostgate",
       "name": "Frostgate",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "kind": "launcher",
-      "summary": "After Battle.net: midnight blue with cold light coming in from above, and a wide blue button.",
-      "description": "After Battle.net: midnight blue with cold light coming in from above, and a wide blue button.",
+      "summary": "Battle.net's window: big words along the top, a strip with a picture for every game, and the chosen one's art over all of the rest, with a wide blue button at the foot of it.",
+      "description": "Battle.net's window: big words along the top, a strip with a picture for every game, and the chosen one's art over all of the rest, with a wide blue button at the foot of it.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
@@ -310,10 +310,11 @@
         "Blue"
       ],
       "preview": "themes/frostgate/preview.jpg",
-      "playrax": ">=2.9",
-      "download": "dist/frostgate-1.0.0.zip",
-      "sha256": "6a7491d872ac073304c096237f788dfa3ddd74172ffc46e9222758202edfe549",
-      "size": 776
+      "playrax": ">=2.10",
+      "code": true,
+      "download": "dist/frostgate-2.0.0.zip",
+      "sha256": "07c2b86a9f61b450d4e38ecdf09c08adc7169ff842a6236c0753d05a9054a639",
+      "size": 5868
     },
     {
       "id": "graphite",
@@ -339,52 +340,50 @@
     {
       "id": "jade",
       "name": "Jade",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "kind": "console",
-      "summary": "After the Xbox Series consoles: dark glass, square tiles with a green edge, and the game behind them.",
-      "description": "After the Xbox Series consoles: dark glass, square tiles with a green edge, and the game behind them.",
+      "summary": "The Xbox Series home: a row of tiles with a larger first one, panes of glass under it, round buttons along the top, and green light moving behind it all.",
+      "description": "The Xbox Series home: a row of tiles with a larger first one, panes of glass under it, round buttons along the top, and green light moving behind it all.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
       "tags": [
         "Xbox Series X",
-        "Shelf",
-        "Green"
+        "Xbox"
       ],
       "preview": "themes/jade/preview.jpg",
-      "playrax": ">=2.9",
-      "download": "dist/jade-1.0.0.zip",
-      "sha256": "ff324d39fa84a7e569322f1d538a019ec842e809af4b2c8a18334f19896194f4",
-      "size": 705
+      "playrax": ">=2.10",
+      "download": "dist/jade-2.0.0.zip",
+      "sha256": "df42501ee602340e5d5c9eca66dcf6b9d852f43b59b6e7e3b799db6fd85ece2e",
+      "size": 619
     },
     {
       "id": "lumen",
       "name": "Lumen",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "kind": "console",
-      "summary": "After the PlayStation 5: small rounded tiles along the top, and the rest of the screen left to the game.",
-      "description": "After the PlayStation 5: small rounded tiles along the top, and the rest of the screen left to the game.",
+      "summary": "The PlayStation 5's home screen: little rounded tiles along the top, and the game over all of the rest, slowly coming closer, with dust turning in the light.",
+      "description": "The PlayStation 5's home screen: little rounded tiles along the top, and the game over all of the rest, slowly coming closer, with dust turning in the light.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
       "tags": [
         "PS5",
-        "Shelf",
-        "Minimal"
+        "PlayStation"
       ],
       "preview": "themes/lumen/preview.jpg",
-      "playrax": ">=2.9",
-      "download": "dist/lumen-1.0.0.zip",
-      "sha256": "962acaf4f591a5d99cc09b9becc9d441fed770cb746a168692170f90c10f7135",
-      "size": 664
+      "playrax": ">=2.10",
+      "download": "dist/lumen-2.0.0.zip",
+      "sha256": "87d84216cf9dee38629d20b1121c4cfe336c1b7d288e6f1637ad67a463fad8ed",
+      "size": 614
     },
     {
       "id": "monolith",
       "name": "Monolith",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "kind": "launcher",
-      "summary": "After the Epic Games Store: charcoal on charcoal, white words, and a clear blue for what can be pressed.",
-      "description": "After the Epic Games Store: charcoal on charcoal, white words, and a clear blue for what can be pressed.",
+      "summary": "The Epic Games Launcher's window: a dark column of places, the library in tall rounded cards with what they do under them, and filters down the right.",
+      "description": "The Epic Games Launcher's window: a dark column of places, the library in tall rounded cards with what they do under them, and filters down the right.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
@@ -394,18 +393,19 @@
         "Neutral"
       ],
       "preview": "themes/monolith/preview.jpg",
-      "playrax": ">=2.9",
-      "download": "dist/monolith-1.0.0.zip",
-      "sha256": "0688c8f69573cf33cc9b91bfcd9353e80d17afb6c0ebccba95688f04947597e3",
-      "size": 693
+      "playrax": ">=2.10",
+      "code": true,
+      "download": "dist/monolith-2.0.0.zip",
+      "sha256": "42bfe88ec768dd5bc7c1b288e90037ec2a195be9d05d5aa40960cb199bad580b",
+      "size": 4130
     },
     {
       "id": "nebula",
       "name": "Nebula",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "kind": "launcher",
-      "summary": "After GOG Galaxy: dusk purple drifting behind a see-through library, and one line of light down the chosen game.",
-      "description": "After GOG Galaxy: dusk purple drifting behind a see-through library, and one line of light down the chosen game.",
+      "summary": "GOG Galaxy's window: a see-through column of views and collections, a large thin heading, covers side by side that you make larger or smaller, and violet light behind it.",
+      "description": "GOG Galaxy's window: a see-through column of views and collections, a large thin heading, covers side by side that you make larger or smaller, and violet light behind it.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
@@ -415,18 +415,19 @@
         "Purple"
       ],
       "preview": "themes/nebula/preview.jpg",
-      "playrax": ">=2.9",
-      "download": "dist/nebula-1.0.0.zip",
-      "sha256": "ea2511bf00a908086865e11e2835b84193460f97074e96bab601b257ad75815c",
-      "size": 13470
+      "playrax": ">=2.10",
+      "code": true,
+      "download": "dist/nebula-2.0.0.zip",
+      "sha256": "71d0ebc88ac5063a74761c6be4999f685461437ae2f45b3b042b956aa246e684",
+      "size": 17034
     },
     {
       "id": "otter",
       "name": "Otter",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "kind": "launcher",
-      "summary": "After Lutris on a GNOME desktop: warm greys, raised buttons, tabs in a tray, and an amber that is easy to find.",
-      "description": "After Lutris on a GNOME desktop: warm greys, raised buttons, tabs in a tray, and an amber that is easy to find.",
+      "summary": "Lutris' window: one bar along the top, the places games come from down the side, covers with their names under them, and the chosen game along the foot with its button and three facts.",
+      "description": "Lutris' window: one bar along the top, the places games come from down the side, covers with their names under them, and the chosen game along the foot with its button and three facts.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
@@ -436,10 +437,11 @@
         "Dark"
       ],
       "preview": "themes/otter/preview.jpg",
-      "playrax": ">=2.9",
-      "download": "dist/otter-1.0.0.zip",
-      "sha256": "f56701af7fd0af270f0694cf1940296f09cc16646a3c947668560b2a62339b11",
-      "size": 713
+      "playrax": ">=2.10",
+      "code": true,
+      "download": "dist/otter-2.0.0.zip",
+      "sha256": "34c4c3d8bde84380194070cd4d4cfd78d313592ad3c7057dde9880e0d82ef507",
+      "size": 4779
     },
     {
       "id": "paper",
@@ -506,31 +508,30 @@
     {
       "id": "undertow",
       "name": "Undertow",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "kind": "console",
-      "summary": "After the PlayStation 4: deep blue with slow currents in it, and square tiles across the middle that swell as you pass.",
-      "description": "After the PlayStation 4: deep blue with slow currents in it, and square tiles across the middle that swell as you pass.",
+      "summary": "The PlayStation 4's home screen: square tiles over deep blue water, with currents and light drifting through it. The chosen one swells and has a bar to start it.",
+      "description": "The PlayStation 4's home screen: square tiles over deep blue water, with currents and light drifting through it. The chosen one swells and has a bar to start it.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
       "tags": [
         "PS4",
-        "Shelf",
-        "Blue"
+        "PlayStation"
       ],
       "preview": "themes/undertow/preview.jpg",
-      "playrax": ">=2.9",
-      "download": "dist/undertow-1.0.0.zip",
-      "sha256": "09fda853bbd4ecf5f208240fe27f521ded5f3e154c4557d5e5df75578630547c",
-      "size": 679685
+      "playrax": ">=2.10",
+      "download": "dist/undertow-2.0.0.zip",
+      "sha256": "9e5eae6110876e2ebf8e420298a79076dc71ca91165fc676027f3627e3122556",
+      "size": 644
     },
     {
       "id": "valhalla",
       "name": "Valhalla",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "kind": "launcher",
-      "summary": "After the Heroic Games Launcher: near-black blue, one bright turquoise, and soft panels for everything.",
-      "description": "After the Heroic Games Launcher: near-black blue, one bright turquoise, and soft panels for everything.",
+      "summary": "The Heroic Games Launcher's window: places down the side, a wide search box, covers with their buttons under them, and a page for a game with its cover fading into it.",
+      "description": "The Heroic Games Launcher's window: places down the side, a wide search box, covers with their buttons under them, and a page for a game with its cover fading into it.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
@@ -540,18 +541,19 @@
         "Turquoise"
       ],
       "preview": "themes/valhalla/preview.jpg",
-      "playrax": ">=2.9",
-      "download": "dist/valhalla-1.0.0.zip",
-      "sha256": "631a0d11fdbb12a8d9e8b852a3059adcb2c502ccc3a56b77e538e6f17ccc5c7b",
-      "size": 770
+      "playrax": ">=2.10",
+      "code": true,
+      "download": "dist/valhalla-2.0.0.zip",
+      "sha256": "e5fe6436194fc5e78523c0b93d46df7cd3771eb5c2cf639836da8077076d6482",
+      "size": 6655
     },
     {
       "id": "vapour",
       "name": "Vapour",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "kind": "launcher",
-      "summary": "After the Steam library: slate blue, a tight list down the side, square corners, and a green Play button.",
-      "description": "After the Steam library: slate blue, a tight list down the side, square corners, and a green Play button.",
+      "summary": "Steam's window: the store, the library and the rest in big words along the top, the list of games down the side, shelves of covers in the middle, and a green Play button.",
+      "description": "Steam's window: the store, the library and the rest in big words along the top, the list of games down the side, shelves of covers in the middle, and a green Play button.",
       "author": "Playrax",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/playraxlauncher/Themes",
@@ -561,10 +563,11 @@
         "Compact"
       ],
       "preview": "themes/vapour/preview.jpg",
-      "playrax": ">=2.9",
-      "download": "dist/vapour-1.0.0.zip",
-      "sha256": "f897b7911f6c07b2832080201bcbfca02336182302584425d4e0501fef16ae49",
-      "size": 790
+      "playrax": ">=2.10",
+      "code": true,
+      "download": "dist/vapour-2.0.0.zip",
+      "sha256": "db93104dd4a5a0a09514c18ed67f98ef3fc09a6f68e9abdc1866303b12fbfa57",
+      "size": 5002
     }
   ],
   "sources": []

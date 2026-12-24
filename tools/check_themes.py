@@ -33,14 +33,16 @@ CONSOLE = {
     "colors": {"background", "text", "text_muted", "text_faint", "accent", "accent2", "panel", "shade", "favorite",
                "running"},
     "background": {"art", "art_opacity", "shade", "shade_left", "colors", "angle", "glow", "image", "fit", "opacity",
-                   "tint", "pattern", "pattern_opacity", "vignette", "letterbox"},
+                   "tint", "pattern", "pattern_opacity", "vignette", "letterbox", "moves", "moves_speed", "moves_strength",
+                   "moves_colors"},
     "cards": {"art", "width", "ratio", "gap", "radius", "grow", "dim", "outline", "glow", "shadow", "reflect", "names",
               "place", "tint", "levels", "pixels"},
     "header": {"title", "size", "clock", "note"},
     "details": {"size", "align", "logo", "info", "hints", "capitals"},
     "motion": {"time"},
 }
-LAYOUTS = {"grid", "shelf", "wheel", "list", "cross"}
+LAYOUTS = {"grid", "shelf", "wheel", "list", "cross", "tiles", "strip", "home", "blades", "dock", "channels", "capsules"}
+MOVES = {"none", "ribbon", "currents", "motes", "embers", "glow", "rings", "lines"}
 ABOUT = {"key", "kind", "name", "version", "author", "description", "tags", "playrax", "preview", "license", "homepage",
          "dark", "extends", "fonts", "colors"}
 FONTS = {"sans", "mono", "display", "files"}
@@ -98,9 +100,9 @@ def way_out(folder: Path, theme: dict) -> list[str]:
     layout = folder / str(theme.get("layout") or "layout.py")
     if theme.get("kind", "launcher") == "launcher" and layout.is_file():
         code = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in sorted(layout.parent.rglob("*.py")))
-        if not re.search(r"open\(\s*[\"']settings[\"']|open_settings|\blibrary_panel\b", code):
-            problems.append(f"{folder.name}: its window has no way to Settings. Show Playrax's library_panel, or a button "
-                            "that calls host.open(\"settings\")")
+        if not re.search(r"open\(\s*[\"']settings[\"']|open_settings|\blibrary_panel\b|\.entries\(\)", code):
+            problems.append(f"{folder.name}: its window has no way to Settings. Show Playrax's library_panel, a button "
+                            "that calls host.open(\"settings\"), or everything in host.entries()")
     return problems
 
 
@@ -164,7 +166,10 @@ def check(folder: Path) -> list[str]:
             known(theme.get(part), names, f"part of {part}")
         if theme.get("layout", "grid") not in LAYOUTS:
             problems.append(f"{name}: layout is one of {sorted(LAYOUTS)}")
-        pictures = [(theme.get("background") or {}).get("image")]
+        behind = theme.get("background") or {}
+        if behind.get("moves", "none") not in MOVES:
+            problems.append(f"{name}: moves is one of {sorted(MOVES)}")
+        pictures = [behind.get("image")]
         if "background" in colours:
             for ink, least in READABLE.items():
                 if ink in colours:

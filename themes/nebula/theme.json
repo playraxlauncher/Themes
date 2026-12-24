@@ -2,15 +2,15 @@
   "key": "nebula",
   "kind": "launcher",
   "name": "Nebula",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "Playrax",
-  "description": "After GOG Galaxy: dusk purple drifting behind a see-through library, and one line of light down the chosen game.",
+  "description": "GOG Galaxy's window: a see-through column of views and collections, a large thin heading, covers side by side that you make larger or smaller, and violet light behind it.",
   "tags": [
     "GOG Galaxy",
     "Dark",
     "Purple"
   ],
-  "playrax": ">=2.9",
+  "playrax": ">=2.10",
   "preview": "preview.jpg",
   "dark": true,
   "extends": "obsidian",

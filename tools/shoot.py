@@ -68,6 +68,13 @@ def shoot(keys: list[str]) -> None:
         for game in app.library.games():
             if game.name in ("Luanti", "osu!"):
                 app.library.set_favorite(game, True)
+        with app.library.last_played_store.edit() as played:
+            for n, game in enumerate(app.library.games()[:6]):
+                played[game.name] = time.time() - n * 2.3 * 86400 - 5400
+        app.library.create_collection("With friends")
+        for game in app.library.games()[1:6]:
+            app.library.set_in_collection(game, "With friends", True)
+        app.refresh_library()
         for key in keys:
             theme = json.loads((THEMES / key / "theme.json").read_text(encoding="utf-8"))
             wanted = SHOWN.get(key, "Luanti")
@@ -81,6 +88,9 @@ def shoot(keys: list[str]) -> None:
                 settings.set("theme", key)
                 view = app.window
             wait(1.8)
+            if view is not app.window:
+                view.dwell = 0.0               # as when a game has just been chosen: what moves behind it can be seen
+                wait(0.6)
             out = THEMES / key / theme["preview"]
             view.grab().toImage().scaled(*KEPT, Qt.AspectRatioMode.IgnoreAspectRatio,
                                          Qt.TransformationMode.SmoothTransformation).save(str(out), "JPEG", 88)

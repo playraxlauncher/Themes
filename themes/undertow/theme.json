@@ -2,22 +2,21 @@
   "key": "undertow",
   "kind": "console",
   "name": "Undertow",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "Playrax",
-  "description": "After the PlayStation 4: deep blue with slow currents in it, and square tiles across the middle that swell as you pass.",
+  "description": "The PlayStation 4's home screen: square tiles over deep blue water, with currents and light drifting through it. The chosen one swells and has a bar to start it.",
   "tags": [
     "PS4",
-    "Shelf",
-    "Blue"
+    "PlayStation"
   ],
-  "playrax": ">=2.9",
+  "playrax": ">=2.10",
   "preview": "preview.jpg",
-  "layout": "shelf",
+  "layout": "tiles",
   "colors": {
-    "background": "#052a6b",
+    "background": "#0a3f9c",
     "text": "#ffffff",
-    "text_muted": "#d0ddf5",
-    "text_faint": "#a3b8de",
+    "text_muted": "#d5e0f5",
+    "text_faint": "#aabfe4",
     "accent": "#ffffff",
     "accent2": "#4d9bff",
     "panel": "rgba(255,255,255,0.18)",
@@ -26,42 +25,27 @@
   "background": {
     "art": "none",
     "colors": [
-      "#0b4bb3",
-      "#06347f",
-      "#031b4a"
+      "#0d59c9",
+      "#0a45a4",
+      "#062c70",
+      "#041c4a"
     ],
-    "angle": 100,
-    "image": "currents.png",
-    "fit": "cover",
-    "opacity": 1.0,
-    "shade": [
-      0.2,
-      0.0,
-      0.05,
-      0.4
-    ]
-  },
-  "cards": {
-    "width": 214,
-    "ratio": 1.0,
-    "gap": 12,
-    "radius": 2,
-    "grow": 1.42,
-    "dim": 0.0,
-    "outline": 3,
-    "shadow": 0.45,
-    "place": "middle"
+    "angle": 96,
+    "glow": [
+      {
+        "color": "#2f8dff",
+        "x": 0.62,
+        "y": 0.3,
+        "size": 0.6,
+        "opacity": 0.35
+      }
+    ],
+    "moves": "currents"
   },
   "header": {
-    "title": "Playrax",
-    "size": 16,
-    "note": false
-  },
-  "details": {
-    "size": 30,
-    "hints": "plain"
+    "clock": "24"
   },
   "motion": {
-    "time": 230
+    "time": 240
   }
 }

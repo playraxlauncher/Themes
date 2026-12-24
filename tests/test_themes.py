@@ -15,6 +15,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
+WINDOWS = sorted(p.parent.name for p in (REPO / "themes").glob("*/layout.py"))
 sys.path.insert(0, str(REPO / "tools"))
 
 import check_themes  # noqa: E402
@@ -35,6 +36,7 @@ def test_every_theme_is_in_order(key):
     ("paper", {"metrics": {"roundness": 4}}, "no metric"),
     ("arcade", {"cards": {"wobble": 1}}, "no part of cards"),
     ("arcade", {"layout": "pile"}, "layout is one of"),
+    ("crossbar", {"background": {"moves": "jelly"}}, "moves is one of"),
     ("paper", {"backdrop": {"image": "gone.png"}}, "gone.png is not there"),
     ("paper", {"colors": {"accent": "red"}}, "which is not #rrggbb"),
     ("paper", {"version": "1"}, "is not a version"),
@@ -54,6 +56,7 @@ def test_what_is_wrong_is_found(tmp_path, key, change, complaint):
     ({"layout.py": "def build(window, parent):\n    return None\n"}, "no way to Settings"),
     ({"layout.py": "def build(w, p):\n    host.open('settings')\n"}, ""),
     ({"layout.py": "def build(w, p):\n    row.addWidget(host.library_panel)\n"}, ""),
+    ({"layout.py": "def build(w, p):\n    for name, icon, words, run in host.entries():\n        add(icon, words, run)\n"}, ""),
     ({"style.qss": "QToolButton::menu-indicator { width: 0; } QToolButton { min-width: 10px; }"}, ""),
     ({"style.qss": 'QWidget[extension="x"] QPushButton { max-height: 0 }'}, ""),
 ])
@@ -110,7 +113,9 @@ def test_an_archive_has_the_theme_and_not_its_preview():
         with zipfile.ZipFile(REPO / entry["download"]) as zf:
             names = zf.namelist()
         assert f"{entry['id']}/theme.json" in names
-        assert not [n for n in names if n.endswith(("preview.jpg", ".py", ".pyc"))]
+        assert not [n for n in names if n.endswith(("preview.jpg", ".pyc"))]
+        # Python is only ever in one that says so: Playrax tells people before they install it.
+        assert [n for n in names if n.endswith(".py")] == ([f"{entry['id']}/layout.py"] if entry.get("code") else [])
         assert (REPO / entry["preview"]).is_file()
 
 
@@ -158,3 +163,46 @@ def test_the_checker_knows_what_playrax_knows(playrax):
 def test_playrax_reads_every_one_of_them(playrax):
     assert sorted(playrax["launcher"] + playrax["consoles"]) == THEMES
     assert len(playrax["launcher"]) >= 5 and len(playrax["consoles"]) >= 5
+
+
+# ── the ones that draw the whole window ──
+@pytest.fixture(scope="module")
+def driven(tmp_path_factory):
+    """Each of them opened in Playrax and used, all at once: see ``drive.py``."""
+    if not PLAYRAX.is_dir() or not (REPO.parent / "Extensions").is_dir():
+        pytest.skip("no Playrax and Extensions next to this")
+    pytest.importorskip("PySide6")
+    # And the one in the documentation, which people start from.
+    example = tmp_path_factory.mktemp("docs") / "example"
+    example.mkdir()
+    guide = (REPO / "docs" / "writing-themes.md").read_text(encoding="utf-8")
+    (example / "layout.py").write_text(guide.partition("```python\n")[2].partition("```")[0], encoding="utf-8")
+    (example / "theme.json").write_text(json.dumps({"key": "example", "name": "Example", "version": "1.0.0", "extends": "obsidian"}))
+    running = {key: subprocess.Popen([sys.executable, str(REPO / "tests" / "drive.py"), where], stdout=subprocess.PIPE,
+                                     stderr=subprocess.PIPE, text=True)
+               for key, where in (*((key, key) for key in WINDOWS), ("example", str(example)))}
+    said = {}
+    for key, process in running.items():
+        try:
+            out, err = process.communicate(timeout=100)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            out, err = "", "it hung"
+        said[key] = json.loads(out.splitlines()[-1]) if process.returncode == 0 and out.strip() else {"problems": [err[-2000:]]}
+    return said
+
+
+@pytest.mark.parametrize("key", [*WINDOWS, "example"])
+def test_a_window_can_be_used(driven, key):
+    found = driven[key]
+    assert found["problems"] == []
+    assert found["shell"] == f"theme:{key}" and found["cards"] == found["games"] > 0
+    assert found["settings"], "nothing in it opens Settings"
+    assert found["played"] and found["menu_on_cover"]
+    assert found["search"] or key == "example"
+    assert found["stock"], "Playrax's own window did not come back whole"
+
+
+def test_the_ones_after_a_launcher_have_its_window():
+    """A launcher's colours on Playrax's own window is not what somebody installs one of these for."""
+    assert {"vapour", "valhalla", "monolith", "nebula", "otter", "frostgate", "bazaar"} <= set(WINDOWS)

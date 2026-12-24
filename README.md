@@ -23,6 +23,9 @@ theme is the whole look of console mode. You choose one of each.
 
 ### Like something you know
 
+These change the whole window and not only its colours: where the library is, what a cover does, where Play is. Each brings
+a `layout.py` for that, and Playrax tells you so before it installs one.
+
 | | | |
 |---|---|---|
 | ![Bazaar](themes/bazaar/preview.jpg) | ![Frostgate](themes/frostgate/preview.jpg) | ![Monolith](themes/monolith/preview.jpg) |
@@ -42,6 +45,9 @@ theme is the whole look of console mode. You choose one of each.
 | **Cartridge** – four shades, 48 pixels | **Aurora** – northern lights, names under covers | |
 
 ### Like a console you know
+
+Each has a screen of its own, with the console's way of getting about, square or wide pictures made for it, and what moves
+in the background.
 
 | | | |
 |---|---|---|
@@ -83,6 +89,7 @@ index.json           the source Playrax reads      (generated)
 dist/<key>-<v>.zip   what Playrax downloads        (generated)
 sources.json         other people's sources, which Playrax offers as unofficial
 tools/               build_index.py, check_themes.py, check_source.py, shoot.py for the previews, draw_art.py for the pictures
+tests/               test_themes.py, and drive.py, which opens a theme's window and presses everything in it
 ```
 
 ## Licence

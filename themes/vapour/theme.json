@@ -2,32 +2,32 @@
   "key": "vapour",
   "kind": "launcher",
   "name": "Vapour",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "Playrax",
-  "description": "After the Steam library: slate blue, a tight list down the side, square corners, and a green Play button.",
+  "description": "Steam's window: the store, the library and the rest in big words along the top, the list of games down the side, shelves of covers in the middle, and a green Play button.",
   "tags": [
     "Steam",
     "Dark",
     "Compact"
   ],
-  "playrax": ">=2.9",
+  "playrax": ">=2.10",
   "preview": "preview.jpg",
   "dark": true,
   "extends": "midnight",
   "colors": {
-    "base": "#1b222d",
-    "surface": "#20252d",
-    "raised": "#232a35",
-    "elevated": "#3a4352",
-    "input": "#171b22",
-    "accent": "#3aa6ff",
+    "base": "#23272e",
+    "surface": "#24282f",
+    "raised": "#2a2f38",
+    "elevated": "#3d4450",
+    "input": "#1d2126",
+    "accent": "#1a9fff",
     "accent2": "#2a78d8",
-    "play": "#70d61d",
-    "play2": "#01a75b",
-    "text": "#e4e8ec",
-    "text_muted": "#a9b4c0",
-    "text_faint": "#7f8c9b",
-    "border": "rgba(170,195,225,0.12)",
+    "play": "#6fcf3f",
+    "play2": "#2f9e2b",
+    "text": "#dcdedf",
+    "text_muted": "#b0b6bd",
+    "text_faint": "#8b929a",
+    "border": "rgba(255,255,255,0.09)",
     "success": "#90ba3c",
     "warning": "#e5b143",
     "danger": "#ec5f4e"
@@ -35,14 +35,14 @@
   "metrics": {
     "radius": 3,
     "radius_small": 2,
-    "radius_large": 4,
-    "row_height": 30,
+    "radius_large": 3,
+    "row_height": 25,
     "padding_x": 14,
     "padding_y": 6,
-    "sidebar_width": 272,
-    "hero_height": 520,
+    "hero_height": 430,
     "letter_spacing": 1.0,
-    "scrollbar": 9
+    "scrollbar": 10,
+    "font_size": 9.5
   },
   "style": {
     "sidebar": "panel",
@@ -56,9 +56,8 @@
   },
   "backdrop": {
     "colors": [
-      "#26364b",
-      "#1b222d",
-      "#171d26"
+      "#2b303a",
+      "#23272e"
     ],
     "angle": 90
   }

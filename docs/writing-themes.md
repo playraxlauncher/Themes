@@ -130,9 +130,50 @@ Replaces the window outright, and is Python: `build(window, parent)` returns the
 has its layout loaded. The store tells people when a theme has one, because it runs like an extension does.
 [Replacing the layout](https://playraxlauncher.github.io/docs/layout.html) has the rest.
 
+`playrax.api.layout` has the pieces: a wall of covers, shelves, a search box, the Play button, and buttons you paint
+yourself. This is a whole window:
+
+```python
+from PySide6.QtWidgets import QWidget
+
+from playrax.api.layout import Covers, Look, Press, Section, column, host, row, write
+
+
+def build(window, parent):
+    h = host(window)
+    page = QWidget(parent)
+
+    # The covers, and what a click on one does.
+    wall = Covers(h, card=lambda c: write(c.p, c.foot, c.game.name, 14, "#ffffff"))
+    wall.opened.connect(h.open_game)
+    wall.started.connect(h.play)
+    wall.asked.connect(h.game_menu)
+    h.set_home(wall)
+
+    # They follow the search, the filters and the order.
+    def fill():
+        wall.show_sections([Section("All games", h.visible(), Look(width=170, ratio=1.5, foot=30))])
+    h.on_games(fill, until=page)
+    fill()
+
+    # Everything Playrax's own buttons do. Settings is always one of them.
+    def button(words, run):
+        return Press(lambda p, box, b: write(p, box, words, 14, "#ffffff" if b.near else "#aaaaaa"), run, width=170, height=36)
+    side = column(button("Library", h.show_home), *(button(words, run) for _name, _icon, words, run in h.entries()), None)
+    row((side, 0), (h.page_area, 1), parent=page)
+    return page
+```
+
+`h.page_area` is where the covers, the game's page and the extensions' screens are shown. Put that in the window and the
+filters and messages over it go on working. `h.set_game_page(widget)` shows a game on a page of yours: it needs a
+`show_game(game)`. [Valhalla](../themes/valhalla/layout.py) and [Frostgate](../themes/frostgate/layout.py) have one.
+
+`python3 tests/drive.py <folder>` opens your window without showing it, presses everything in it and says what went wrong.
+
 **It has to show the way to Settings.** That is where somebody switches your theme off. Put `host.library_panel` in the
-window, which has the button on it, or draw a button of your own that calls `host.open("settings")`. A stylesheet may not
-make the window's buttons disappear either. A theme that does is not taken here and not listed.
+window, which has the button on it, draw a button of your own that calls `host.open("settings")`, or show everything in
+`host.entries()`. A stylesheet may not make the window's buttons disappear either. A theme that does is not taken here and
+not listed.
 
 ## Before you show it to anybody
 

@@ -2,17 +2,17 @@
   "key": "bigscreen",
   "kind": "console",
   "name": "Big Screen",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "Playrax",
-  "description": "After Steam's Big Picture mode: the game's own picture up to the edges, a row of covers along the foot, and blue light round the chosen one.",
+  "description": "Steam's Big Picture on a television or a Deck: what you played last in one row with a wide first one, the library in tabs under it, and the picture of the game out of focus behind.",
   "tags": [
     "Steam Big Picture",
     "Steam Deck",
-    "Shelf"
+    "Steam"
   ],
-  "playrax": ">=2.9",
+  "playrax": ">=2.10",
   "preview": "preview.jpg",
-  "layout": "shelf",
+  "layout": "capsules",
   "colors": {
     "background": "#0e141b",
     "text": "#ffffff",
@@ -24,38 +24,24 @@
     "shade": "#0e141b"
   },
   "background": {
-    "art": "hero",
-    "art_opacity": 1.0,
-    "shade": [
-      0.4,
-      0.05,
-      0.5,
-      0.99
+    "art": "blur",
+    "art_opacity": 0.9,
+    "colors": [
+      "#1b2838",
+      "#0e141b"
     ],
-    "shade_left": 0.45
-  },
-  "cards": {
-    "width": 176,
-    "ratio": 1.5,
-    "gap": 20,
-    "radius": 4,
-    "grow": 1.12,
-    "dim": 0.12,
-    "outline": 0,
-    "glow": 0.75,
-    "shadow": 0.6
+    "angle": 80,
+    "moves": "glow",
+    "moves_colors": [
+      "#2a6ea8",
+      "#1b4a75"
+    ],
+    "moves_strength": 0.35
   },
   "header": {
-    "title": "Library",
-    "size": 18,
-    "note": false
-  },
-  "details": {
-    "logo": true,
-    "size": 32,
-    "hints": "pills"
+    "clock": "12"
   },
   "motion": {
-    "time": 240
+    "time": 210
   }
 }

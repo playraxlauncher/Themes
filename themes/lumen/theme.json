@@ -2,59 +2,43 @@
   "key": "lumen",
   "kind": "console",
   "name": "Lumen",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "Playrax",
-  "description": "After the PlayStation 5: small rounded tiles along the top, and the rest of the screen left to the game.",
+  "description": "The PlayStation 5's home screen: little rounded tiles along the top, and the game over all of the rest, slowly coming closer, with dust turning in the light.",
   "tags": [
     "PS5",
-    "Shelf",
-    "Minimal"
+    "PlayStation"
   ],
-  "playrax": ">=2.9",
+  "playrax": ">=2.10",
   "preview": "preview.jpg",
-  "layout": "shelf",
+  "layout": "strip",
   "colors": {
-    "background": "#0a0b0f",
+    "background": "#0b0d13",
     "text": "#ffffff",
-    "text_muted": "#d2d5dc",
-    "text_faint": "#a2a7b2",
+    "text_muted": "#cfd4de",
+    "text_faint": "#a2a9b6",
     "accent": "#ffffff",
     "accent2": "#6aa8ff",
     "panel": "rgba(255,255,255,0.18)",
-    "shade": "#07080c"
+    "shade": "#05070c"
   },
   "background": {
     "art": "hero",
     "art_opacity": 1.0,
-    "shade": [
-      0.72,
-      0.12,
-      0.4,
-      0.9
+    "colors": [
+      "#1a2233",
+      "#0b0d13"
     ],
-    "shade_left": 0.5,
-    "vignette": 0.2
-  },
-  "cards": {
-    "width": 104,
-    "ratio": 1.0,
-    "gap": 16,
-    "radius": 22,
-    "grow": 1.5,
-    "dim": 0.0,
-    "outline": 3,
-    "shadow": 0.4,
-    "place": "top"
+    "angle": 70,
+    "moves": "motes",
+    "moves_colors": [
+      "#ffe9c8",
+      "#ffffff"
+    ],
+    "moves_strength": 0.85
   },
   "header": {
-    "title": "Games",
-    "size": 17,
-    "note": false
-  },
-  "details": {
-    "logo": true,
-    "size": 40,
-    "hints": "plain"
+    "clock": "24"
   },
   "motion": {
     "time": 260

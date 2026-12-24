@@ -2,17 +2,17 @@
   "key": "dock",
   "kind": "console",
   "name": "Dock",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "Playrax",
-  "description": "After the Nintendo Switch: light grey, big square tiles in one row, and the name over the one you are on.",
+  "description": "The Nintendo Switch's home menu: big squares in one row on light grey, the name over the one you are on, round buttons under them, and a line along the foot.",
   "tags": [
-    "Switch",
-    "Shelf",
+    "Nintendo Switch",
+    "Nintendo",
     "Light"
   ],
-  "playrax": ">=2.9",
+  "playrax": ">=2.10",
   "preview": "preview.jpg",
-  "layout": "shelf",
+  "layout": "dock",
   "dark": false,
   "extends": "daylight",
   "colors": {
@@ -20,8 +20,8 @@
     "text": "#2d2d2d",
     "text_muted": "#505050",
     "text_faint": "#6c6c6c",
-    "accent": "#0a7f96",
-    "accent2": "#00c3e3",
+    "accent": "#2a6fdc",
+    "accent2": "#00c8e6",
     "panel": "rgba(45,45,45,0.12)",
     "shade": "#ebebeb",
     "favorite": "#e6a100",
@@ -30,38 +30,11 @@
   "background": {
     "art": "none",
     "colors": [
-      "#efefef",
-      "#e8e8e8"
-    ],
-    "angle": 90,
-    "image": "",
-    "shade": [
-      0.0,
-      0.0,
-      0.0,
-      0.0
+      "#ebebeb"
     ]
   },
-  "cards": {
-    "width": 322,
-    "ratio": 1.0,
-    "gap": 20,
-    "radius": 3,
-    "grow": 1.0,
-    "dim": 0.0,
-    "outline": 6,
-    "shadow": 0.22,
-    "names": "above",
-    "place": "middle"
-  },
   "header": {
-    "title": "Playrax",
-    "size": 17,
-    "note": false
-  },
-  "details": {
-    "size": 22,
-    "hints": "plain"
+    "clock": "12"
   },
   "motion": {
     "time": 170
