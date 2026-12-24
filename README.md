@@ -61,7 +61,7 @@ in the background.
 They are drawn from scratch, after the look of the thing they are named with. None of them is made or approved by those
 companies, and none has their logos, sounds or fonts in it.
 
-In console mode, **T** on a keyboard or **X** on a controller tries the next one.
+In console mode, **T** on a keyboard tries the next one, and the store for them is in its menu (**M**, or the menu button on a controller).
 
 ## Make one
 

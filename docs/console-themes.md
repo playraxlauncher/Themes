@@ -2,7 +2,7 @@
 
 Console mode is one picture across a whole screen, read from a sofa, so its themes say other things than the
 launcher's do. They live in the same folder, `~/.config/playrax/themes`, with `"kind": "console"`. There is no code in
-one, and there cannot be. T on a keyboard and X on a controller go to the next theme whatever a theme says, so nobody is stuck
+one, and there cannot be. T on a keyboard goes to the next theme, and the menu button of a controller opens a menu with Settings in it, whatever a theme says, so nobody is stuck
 with one.
 
 ```json
@@ -88,3 +88,13 @@ Nothing moves for somebody who has switched animations off, and a slow machine d
 (`pills`, `outline`, `plain` or `none`), `capitals`.
 `motion`: `time`, in milliseconds.
 `fonts`: as in a launcher theme.
+
+## What Playrax does with it
+
+Settings, the stores, menus, downloads and the keyboard are shown in console mode as well, in your theme's colours and with
+your `background`. How the chosen line looks goes with the `layout`: a glow on `cross`, a white bar on `capsules`, a ring on
+`dock`. So look at the settings too before you publish one: `text`, `text_muted`, `accent`, `background` and `shade` have to
+be readable together.
+
+What moves (`background.moves`) is drawn by the graphics card at the rate of the screen, and by the processor where there is
+none. All lengths are for a screen 1080 high and grow with it, up to 4K and beyond.

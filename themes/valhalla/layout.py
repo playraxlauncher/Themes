@@ -258,7 +258,7 @@ class GamePage(QWidget):
 
     def __init__(self, h):
         super().__init__()
-        self.h, self.sizes, self.tab = h, {}, 0
+        self.h, self.sizes, self.tab, self.need = h, {}, 0, {}
         self.soft: dict = {}
         self.page = Canvas(h, self.paint, back=self.behind)
         column((self.page, 1), parent=self)
@@ -302,7 +302,7 @@ class GamePage(QWidget):
             c.hot(box, run, tip)
         two = c.w > 860
         half = (c.w - 48) / 2 if two else c.w - 32
-        tall = max(640.0, c.h - 76 - 20)
+        tall = max(640.0, c.h - 76 - 20, self.need.get(game.id, 0.0))
         left, right = QRectF(16, 76, half, tall), QRectF(32 + half, 76, half, tall) if two else QRectF(16, 92 + tall, half, tall)
         for box in (left, right):
             panel(p, box, QColor(7, 10, 11, 222), 16, QColor(FIELD), 3)
@@ -343,8 +343,11 @@ class GamePage(QWidget):
             at = chip.right() + 8
         y += 44 if genres else 0
         foot = box.bottom() - 212
-        lines = max(1, int((foot - y - 16) // 24))
-        c.para(QRectF(x, y, wide, 0), description(game) or tr("gui_no_data"), 15.5, INK, lines=lines, spacing=1.5)
+        high = c.prose(QRectF(x, y, wide, 0), 15.5, INK, link=CYAN, heading="#ffffff", spacing=1.5, words=None if description(game) else tr("gui_no_data"))
+        need = y + high + 230 - box.top()                # the panels are as tall as what is in them
+        if self.need.get(game.id) != need:
+            self.need = {game.id: need}
+            c.viewport().update()
         for k, (icon, words) in enumerate((("clock", f"{tr('gui_last_played')}: {last_played(h, game)}"), ("refresh", f"{tr('gui_playtime')}: {played(game)}"))):
             sign(p, icon, QPointF(x + 12, foot + 18 + k * 32), 19, PALE)
             write(p, QRectF(x + 32, foot + 4 + k * 32, wide - 32, 28), words, 15, PALE)

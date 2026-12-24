@@ -474,7 +474,7 @@ class GamePage(QWidget):
         about = description(game)
         if about:
             write(p, QRectF(left, foot, half, 26), tr("gui_about_this_game"), 17, INK, bold=700)
-            foot += 38 + c.para(QRectF(left, foot + 38, half, 0), about, 14, "#c9c9cf") + 24
+            foot += 38 + c.prose(QRectF(left, foot + 38, half, 0), 14, "#c9c9cf", link=BLUE, heading=INK) + 24
         x, top = (left + half + 26, y) if two else (left, foot)
         write(p, QRectF(x, top, half, 26), tr("gui_details_word"), 17, INK, bold=700)
         known = details(game)

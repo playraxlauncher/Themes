@@ -33,7 +33,9 @@ SIZE, KEPT = (1600, 990), (1280, 792)
 
 def shoot(keys: list[str]) -> None:
     home = tempfile.mkdtemp(prefix="playrax-shoot-")
-    os.environ.update(PLAYRAX_HOME=home, XDG_CACHE_HOME=f"{home}/.cache", QT_QPA_PLATFORM="offscreen",
+    os.environ.update(PLAYRAX_HOME=home, XDG_CACHE_HOME=f"{home}/.cache",
+                      # SHOOT_ON=xcb under a headless gamescope has what moves drawn by the graphics card.
+                      QT_QPA_PLATFORM=os.environ.get("SHOOT_ON", "offscreen"),
                       DBUS_SESSION_BUS_ADDRESS=f"unix:path={home}/no-bus", PLAYRAX_SILENT="1")
     sys.path.insert(0, str(REPO.parent / "Playrax" / "src"))
     try:
