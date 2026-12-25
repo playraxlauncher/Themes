@@ -1,6 +1,6 @@
 {
   "name": "Playrax Themes",
-  "description": "The official source of themes for Playrax: looks for the launcher, and looks for console mode.",
+  "description": "The official source of themes for Playrax: looks for the launcher, for console mode, and for the menu over a game.",
   "homepage": "https://github.com/playraxlauncher/Themes",
   "themes": [
     {
@@ -85,6 +85,27 @@
       "download": "dist/bazaar-3.3.0.zip",
       "sha256": "6db2782649af4f535e9b3082d2adc9ecb48fddae640280e3072707a40dcf604c",
       "size": 4968
+    },
+    {
+      "id": "beacon",
+      "name": "Beacon",
+      "version": "1.0.0",
+      "kind": "menu",
+      "summary": "Black, with one green and nothing round. What is chosen has a bar of light beside it. After the guide of the Xbox Series.",
+      "description": "Black, with one green and nothing round. What is chosen has a bar of light beside it. After the guide of the Xbox Series.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Dark",
+        "Side",
+        "Xbox"
+      ],
+      "preview": "themes/beacon/preview.jpg",
+      "playrax": ">=2.29",
+      "download": "dist/beacon-1.0.0.zip",
+      "sha256": "47a012ea3faac73d1332f47d7c1e59f2457774f620828dbe9f128346069abe31",
+      "size": 586
     },
     {
       "id": "bigscreen",
@@ -338,6 +359,27 @@
       "size": 758
     },
     {
+      "id": "harbourlight",
+      "name": "Harbourlight",
+      "version": "1.0.0",
+      "kind": "menu",
+      "summary": "Deep blue glass and white rings, low on the screen. After the control centre of the PlayStation 5.",
+      "description": "Deep blue glass and white rings, low on the screen. After the control centre of the PlayStation 5.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Dark",
+        "Bar",
+        "PlayStation 5"
+      ],
+      "preview": "themes/harbourlight/preview.jpg",
+      "playrax": ">=2.29",
+      "download": "dist/harbourlight-1.0.0.zip",
+      "sha256": "0c4749e0726763d299ffcda31f940c35b53500e6f426f652177a0489fd941338",
+      "size": 623
+    },
+    {
       "id": "jade",
       "name": "Jade",
       "version": "2.0.1",
@@ -356,6 +398,27 @@
       "download": "dist/jade-2.0.1.zip",
       "sha256": "531ea5a7cee0b5891c92869e1b06b4d4b450291beea317a5741b84f521b2b04c",
       "size": 619
+    },
+    {
+      "id": "longwave",
+      "name": "Longwave",
+      "version": "1.0.0",
+      "kind": "menu",
+      "summary": "Thin letters and a line of light over the darkened game, with a row of signs and a column under the one that is chosen. After the menu of the PlayStation 3.",
+      "description": "Thin letters and a line of light over the darkened game, with a row of signs and a column under the one that is chosen. After the menu of the PlayStation 3.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Dark",
+        "Cross",
+        "PlayStation 3"
+      ],
+      "preview": "themes/longwave/preview.jpg",
+      "playrax": ">=2.29",
+      "download": "dist/longwave-1.0.0.zip",
+      "sha256": "6801d458119f320b49efa3d51a12e44fb7b476430d760f7bedb5298efb60d085",
+      "size": 560
     },
     {
       "id": "lumen",
@@ -422,6 +485,27 @@
       "size": 20268
     },
     {
+      "id": "nightmarket",
+      "name": "Nightmarket",
+      "version": "1.0.0",
+      "kind": "menu",
+      "summary": "Neon on ink. Pink into cyan round everything that is chosen, and corners cut nearly square.",
+      "description": "Neon on ink. Pink into cyan round everything that is chosen, and corners cut nearly square.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Dark",
+        "Neon",
+        "Board"
+      ],
+      "preview": "themes/nightmarket/preview.jpg",
+      "playrax": ">=2.29",
+      "download": "dist/nightmarket-1.0.0.zip",
+      "sha256": "5509422e4627d84b1cec7d06a825a4167bcf422a7af097080e127812c8cab029",
+      "size": 616
+    },
+    {
       "id": "otter",
       "name": "Otter",
       "version": "3.3.0",
@@ -484,6 +568,90 @@
       "download": "dist/phosphor-1.0.0.zip",
       "sha256": "6cc9aacff99f809d76d71b8aa199074ec1aac0e64462517e58192cfe6c3e4b58",
       "size": 95253
+    },
+    {
+      "id": "pocket",
+      "name": "Pocket",
+      "version": "1.0.0",
+      "kind": "menu",
+      "summary": "Light grey and flat, with a red and a blue. Square covers and round signs. After the menus of the Nintendo Switch.",
+      "description": "Light grey and flat, with a red and a blue. Square covers and round signs. After the menus of the Nintendo Switch.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Light",
+        "Bar",
+        "Nintendo Switch"
+      ],
+      "preview": "themes/pocket/preview.jpg",
+      "playrax": ">=2.29",
+      "download": "dist/pocket-1.0.0.zip",
+      "sha256": "f624c5e3f822dd64169b5b6c9c76460a0c09691199c9f9eb8f791456f7c0ab0f",
+      "size": 630
+    },
+    {
+      "id": "sidestep",
+      "name": "Sidestep",
+      "version": "1.0.0",
+      "kind": "menu",
+      "summary": "A slim column in charcoal at the edge of the screen, with square signs and white behind what is chosen. After the quick menu of the Steam Deck.",
+      "description": "A slim column in charcoal at the edge of the screen, with square signs and white behind what is chosen. After the quick menu of the Steam Deck.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Dark",
+        "Side",
+        "Steam Deck"
+      ],
+      "preview": "themes/sidestep/preview.jpg",
+      "playrax": ">=2.29",
+      "download": "dist/sidestep-1.0.0.zip",
+      "sha256": "a33086fe8f1516cf9b9c83b1377e49024dcdf1a80c1f32130cf2357024069517",
+      "size": 596
+    },
+    {
+      "id": "sundial",
+      "name": "Sundial",
+      "version": "1.0.0",
+      "kind": "menu",
+      "summary": "Warm paper and ink. Cards in the light of late afternoon, for a room that is not dark.",
+      "description": "Warm paper and ink. Cards in the light of late afternoon, for a room that is not dark.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Light",
+        "Warm",
+        "Board"
+      ],
+      "preview": "themes/sundial/preview.jpg",
+      "playrax": ">=2.29",
+      "download": "dist/sundial-1.0.0.zip",
+      "sha256": "bf921e52caa87dcbc79b6142fc58f74c562cb98f92b9d5016499628a38434ad6",
+      "size": 608
+    },
+    {
+      "id": "teletype",
+      "name": "Teletype",
+      "version": "1.0.0",
+      "kind": "menu",
+      "summary": "Green letters of one width on black, all in capitals. No pictures behind it, no corners, no shadows.",
+      "description": "Green letters of one width on black, all in capitals. No pictures behind it, no corners, no shadows.",
+      "author": "Playrax",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/playraxlauncher/Themes",
+      "tags": [
+        "Dark",
+        "Side",
+        "Retro"
+      ],
+      "preview": "themes/teletype/preview.jpg",
+      "playrax": ">=2.29",
+      "download": "dist/teletype-1.0.0.zip",
+      "sha256": "ba9a0f7ed7c88b1f27025a5bed0d8cf54436297d8eb4ee18597dfc41d3999bc7",
+      "size": 651
     },
     {
       "id": "terminal",

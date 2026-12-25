@@ -1,0 +1,51 @@
+{
+  "key": "harbourlight",
+  "kind": "menu",
+  "name": "Harbourlight",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "Deep blue glass and white rings, low on the screen. After the control centre of the PlayStation 5.",
+  "tags": [
+    "Dark",
+    "Bar",
+    "PlayStation 5"
+  ],
+  "playrax": ">=2.29",
+  "preview": "preview.jpg",
+  "dark": true,
+  "layout": "bar",
+  "colors": {
+    "background": "#10182b",
+    "text": "#ffffff",
+    "text_muted": "#b7c2d8",
+    "text_faint": "#8c99b3",
+    "accent": "#f4f7ff",
+    "accent2": "#6f9cff",
+    "card": "rgba(160,190,255,0.10)",
+    "shade": "#02040a"
+  },
+  "panel": {
+    "radius": 22,
+    "opacity": 0.95,
+    "tint": 0.14,
+    "colors": [
+      "#16223d",
+      "#0d1322"
+    ],
+    "angle": 90
+  },
+  "cards": {
+    "radius": 14
+  },
+  "focus": {
+    "style": "ring",
+    "width": 4
+  },
+  "rail": {
+    "shape": "plain",
+    "size": 72
+  },
+  "backdrop": {
+    "dim": 0.55
+  }
+}

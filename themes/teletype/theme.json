@@ -1,0 +1,57 @@
+{
+  "key": "teletype",
+  "kind": "menu",
+  "name": "Teletype",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "Green letters of one width on black, all in capitals. No pictures behind it, no corners, no shadows.",
+  "tags": [
+    "Dark",
+    "Side",
+    "Retro"
+  ],
+  "playrax": ">=2.29",
+  "preview": "preview.jpg",
+  "dark": true,
+  "layout": "side",
+  "fonts": {
+    "fallback": "mono"
+  },
+  "colors": {
+    "background": "#050a06",
+    "text": "#9dffb0",
+    "text_muted": "#6fd486",
+    "text_faint": "#55a869",
+    "accent": "#d6ff5c",
+    "card": "rgba(120,255,150,0.08)",
+    "shade": "#000000",
+    "playing": "#d6ff5c",
+    "online": "#6fd486",
+    "danger": "#ff8f6b"
+  },
+  "panel": {
+    "radius": 0,
+    "opacity": 0.97,
+    "glass": false,
+    "border": 0.35,
+    "tint": 0.0,
+    "shadow": 0.0
+  },
+  "cards": {
+    "radius": 0
+  },
+  "focus": {
+    "style": "fill",
+    "grow": 1.0
+  },
+  "rail": {
+    "shape": "square",
+    "size": 64
+  },
+  "style": {
+    "capitals": true
+  },
+  "backdrop": {
+    "dim": 0.65
+  }
+}

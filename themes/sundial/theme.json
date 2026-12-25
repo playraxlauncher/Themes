@@ -1,0 +1,47 @@
+{
+  "key": "sundial",
+  "kind": "menu",
+  "name": "Sundial",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "Warm paper and ink. Cards in the light of late afternoon, for a room that is not dark.",
+  "tags": [
+    "Light",
+    "Warm",
+    "Board"
+  ],
+  "playrax": ">=2.29",
+  "preview": "preview.jpg",
+  "dark": false,
+  "layout": "board",
+  "colors": {
+    "background": "#fbf3e6",
+    "text": "#2b2118",
+    "text_muted": "#5f5042",
+    "text_faint": "#7b6a59",
+    "accent": "#b4511d",
+    "card": "rgba(120,80,30,0.08)",
+    "shade": "#1a120a",
+    "playing": "#2c7a3f",
+    "online": "#22689b",
+    "danger": "#b3261e"
+  },
+  "panel": {
+    "radius": 26,
+    "opacity": 0.97,
+    "glass_opacity": 0.88,
+    "border": 0.07,
+    "tint": 0.12,
+    "shadow": 0.4
+  },
+  "cards": {
+    "radius": 20
+  },
+  "focus": {
+    "style": "ring",
+    "width": 4
+  },
+  "backdrop": {
+    "dim": 0.6
+  }
+}

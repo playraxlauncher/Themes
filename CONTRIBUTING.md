@@ -54,7 +54,8 @@ has locked you out: Ctrl+, opens Settings under any theme, there is a Settings e
 ## Putting a theme in here
 
 1. Fork the repository and make `themes/<key>/theme.json`. [docs/writing-themes.md](docs/writing-themes.md) is about the
-   launcher and [docs/console-themes.md](docs/console-themes.md) about console mode.
+   launcher and [docs/console-themes.md](docs/console-themes.md) about console mode, and
+   [docs/menu-themes.md](docs/menu-themes.md) about the home menu.
 2. To try it, link the folder into `~/.config/playrax/themes/`. It is read again every time the theme changes.
 3. Take the preview, then run these and commit what they change:
 

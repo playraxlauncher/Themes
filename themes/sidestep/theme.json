@@ -1,0 +1,46 @@
+{
+  "key": "sidestep",
+  "kind": "menu",
+  "name": "Sidestep",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "A slim column in charcoal at the edge of the screen, with square signs and white behind what is chosen. After the quick menu of the Steam Deck.",
+  "tags": [
+    "Dark",
+    "Side",
+    "Steam Deck"
+  ],
+  "playrax": ">=2.29",
+  "preview": "preview.jpg",
+  "dark": true,
+  "layout": "side",
+  "colors": {
+    "background": "#1b1f27",
+    "text": "#f2f5f9",
+    "text_muted": "#b3bdca",
+    "text_faint": "#8793a4",
+    "accent": "#4aa8ff",
+    "card": "rgba(255,255,255,0.07)",
+    "shade": "#05070a"
+  },
+  "panel": {
+    "radius": 0,
+    "border": 0.0,
+    "opacity": 0.98,
+    "tint": 0.0,
+    "shadow": 0.8
+  },
+  "cards": {
+    "radius": 4
+  },
+  "focus": {
+    "style": "fill"
+  },
+  "rail": {
+    "shape": "square",
+    "size": 64
+  },
+  "backdrop": {
+    "dim": 0.45
+  }
+}

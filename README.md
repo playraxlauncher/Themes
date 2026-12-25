@@ -7,8 +7,9 @@ installs anything from them.
 Open **Settings → Appearance → Browse themes**, press **Install**, press **Use**. Nothing needs a restart, and
 **Remove** puts everything back.
 
-There are two kinds, and they have nothing to do with each other. A *launcher* theme dresses the window. A *console*
-theme is the whole look of console mode. You choose one of each.
+There are three kinds, and they have nothing to do with each other. A *launcher* theme dresses the window. A *console*
+theme is the whole look of console mode. A *menu* theme is the look of the menu the home button brings up over a game. You
+choose one of each.
 
 ## For the launcher
 
@@ -64,6 +65,19 @@ companies, and none has their logos, sounds or fonts in it.
 In console mode, **T** on a keyboard tries the next one, and the store for them is in its menu (**M**, or the menu button on a controller). Both keys can be changed in Settings → Controls.
 In the window, **Ctrl+T** opens a list of the installed ones.
 
+## For the home menu
+
+The menu over a running game. Playrax brings five of these itself: Runway, Sidecar, Mosaic, Axis and Porcelain.
+
+| | | |
+|---|---|---|
+| ![Harbourlight](themes/harbourlight/preview.jpg) | ![Sidestep](themes/sidestep/preview.jpg) | ![Beacon](themes/beacon/preview.jpg) |
+| **Harbourlight**, after the PS5 | **Sidestep**, after the Steam Deck | **Beacon**, after the Xbox Series X |
+| ![Longwave](themes/longwave/preview.jpg) | ![Pocket](themes/pocket/preview.jpg) | ![Nightmarket](themes/nightmarket/preview.jpg) |
+| **Longwave**, after the PS3 | **Pocket**, after the Switch | **Nightmarket** – neon on ink |
+| ![Teletype](themes/teletype/preview.jpg) | ![Sundial](themes/sundial/preview.jpg) | |
+| **Teletype** – green letters of one width | **Sundial** – warm paper, for a bright room | |
+
 ## Make one
 
 A theme is a folder with a `theme.json` in it, and says only what it changes:
@@ -76,6 +90,7 @@ Put it in `~/.config/playrax/themes/forest/` and it is in **Settings → Appeara
 
 * [docs/writing-themes.md](docs/writing-themes.md) – themes for the launcher
 * [docs/console-themes.md](docs/console-themes.md) – themes for console mode
+* [docs/menu-themes.md](docs/menu-themes.md) – themes for the menu over a game
 * [docs/publishing.md](docs/publishing.md) – hosting a source of your own
 * [CONTRIBUTING.md](CONTRIBUTING.md) – getting a theme in here, or having your source listed
 

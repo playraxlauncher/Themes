@@ -32,7 +32,7 @@ A source is one JSON file at any address, with the archives wherever it says the
 }
 ```
 
-Paths are found next to the index. `kind` is `launcher` or `console`. `sha256` is optional, and Playrax refuses an
+Paths are found next to the index. `kind` is `launcher`, `console` or `menu`. `sha256` is optional, and Playrax refuses an
 archive that does not match it. People follow it from **Browse themes → Sources**; the path of an `index.json` on the
 same machine works too, which is the way to try it.
 

@@ -41,11 +41,23 @@ CONSOLE = {
     "details": {"size", "align", "logo", "info", "hints", "capitals"},
     "motion": {"time"},
 }
+MENU = {
+    "colors": {"background", "text", "text_muted", "text_faint", "accent", "accent2", "card", "shade", "playing", "online", "danger"},
+    "panel": {"opacity", "radius", "border", "shadow", "glass", "glass_opacity", "tint", "colors", "angle"},
+    "cards": {"radius"},
+    "focus": {"style", "width", "grow"},
+    "rail": {"shape", "size", "words"},
+    "backdrop": {"dim", "art"},
+    "style": {"accent", "light", "capitals", "clock"},
+    "motion": {"pace"},
+}
+MENU_LAYOUTS = {"side", "bar", "board", "cross"}
+MENU_WORDS = {("focus", "style"): {"ring", "fill", "glow", "line"}, ("rail", "shape"): {"round", "square", "plain"}, ("rail", "words"): {"chosen", "all", "none"}, ("style", "accent"): {"own", "game"}}
 LAYOUTS = {"grid", "shelf", "wheel", "list", "cross", "tiles", "strip", "home", "blades", "dock", "channels", "capsules"}
 MOVES = {"none", "ribbon", "currents", "motes", "embers", "glow", "rings", "lines"}
 ABOUT = {"key", "kind", "name", "version", "author", "description", "tags", "playrax", "preview", "license", "homepage",
          "dark", "extends", "fonts", "colors"}
-FONTS = {"sans", "mono", "display", "files"}
+FONTS = {"sans", "mono", "display", "files", "fallback"}
 
 #: The least contrast words may have with what is behind them. 4.5 is what the
 #: web's guidelines ask of ordinary text and 3 of large or unimportant text.
@@ -133,8 +145,8 @@ def check(folder: Path) -> list[str]:
     if not re.fullmatch(r"\d+\.\d+\.\d+", str(theme.get("version"))):
         problems.append(f"{name}: {theme.get('version')!r} is not a version like 1.0.0")
     kind = theme.get("kind", "launcher")
-    if kind not in ("launcher", "console"):
-        return [*problems, f"{name}: kind is launcher or console, not {kind!r}"]
+    if kind not in ("launcher", "console", "menu"):
+        return [*problems, f"{name}: kind is launcher, console or menu, not {kind!r}"]
 
     def known(said, allowed: set[str], where: str) -> None:
         for odd in sorted(set(said or {}) - allowed):
@@ -149,7 +161,7 @@ def check(folder: Path) -> list[str]:
             problems.append(f"{name}: {key} is {value!r}, which is not #rrggbb or rgba(r, g, b, a)")
     if any(c is None for c in colours.values()):
         return problems
-    known(said, COLORS if kind == "launcher" else CONSOLE["colors"], "colour")
+    known(said, COLORS if kind == "launcher" else (CONSOLE if kind == "console" else MENU)["colors"], "colour")
 
     if kind == "launcher":
         known(theme, ABOUT | {"metrics", "style", "backdrop", "qss", "qss_file", "assets", "layout", "shell", "sketch"}, "setting")
@@ -172,6 +184,21 @@ def check(folder: Path) -> list[str]:
             for state in ("accent", "success", "warning", "danger"):
                 if state in colours:
                     _reads(problems, name, f"{state} on base", colours[state], base, 3.0)
+    elif kind == "menu":
+        known(theme, ABOUT | {"layout", *MENU}, "setting")
+        for part, names in MENU.items():
+            known(theme.get(part), names, f"part of {part}")
+        if theme.get("layout", "bar") not in MENU_LAYOUTS:
+            problems.append(f"{name}: layout is one of {sorted(MENU_LAYOUTS)}")
+        for (part, one), words in MENU_WORDS.items():
+            if (theme.get(part) or {}).get(one, min(words)) not in words:
+                problems.append(f"{name}: {one} of {part} is one of {sorted(words)}")
+        pictures = []
+        if "background" in colours:
+            papers = [colours["background"], *filter(None, map(colour, (theme.get("panel") or {}).get("colors") or []))]
+            for ink, least in {**READABLE, "accent": 3.0, "playing": 3.0, "online": 3.0, "danger": 3.0}.items():
+                for paper in papers if ink in colours else []:
+                    _reads(problems, name, f"{ink} on background", colours[ink], paper, least)
     else:
         known(theme, ABOUT | {"layout", *CONSOLE}, "setting")
         for part, names in CONSOLE.items():
