@@ -1,0 +1,53 @@
+{
+  "key": "pocket",
+  "kind": "menu",
+  "name": "Pocket",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "Light grey and flat, with a red and a blue. Square covers and round signs. After the menus of the Nintendo Switch.",
+  "tags": [
+    "Light",
+    "Bar",
+    "Nintendo Switch"
+  ],
+  "playrax": ">=2.29",
+  "preview": "preview.jpg",
+  "dark": false,
+  "extends": "porcelain",
+  "layout": "bar",
+  "colors": {
+    "background": "#ebebeb",
+    "text": "#2d2d2d",
+    "text_muted": "#555555",
+    "text_faint": "#717171",
+    "accent": "#0a6fc2",
+    "accent2": "#d6001c",
+    "card": "rgba(0,0,0,0.07)",
+    "shade": "#101010",
+    "playing": "#137a43",
+    "online": "#0a6fc2",
+    "danger": "#c4001a"
+  },
+  "panel": {
+    "radius": 8,
+    "opacity": 0.98,
+    "glass": false,
+    "tint": 0.0,
+    "border": 0.1,
+    "shadow": 0.5
+  },
+  "cards": {
+    "radius": 4
+  },
+  "focus": {
+    "style": "ring",
+    "width": 5
+  },
+  "rail": {
+    "shape": "round",
+    "size": 80
+  },
+  "backdrop": {
+    "dim": 0.45
+  }
+}

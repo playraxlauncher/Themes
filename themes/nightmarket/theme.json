@@ -1,0 +1,49 @@
+{
+  "key": "nightmarket",
+  "kind": "menu",
+  "name": "Nightmarket",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "Neon on ink. Pink into cyan round everything that is chosen, and corners cut nearly square.",
+  "tags": [
+    "Dark",
+    "Neon",
+    "Board"
+  ],
+  "playrax": ">=2.29",
+  "preview": "preview.jpg",
+  "dark": true,
+  "layout": "board",
+  "colors": {
+    "background": "#0d0818",
+    "text": "#fdf4ff",
+    "text_muted": "#cbb6dd",
+    "text_faint": "#a08bb8",
+    "accent": "#ff4fb4",
+    "accent2": "#38e1ff",
+    "card": "rgba(255,79,180,0.09)",
+    "shade": "#07030f",
+    "playing": "#38e1ff"
+  },
+  "panel": {
+    "radius": 10,
+    "opacity": 0.95,
+    "border": 0.18,
+    "tint": 0.1,
+    "colors": [
+      "#1d0b33",
+      "#0b1230"
+    ],
+    "angle": 35
+  },
+  "cards": {
+    "radius": 6
+  },
+  "focus": {
+    "style": "ring",
+    "width": 5
+  },
+  "backdrop": {
+    "dim": 0.72
+  }
+}

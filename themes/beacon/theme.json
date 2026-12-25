@@ -1,0 +1,46 @@
+{
+  "key": "beacon",
+  "kind": "menu",
+  "name": "Beacon",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "Black, with one green and nothing round. What is chosen has a bar of light beside it. After the guide of the Xbox Series.",
+  "tags": [
+    "Dark",
+    "Side",
+    "Xbox"
+  ],
+  "playrax": ">=2.29",
+  "preview": "preview.jpg",
+  "dark": true,
+  "layout": "side",
+  "colors": {
+    "background": "#0e100f",
+    "text": "#ffffff",
+    "text_muted": "#b8beb9",
+    "text_faint": "#8a928c",
+    "accent": "#5ec95e",
+    "card": "rgba(255,255,255,0.08)",
+    "shade": "#000000"
+  },
+  "panel": {
+    "radius": 14,
+    "border": 0.06,
+    "opacity": 0.97,
+    "tint": 0.08
+  },
+  "cards": {
+    "radius": 8
+  },
+  "focus": {
+    "style": "ring",
+    "width": 4
+  },
+  "rail": {
+    "shape": "square",
+    "size": 66
+  },
+  "backdrop": {
+    "dim": 0.58
+  }
+}

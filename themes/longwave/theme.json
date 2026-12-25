@@ -1,0 +1,42 @@
+{
+  "key": "longwave",
+  "kind": "menu",
+  "name": "Longwave",
+  "version": "1.0.0",
+  "author": "Playrax",
+  "description": "Thin letters and a line of light over the darkened game, with a row of signs and a column under the one that is chosen. After the menu of the PlayStation 3.",
+  "tags": [
+    "Dark",
+    "Cross",
+    "PlayStation 3"
+  ],
+  "playrax": ">=2.29",
+  "preview": "preview.jpg",
+  "dark": true,
+  "extends": "axis",
+  "layout": "cross",
+  "colors": {
+    "background": "#0b0a14",
+    "text": "#ffffff",
+    "text_muted": "#c1bed6",
+    "text_faint": "#9995b3",
+    "accent": "#a99cff",
+    "shade": "#0d0a1c"
+  },
+  "focus": {
+    "style": "glow"
+  },
+  "rail": {
+    "shape": "plain",
+    "size": 88
+  },
+  "style": {
+    "light": true
+  },
+  "backdrop": {
+    "dim": 0.78
+  },
+  "cards": {
+    "radius": 6
+  }
+}
