@@ -108,6 +108,14 @@ tools/               build_index.py, check_themes.py, check_source.py, shoot.py 
 tests/               test_themes.py, and drive.py, which opens a theme's window and presses everything in it
 ```
 
+## Made with AI
+
+Playrax and the themes here are made with the help of AI. Today that is Claude, by Anthropic, through Claude Code. Before it, Grok (xAI) and
+DeepSeek were used. They write code, texts and tests; Swight decides what is made and tries it out.
+
+Since 22 December 2026 every commit an AI had a part in says so with a `Co-Authored-By` line. Older ones do not say it, and
+AI was used for many of them as well.
+
 ## Licence
 
 GPL-3.0-or-later. Every picture is drawn by `tools/draw_art.py`. The fonts are Noto and JetBrains Mono, cut down to the
