@@ -30,7 +30,7 @@ INDEX = REPO / "index.json"
 SOURCES = REPO / "sources.json"
 
 NAME = "Playrax Themes"
-DESCRIPTION = "The official source of themes for Playrax: looks for the launcher, for console mode, and for the menu over a game."
+DESCRIPTION = "The official source of themes for Playrax: looks for the launcher, for console mode, and for what is laid over a game."
 HOMEPAGE = "https://github.com/playraxlauncher/Themes"
 
 

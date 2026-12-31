@@ -7,9 +7,9 @@ installs anything from them.
 Open **Settings → Appearance → Browse themes**, press **Install**, press **Use**. Nothing needs a restart, and
 **Remove** puts everything back.
 
-There are three kinds, and they have nothing to do with each other. A *launcher* theme dresses the window. A *console*
-theme is the whole look of console mode. A *menu* theme is the look of the menu the home button brings up over a game. You
-choose one of each.
+There are four kinds, and they have nothing to do with each other. A *launcher* theme dresses the window. A *console*
+theme is the whole look of console mode. A *menu* theme is the look of the menu a controller's home button brings up over a
+game, and an *overlay* theme that of what the keyboard brings up there (Shift+Tab). You choose one of each.
 
 ## For the launcher
 
@@ -78,6 +78,11 @@ The menu over a running game. Playrax brings five of these itself: Runway, Sidec
 | ![Teletype](themes/teletype/preview.jpg) | ![Sundial](themes/sundial/preview.jpg) | |
 | **Teletype** – green letters of one width | **Sundial** – warm paper, for a bright room | |
 
+## For the keyboard's overlay
+
+Playrax brings five itself, each laid out differently: Workbench, Ribbon, Drawer, Dashboard and Station. None are in this
+repository yet; [docs/overlay-themes.md](docs/overlay-themes.md) says how to write one.
+
 ## Make one
 
 A theme is a folder with a `theme.json` in it, and says only what it changes:
@@ -91,6 +96,7 @@ Put it in `~/.config/playrax/themes/forest/` and it is in **Settings → Appeara
 * [docs/writing-themes.md](docs/writing-themes.md) – themes for the launcher
 * [docs/console-themes.md](docs/console-themes.md) – themes for console mode
 * [docs/menu-themes.md](docs/menu-themes.md) – themes for the menu over a game
+* [docs/overlay-themes.md](docs/overlay-themes.md) – themes for the keyboard's overlay
 * [docs/publishing.md](docs/publishing.md) – hosting a source of your own
 * [CONTRIBUTING.md](CONTRIBUTING.md) – getting a theme in here, or having your source listed
 

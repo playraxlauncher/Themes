@@ -127,7 +127,7 @@ from PySide6.QtWidgets import QApplication
 app = QApplication([])
 from pathlib import Path
 from playrax.core import paths
-from playrax.ui import console_theme, menu_theme, theme, themepack
+from playrax.ui import console_theme, menu_theme, overlay_theme, theme, themepack
 paths.THEMES_DIR = Path(sys.argv[2])
 looks, consoles = theme.all_presets(), console_theme.everything()
 print(json.dumps({
@@ -135,6 +135,7 @@ print(json.dumps({
     "styles": {k: list(v) for k, v in theme.STYLES.items()},
     "console": {k: list(v) for k, v in console_theme.DEFAULTS.items()}, "layouts": list(console_theme.LAYOUTS),
     "menu": {k: list(v) for k, v in menu_theme.DEFAULTS.items()}, "menu_layouts": list(menu_theme.LAYOUTS), "menus": sorted(set(menu_theme.everything()) - set(menu_theme.PRESETS)),
+    "overlay_layouts": list(overlay_theme.LAYOUTS), "overlays": sorted(set(overlay_theme.everything()) - set(overlay_theme.PRESETS)),
     "launcher": sorted(set(looks) - set(theme.PRESETS)), "consoles": sorted(set(consoles) - set(console_theme.PRESETS)),
 }))
 """
@@ -161,10 +162,11 @@ def test_the_checker_knows_what_playrax_knows(playrax):
     assert set(playrax["layouts"]) == check_themes.LAYOUTS
     assert {k: set(v) for k, v in playrax["menu"].items()} == check_themes.MENU
     assert set(playrax["menu_layouts"]) == check_themes.MENU_LAYOUTS
+    assert set(playrax["overlay_layouts"]) == check_themes.OVERLAY_LAYOUTS
 
 
 def test_playrax_reads_every_one_of_them(playrax):
-    assert sorted(playrax["launcher"] + playrax["consoles"] + playrax["menus"]) == THEMES
+    assert sorted(playrax["launcher"] + playrax["consoles"] + playrax["menus"] + playrax["overlays"]) == THEMES
     assert len(playrax["launcher"]) >= 5 and len(playrax["consoles"]) >= 5 and len(playrax["menus"]) >= 5
 
 

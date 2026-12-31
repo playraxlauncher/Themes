@@ -1,7 +1,7 @@
 # Writing a theme for the home menu
 
 The home button of a controller brings up a menu over the game that is running. It has themes of its own, with
-`"kind": "menu"`. They have nothing to do with console mode's. They live in the same folder, `~/.config/playrax/themes`.
+`"kind": "menu"`. They have nothing to do with console mode's, or with the [keyboard overlay's](overlay-themes.md). They live in the same folder, `~/.config/playrax/themes`.
 There is no code in one, and there cannot be. The last entry but one under Power in the menu goes to the next theme, whatever a
 theme says, so nobody is stuck with one.
 

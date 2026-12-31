@@ -52,6 +52,7 @@ MENU = {
     "motion": {"pace"},
 }
 MENU_LAYOUTS = {"side", "bar", "board", "cross"}
+OVERLAY_LAYOUTS = {"windows", "ribbon", "drawer", "board", "station"}      # a theme for the keyboard's overlay has the menu's parts
 MENU_WORDS = {("focus", "style"): {"ring", "fill", "glow", "line"}, ("rail", "shape"): {"round", "square", "plain"}, ("rail", "words"): {"chosen", "all", "none"}, ("style", "accent"): {"own", "game"}}
 LAYOUTS = {"grid", "shelf", "wheel", "list", "cross", "tiles", "strip", "home", "blades", "dock", "channels", "capsules"}
 MOVES = {"none", "ribbon", "currents", "motes", "embers", "glow", "rings", "lines"}
@@ -145,8 +146,8 @@ def check(folder: Path) -> list[str]:
     if not re.fullmatch(r"\d+\.\d+\.\d+", str(theme.get("version"))):
         problems.append(f"{name}: {theme.get('version')!r} is not a version like 1.0.0")
     kind = theme.get("kind", "launcher")
-    if kind not in ("launcher", "console", "menu"):
-        return [*problems, f"{name}: kind is launcher, console or menu, not {kind!r}"]
+    if kind not in ("launcher", "console", "menu", "overlay"):
+        return [*problems, f"{name}: kind is launcher, console, menu or overlay, not {kind!r}"]
 
     def known(said, allowed: set[str], where: str) -> None:
         for odd in sorted(set(said or {}) - allowed):
@@ -184,12 +185,13 @@ def check(folder: Path) -> list[str]:
             for state in ("accent", "success", "warning", "danger"):
                 if state in colours:
                     _reads(problems, name, f"{state} on base", colours[state], base, 3.0)
-    elif kind == "menu":
+    elif kind in ("menu", "overlay"):
         known(theme, ABOUT | {"layout", *MENU}, "setting")
         for part, names in MENU.items():
             known(theme.get(part), names, f"part of {part}")
-        if theme.get("layout", "bar") not in MENU_LAYOUTS:
-            problems.append(f"{name}: layout is one of {sorted(MENU_LAYOUTS)}")
+        layouts = MENU_LAYOUTS if kind == "menu" else OVERLAY_LAYOUTS
+        if theme.get("layout", "bar" if kind == "menu" else "windows") not in layouts:
+            problems.append(f"{name}: layout is one of {sorted(layouts)}")
         for (part, one), words in MENU_WORDS.items():
             if (theme.get(part) or {}).get(one, min(words)) not in words:
                 problems.append(f"{name}: {one} of {part} is one of {sorted(words)}")
