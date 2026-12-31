@@ -75,6 +75,7 @@ Where there is a choice instead of a number. The first is what Playrax does by i
 |---|---|
 | `sidebar` | `panel` · `floating`, a card with room round it · `plain`, no surface of its own |
 | `side` | `left` · `right` |
+| `navigation` | Where the pages of extensions are: `library`, beside the logo · `top`, in a bar over the page (Playrax 2.59) |
 | `rows` | What being chosen looks like in a list: `tint` · `solid` · `outline` · `line` |
 | `buttons` | `soft` · `outline` · `flat` · `raised` |
 | `primary` | The button that matters, and Play: `solid` · `gradient` · `outline` |
@@ -123,6 +124,27 @@ QWidget[extension="achievements"] QLabel[role="title"] { color: #d6b166; }
 ```
 
 An extension can say in its manifest that it keeps a look of its own. Then your theme leaves it alone.
+
+## options
+
+A theme can have settings of its own. They are behind a gear on its card in **Settings → Appearance**, and need no code:
+each one says what it changes of `style`, `metrics` and `colors`. This needs Playrax 2.59.
+
+```json
+"options": [
+  {"key": "corners", "name": {"en": "Corners", "es": "Esquinas"}, "default": "round",
+   "choices": [
+     {"value": "round", "name": "Round"},
+     {"value": "square", "name": "Square", "set": {"metrics": {"radius": 0, "radius_small": 0, "radius_large": 0}}}
+   ]},
+  {"key": "right", "name": "Library on the right", "hint": "For a screen that is looked at from the right.",
+   "default": false, "set": {"style": {"side": "right"}}}
+]
+```
+
+A setting with `choices` is a list to choose from. One without is a switch, and `set` is what turning it on changes. A
+name or a hint is one string, or one for each language. A `layout.py` can ask for what was chosen: after
+`from playrax.api import theme`, that is `theme.current().opt("right", False)`.
 
 ## The drawing in Settings
 

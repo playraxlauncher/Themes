@@ -24,7 +24,7 @@ COLORS = {"base", "surface", "raised", "elevated", "input", "accent", "accent2",
 METRICS = {"radius", "radius_small", "radius_large", "border_width", "padding_x", "padding_y", "control_height",
            "scrollbar", "font_size", "font_size_small", "font_size_title", "row_height", "icon_weight", "hero_height",
            "sidebar_width", "hero_margin", "sidebar_margin", "letter_spacing"}
-STYLES = {"sidebar": {"panel", "floating", "plain"}, "side": {"left", "right"},
+STYLES = {"sidebar": {"panel", "floating", "plain"}, "side": {"left", "right"}, "navigation": {"library", "top"},
           "rows": {"tint", "solid", "outline", "line"}, "buttons": {"soft", "outline", "flat", "raised"},
           "primary": {"solid", "gradient", "outline"}, "tabs": {"pills", "underline", "segments"},
           "hero": {"full", "framed"}, "headings": {"upper", "plain"}, "rule": {"fade", "line", "short", "none"}}
@@ -165,7 +165,7 @@ def check(folder: Path) -> list[str]:
     known(said, COLORS if kind == "launcher" else (CONSOLE if kind == "console" else MENU)["colors"], "colour")
 
     if kind == "launcher":
-        known(theme, ABOUT | {"metrics", "style", "backdrop", "qss", "qss_file", "assets", "layout", "shell", "sketch"}, "setting")
+        known(theme, ABOUT | {"metrics", "style", "backdrop", "qss", "qss_file", "assets", "layout", "shell", "sketch", "options"}, "setting")
         problems += sketched(name, theme.get("sketch"))
         known(theme.get("metrics"), METRICS, "metric")
         known(theme.get("style"), set(STYLES), "style")
