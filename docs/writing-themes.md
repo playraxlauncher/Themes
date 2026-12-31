@@ -204,6 +204,9 @@ What else there is, since Playrax 2.11:
 * `host.sources()` is where the games are from, stores included, and `host.source(game)` says which of them one belongs to.
 * `news(host, games, done, until=self)` asks Steam what was written about some games lately. `done` gets a list with `title`,
   `when`, `words`, `url`, `game` and `picture`, a file that `c.file(box, picture)` paints on a `Canvas`. Needs Playrax 2.13.
+* `activity(host, game, done, until=self)` gives everything posted about one game: `done` gets a list with `title`, `when`,
+  `words`, `body`, `url`, `kind` and `picture`, an address that `activity_picture(post, done, until=self)` turns into a
+  file. `activity_view(host, game)` is the launcher's own list of it as a widget, for your own game page. Needs Playrax 2.61.
 * `Section(title, [], heading=200, alone=True)` is a part of a wall that is only its heading, painted by you.
 * `Canvas(host, paint)` is a page that is one painting, for a game's page mostly: `host.set_game_page(canvas)`. In `paint(c)`
   use `c.picture(box, "hero")`, `c.para(box, words, 14, "#fff")` and `c.hot(box, run)` for what can be pressed, and return
