@@ -34,6 +34,9 @@ python3 tools/shoot.py <key>                             # the preview. Open it 
 python3 -m pytest -k "<key>"                             # opens its window and presses everything
 ```
 
+`shoot.py` gives every theme other games, from the list in it. The artwork is fetched into `tools/.art` and never committed. Keep the games
+varied, and do not use Luanti in pictures.
+
 Look at the picture before you say a theme is done. A dialog, a menu, a disabled button and a game without a cover are where
 most of them go wrong.
 
