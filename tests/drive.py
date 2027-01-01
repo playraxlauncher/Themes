@@ -224,7 +224,7 @@ def drive(theme: str, home: str) -> dict:
     wait(0.05)
     window.grab()
     found["stock"] = (window._shell_id == "" and window.library_panel.isVisible() and window.game_view.isVisible()
-                      and window.splitter.count() == 2 and window.notices.parentWidget() is window.right)
+                      and window.splitter.count() == 2 and window.notices.isVisible() and window.isAncestorOf(window.notices))      # the bell: in its corner or in the bar
     return {**found, "problems": sorted(set(problems))}
 
 
