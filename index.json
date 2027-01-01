@@ -2,6 +2,7 @@
   "name": "Playrax Themes",
   "description": "The official source of themes for Playrax: looks for the launcher, for console mode, and for what is laid over a game.",
   "homepage": "https://github.com/playraxlauncher/Themes",
+  "downloads": "downloads.json",
   "themes": [
     {
       "id": "afterglow",
@@ -31,6 +32,7 @@
         }
       },
       "download": "dist/afterglow-1.0.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/afterglow-1.0.1/afterglow-1.0.1.zip",
       "sha256": "d3e2277f48e4b2f3379ae06843b3bf1701b1f535292fea0f2c55cf3b4f91a560",
       "size": 1419
     },
@@ -61,6 +63,7 @@
         }
       },
       "download": "dist/arcade-1.0.2.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/arcade-1.0.2/arcade-1.0.2.zip",
       "sha256": "6eb23a470f1466898e687938722828c517bd885f2f43242519465ea5bb3ee45b",
       "size": 816746
     },
@@ -91,6 +94,7 @@
         }
       },
       "download": "dist/aurora-1.0.2.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/aurora-1.0.2/aurora-1.0.2.zip",
       "sha256": "eac7c0dd787a930ab08aa8e91313214b0b894da209f6d8afaba6caee0ab9d877",
       "size": 122977
     },
@@ -123,6 +127,7 @@
       },
       "code": true,
       "download": "dist/bazaar-3.3.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/bazaar-3.3.1/bazaar-3.3.1.zip",
       "sha256": "3f1ae432dab167e13290f511a61f05a7d46b82b7e9f468be36fe567c5ed61d19",
       "size": 5560
     },
@@ -154,6 +159,7 @@
         }
       },
       "download": "dist/beacon-1.0.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/beacon-1.0.1/beacon-1.0.1.zip",
       "sha256": "e3158776b6a4129a4f034310f0714671c93fc2894c13640344ba65383fc88c50",
       "size": 1127
     },
@@ -185,6 +191,7 @@
         }
       },
       "download": "dist/bigscreen-2.0.2.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/bigscreen-2.0.2/bigscreen-2.0.2.zip",
       "sha256": "d52c1284757696e7f40b7950e5493c0a44b13d5de284a645ae90dd833a54d4c9",
       "size": 1273
     },
@@ -215,6 +222,7 @@
         }
       },
       "download": "dist/blades-2.0.2.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/blades-2.0.2/blades-2.0.2.zip",
       "sha256": "bc7bf1392db39ab77d5c2571b9efbb9d1672eaed1f44e4a360c3c1490c3dc438",
       "size": 1301
     },
@@ -246,6 +254,7 @@
         }
       },
       "download": "dist/blossom-1.0.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/blossom-1.0.1/blossom-1.0.1.zip",
       "sha256": "4efec6c8c077f43eeed8cd2640b201371e07d78a9cfcbf15e974285843caf823",
       "size": 316498
     },
@@ -277,6 +286,7 @@
         }
       },
       "download": "dist/cartridge-1.0.2.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/cartridge-1.0.2/cartridge-1.0.2.zip",
       "sha256": "cff72b7dde9ce5cc488438e8afc2fd7deb6de287f7227c1505f053ded73d2a0d",
       "size": 95490
     },
@@ -308,6 +318,7 @@
         }
       },
       "download": "dist/channels-2.0.2.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/channels-2.0.2/channels-2.0.2.zip",
       "sha256": "4eb5216ceaacf887db1de4de6c5f7c03c6857cac50f0433a1144d4153054d3d2",
       "size": 1255
     },
@@ -338,6 +349,7 @@
         }
       },
       "download": "dist/cinema-1.0.2.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/cinema-1.0.2/cinema-1.0.2.zip",
       "sha256": "ca7a29d1c35a7a949bcfedf1c24cdbd8d34f35d62c23dfc7d66f5f6848bc87a4",
       "size": 182161
     },
@@ -369,6 +381,7 @@
         }
       },
       "download": "dist/crossbar-2.0.2.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/crossbar-2.0.2/crossbar-2.0.2.zip",
       "sha256": "60dc208627051c4284c12b18e3d83f01133af7dcb8d8238b7e6e26982aac152b",
       "size": 1245
     },
@@ -400,6 +413,7 @@
         }
       },
       "download": "dist/dock-2.0.2.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/dock-2.0.2/dock-2.0.2.zip",
       "sha256": "d43e09bf70f6d24243ff15d4696e66d4e8143eedde2ed6abc384d7f0029715d2",
       "size": 1164
     },
@@ -431,6 +445,7 @@
         }
       },
       "download": "dist/fern-1.0.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/fern-1.0.1/fern-1.0.1.zip",
       "sha256": "282da345a8ed683755bc3c142b1506a5f2ae76f53de04cec5db17b9a64ae7ffb",
       "size": 542433
     },
@@ -462,6 +477,7 @@
         }
       },
       "download": "dist/fjord-1.0.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/fjord-1.0.1/fjord-1.0.1.zip",
       "sha256": "d2ea1735314a9bb574779d3868c6f192f10ff68bb7b7bb84c8c6e939ebca6782",
       "size": 33927
     },
@@ -494,6 +510,7 @@
       },
       "code": true,
       "download": "dist/frostgate-3.3.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/frostgate-3.3.1/frostgate-3.3.1.zip",
       "sha256": "e7fa7737632b21d604fc03dccddd1a11165ee8fd7b84356420865f64e198235e",
       "size": 6850
     },
@@ -525,6 +542,7 @@
         }
       },
       "download": "dist/graphite-1.0.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/graphite-1.0.1/graphite-1.0.1.zip",
       "sha256": "03e3b5a1f83df7c1f8af7743efb3ecd268ad709a372589b62a5c38923c9851df",
       "size": 1317
     },
@@ -556,6 +574,7 @@
         }
       },
       "download": "dist/harbourlight-1.0.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/harbourlight-1.0.1/harbourlight-1.0.1.zip",
       "sha256": "4db9ac9555509aeb08fe5e5729e32d643bbc0dcaadc171eb4de625283c2631cf",
       "size": 1170
     },
@@ -586,6 +605,7 @@
         }
       },
       "download": "dist/jade-2.0.2.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/jade-2.0.2/jade-2.0.2.zip",
       "sha256": "3ddc0728c42f4a26201f8679b85b6765adf86d0846ae133e5c89dda937896c22",
       "size": 1204
     },
@@ -617,6 +637,7 @@
         }
       },
       "download": "dist/longwave-1.0.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/longwave-1.0.1/longwave-1.0.1.zip",
       "sha256": "16f9387a267c275bd53f60bd60536ac5262c5519388d6ecb836b17112f9e9467",
       "size": 1144
     },
@@ -647,6 +668,7 @@
         }
       },
       "download": "dist/lumen-2.0.2.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/lumen-2.0.2/lumen-2.0.2.zip",
       "sha256": "ec31eb98f0e7d573ee5a5f27f26afb0d21a6d1e7cb7f96bdddb6d27c24915ca3",
       "size": 1206
     },
@@ -679,6 +701,7 @@
       },
       "code": true,
       "download": "dist/monolith-3.3.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/monolith-3.3.1/monolith-3.3.1.zip",
       "sha256": "94b824d2bb282d5084303794eee05543661af4ed63d5018b295a2b0ba5844465",
       "size": 9999
     },
@@ -711,6 +734,7 @@
       },
       "code": true,
       "download": "dist/nebula-3.3.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/nebula-3.3.1/nebula-3.3.1.zip",
       "sha256": "6aa206ae30813dfa47ab1311628ef2dfec26c6d9156d16a78247f9aa11fb07c4",
       "size": 20966
     },
@@ -742,6 +766,7 @@
         }
       },
       "download": "dist/nightmarket-1.0.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/nightmarket-1.0.1/nightmarket-1.0.1.zip",
       "sha256": "d46e5869e6d39c3ad0d7a961ff3af7d4bcf4d6707e374f7c18116f4e7454fba3",
       "size": 1140
     },
@@ -774,6 +799,7 @@
       },
       "code": true,
       "download": "dist/otter-3.3.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/otter-3.3.1/otter-3.3.1.zip",
       "sha256": "7b73341b07303bfa0bad07b9acd1a9cd7110caed79d7b4fcfb45e2e51c1acafd",
       "size": 6192
     },
@@ -805,6 +831,7 @@
         }
       },
       "download": "dist/paper-1.0.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/paper-1.0.1/paper-1.0.1.zip",
       "sha256": "b3631b08249fb6df0eba2b8c6b57e1971e42bd85f6e574db09465ce9db8c688b",
       "size": 291954
     },
@@ -836,6 +863,7 @@
         }
       },
       "download": "dist/phosphor-1.0.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/phosphor-1.0.1/phosphor-1.0.1.zip",
       "sha256": "295029c501b1db9aa3f9a22e09c609223f31d3d64de6282eafede67db200673e",
       "size": 95812
     },
@@ -867,6 +895,7 @@
         }
       },
       "download": "dist/pocket-1.0.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/pocket-1.0.1/pocket-1.0.1.zip",
       "sha256": "9454028795e34b6168af10189342424c82db4295338f293c5aacb8707348424f",
       "size": 1172
     },
@@ -898,6 +927,7 @@
         }
       },
       "download": "dist/sidestep-1.0.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/sidestep-1.0.1/sidestep-1.0.1.zip",
       "sha256": "60b238503dcf1aeea09fdaa8f9bb6e8f8e6b2e29c4d1b3fb13214a8be474fc85",
       "size": 1180
     },
@@ -929,6 +959,7 @@
         }
       },
       "download": "dist/sundial-1.0.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/sundial-1.0.1/sundial-1.0.1.zip",
       "sha256": "8edfba51eea35d9544b22c336a017442d02ce5631f07e90a77a5af2079ca1f6d",
       "size": 1124
     },
@@ -960,6 +991,7 @@
         }
       },
       "download": "dist/teletype-1.0.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/teletype-1.0.1/teletype-1.0.1.zip",
       "sha256": "182993dab594b86a8799db482ae20cb247609ee3f799b2ed3d70b701f2ffd137",
       "size": 1189
     },
@@ -990,6 +1022,7 @@
         }
       },
       "download": "dist/terminal-1.0.2.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/terminal-1.0.2/terminal-1.0.2.zip",
       "sha256": "cf52a0da7347a6af733324e513a6831783bd98c5320b429c968c0062279677e7",
       "size": 95408
     },
@@ -1020,6 +1053,7 @@
         }
       },
       "download": "dist/undertow-2.0.2.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/undertow-2.0.2/undertow-2.0.2.zip",
       "sha256": "e57d9bcfeabecb8fb797ad3836de2036b0da6866abc51fb7cfc949e033e47739",
       "size": 1249
     },
@@ -1052,6 +1086,7 @@
       },
       "code": true,
       "download": "dist/valhalla-3.3.1.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/valhalla-3.3.1/valhalla-3.3.1.zip",
       "sha256": "ad3b0296efa8033d4b653a12e183c5075ab9b4ca126c85cafabf20b414a8df1c",
       "size": 9326
     },
@@ -1084,6 +1119,7 @@
       },
       "code": true,
       "download": "dist/vapour-4.3.2.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/vapour-4.3.2/vapour-4.3.2.zip",
       "sha256": "a59b782595d37ae0f25ff8f0fd528e541e001a86064d6c281410ebd48bf17c48",
       "size": 15136
     }

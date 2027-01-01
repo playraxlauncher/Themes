@@ -1,15 +1,27 @@
 # Playrax Themes
 
-The official themes for [Playrax](https://github.com/playraxlauncher), and the source its theme store reads. It also keeps
-the list of other people's theme sources that Playrax offers. Those are marked **Unofficial**, and Playrax warns before it
-installs anything from them.
+The official themes for [Playrax](https://github.com/playraxlauncher/Playrax), a game launcher for Linux.
 
-Open **Settings → Appearance → Browse themes**, press **Install**, press **Use**. Nothing needs a restart, and
-**Remove** puts everything back.
+Install them in Playrax under **Settings → Appearance → Browse themes**, or [browse them on the
+website](https://playraxlauncher.github.io/themes.html). Changing a theme doesn't need a restart.
 
-There are four kinds, and they have nothing to do with each other. A *launcher* theme dresses the window. A *console*
-theme is the whole look of console mode. A *menu* theme is the look of the menu a controller's home button brings up over a
-game, and an *overlay* theme that of what the keyboard brings up there (Shift+Tab). You choose one of each.
+There are four kinds, and you choose one of each:
+
+- **Launcher** themes change the window
+- **Console** themes change console mode
+- **Menu** themes change the menu that opens over a game with a controller's home button
+- **Overlay** themes change the overlay that opens over a game with Shift+Tab
+
+## Themes by other people
+
+Anyone can publish themes from their own repository. Sources that follow [the rules](CONTRIBUTING.md) can be listed here, and then show
+up in Playrax and on the website. They are marked **Unofficial**, and Playrax shows a warning before it installs anything from them.
+
+- [How to publish a source](docs/publishing.md)
+- [Ask for your source to be listed](https://github.com/playraxlauncher/Themes/issues/new?template=add-a-source.yml)
+
+The themes in this repository are maintained by Swight, who decides what is added. New themes normally belong in a repository of their
+own. [CONTRIBUTING.md](CONTRIBUTING.md) explains why.
 
 ## For the launcher
 
@@ -83,48 +95,47 @@ The menu over a running game. Playrax brings five of these itself: Runway, Sidec
 Playrax brings five itself, each laid out differently: Workbench, Ribbon, Drawer, Dashboard and Station. None are in this
 repository yet; [docs/overlay-themes.md](docs/overlay-themes.md) says how to write one.
 
-## Make one
+## Making a theme
 
-A theme is a folder with a `theme.json` in it, and says only what it changes:
+A theme is a folder with a `theme.json`. It only contains what it changes:
 
 ```json
 {"key": "forest", "name": "Forest", "extends": "obsidian", "colors": {"accent": "#5fa777"}, "metrics": {"radius": 3}}
 ```
 
-Put it in `~/.config/playrax/themes/forest/` and it is in **Settings → Appearance**.
+Put it in `~/.config/playrax/themes/forest/` and it shows up in **Settings → Appearance**.
 
-* [docs/writing-themes.md](docs/writing-themes.md) – themes for the launcher
-* [docs/console-themes.md](docs/console-themes.md) – themes for console mode
-* [docs/menu-themes.md](docs/menu-themes.md) – themes for the menu over a game
-* [docs/overlay-themes.md](docs/overlay-themes.md) – themes for the keyboard's overlay
-* [docs/publishing.md](docs/publishing.md) – hosting a source of your own
-* [CLAUDE.md](CLAUDE.md) – the same in short, for an AI that helps you
-* [CONTRIBUTING.md](CONTRIBUTING.md) – getting a theme in here, or having your source listed
+- [Launcher themes](docs/writing-themes.md)
+- [Console themes](docs/console-themes.md)
+- [Menu themes](docs/menu-themes.md)
+- [Overlay themes](docs/overlay-themes.md)
+- [CLAUDE.md](CLAUDE.md), notes for AI tools
 
-One rule comes before all the others: **Settings can always be seen and pressed**, whatever a theme does, so that anybody
-can switch it off again. If a theme has locked you out, press Ctrl+, (unless you moved it to another key) or start `playrax --default-look`.
+Every theme has to keep the Settings button visible and working, so people can switch it off again. If a theme has locked you out, press
+Ctrl+, or start `playrax --default-look`.
 
-## What is where
+## Repository layout
 
 ```
-themes/<key>/        one theme: theme.json, preview.jpg, and what it ships in assets/
-index.json           the source Playrax reads      (generated)
-dist/<key>-<v>.zip   what Playrax downloads        (generated)
-sources.json         other people's sources, which Playrax offers as unofficial
-tools/               build_index.py, check_themes.py, check_source.py, shoot.py for the previews, draw_art.py for the pictures
-tests/               test_themes.py, and drive.py, which opens a theme's window and presses everything in it
+themes/<key>/        one folder per theme
+tests/, tools/       tests, checks, the preview tool and the release script
+sources.json         listed sources by other people
+index.json           what Playrax reads                 (generated)
+dist/                archives                           (generated)
+downloads.json       download counts                    (generated)
 ```
+
+After every push, a workflow rebuilds the generated files and publishes [a
+release](https://github.com/playraxlauncher/Themes/releases) for each new version. Download counts are updated once a day from those
+releases.
 
 ## Made with AI
 
-Playrax and the themes here are made with the help of AI. Today that is Claude, by Anthropic, through Claude Code. Before it, Grok (xAI) and
-DeepSeek were used. They write code, texts and tests; Swight decides what is made and tries it out.
-
-Since 22 December 2026 every commit an AI had a part in says so with a `Co-Authored-By` line. Older ones do not say it, and
-AI was used for many of them as well.
+Playrax and the themes are made with the help of AI: Claude (Anthropic) today, and Grok (xAI) and DeepSeek before it. They write code,
+texts and tests. Swight decides what gets made and tests it. Since 22 December 2026, commits that AI worked on have a `Co-Authored-By`
+line. Many older ones had AI help too, without the line.
 
 ## Licence
 
-GPL-3.0-or-later. Every picture is drawn by `tools/draw_art.py`. The fonts are Noto and JetBrains Mono, cut down to the
-letters Playrax needs, under the SIL Open Font License that is next to each of them. The game art in the previews
-belongs to the games' publishers.
+GPL-3.0-or-later. The pictures are drawn by `tools/draw_art.py`. The fonts are Noto and JetBrains Mono under the SIL Open Font License.
+Game art in the previews belongs to the games' publishers.

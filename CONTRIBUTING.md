@@ -1,113 +1,119 @@
-# Contributing a theme
+# Contributing
 
-You can put a theme in this repository, or keep your themes in your own and have them listed.
+Made a theme? Keep it in a repository of your own and have it listed here as a source. That is how nearly all themes by other
+people reach Playrax.
 
-| | Put it in here | Have your source listed |
-|---|---|---|
-| Where it is | `themes/<key>/` in this repository | In your own repository |
-| What Playrax calls it | **Official** | **Unofficial** |
-| A warning before it is installed | No | Yes, every time |
-| How to ask | A pull request | [An issue](https://github.com/playraxlauncher/Themes/issues/new?template=add-a-source.yml) |
+1. Your themes stay in your repository. You decide what goes in and when to release.
+2. You publish an `index.json`, which makes your repository a *source*.
+3. You ask for it to be listed. If it follows the rules below, it is added.
+4. From then on everyone can find it in Playrax under **Browse themes → Sources**, and on
+   [the website](https://playraxlauncher.github.io/themes.html).
 
-## Settings always stays within reach
+Listed sources are marked **Unofficial**, and Playrax shows a warning before it installs something from one. You can also skip
+the list and just give people the address of your source.
 
-This is the one rule with no exceptions. Somebody who does not like a theme gets rid of it in **Settings → Appearance**. If
-the theme took Settings away, they are stuck with it.
+## The official themes
 
-- The Settings button can be seen, has a readable icon, and does what it says when it is pressed.
-- A stylesheet does not hide, shrink, cover or empty the buttons of the window.
-- A `layout.py` shows Playrax's own `library_panel`, which has the button on it, everything in `host.entries()`, or a button
-  of its own that calls `host.open("settings")`. That button is on the screen from the start and is not inside a menu.
-- Nothing in a theme changes the settings, takes over Ctrl+, or puts the theme back on after somebody chose another.
-- A console theme leaves T and X alone. They go to the next theme.
+The themes in this repository are the ones Swight maintains. Following the rules does not get a theme in here. Swight decides
+that case by case, based on whether they like the theme, whether it adds something to the ones that are here, and whether they
+know and trust the person behind it.
 
-`tools/check_themes.py` looks for the usual ways this goes wrong, and somebody looks at the rest. If a theme from elsewhere
-has locked you out: Ctrl+, opens Settings under any theme, there is a Settings entry in the tray menu, and
-`playrax --default-look` starts Playrax in its own look.
+Most themes are better off in their own repository, where their author has full control. If you still think yours belongs here,
+[open an issue](https://github.com/playraxlauncher/Themes/issues/new/choose) with a screenshot before you open a pull request. A
+no is not a judgement of your work, and you can always have your source listed instead.
 
-## What is asked of every theme
+Fixes to the themes that are already here are welcome. See [Changing an official theme](#changing-an-official-theme).
 
-**It can be recognised**
+## Rules for listed sources
 
-- A `preview.jpg` of Playrax with the theme on, 1280x792. `python3 tools/shoot.py <key>` takes it.
-- A `name` of its own. A theme can be inspired by another program or a console. Then the description says so and the tags
-  have its name in them, and the theme itself is called something else and ships none of its logos, sounds or fonts.
-- One that is after another launcher has that launcher's window, with its own `layout.py`. Its colours on Playrax's window
-  are not enough. One that is after a console uses that console's screen, and what moves behind it.
-- A `description` of one or two sentences that says what it looks like.
-- `version`, `author`, `license`, and `tags` people would search for: light or dark, the main colour, what it is after.
+**Settings always stays within reach**
 
-**It can be read**
+People who don't like a theme switch it off in **Settings → Appearance**, so a theme must never get in the way of that. There are
+no exceptions to this rule.
 
-- Text has a contrast of at least 7 against what is behind it, muted text 4.5 and faint text 3. The checker measures it.
-- Look at a dialog, a menu, a disabled button, a game with no picture and an extension's page before you send it.
+- The Settings button is visible, has a readable icon and works.
+- A stylesheet doesn't hide, shrink, cover or empty the buttons of the window.
+- A `layout.py` shows either Playrax's own `library_panel`, which includes the button, everything from `host.entries()`, or its
+  own button that calls `host.open("settings")`. That button is visible from the start and not hidden in a menu.
+- A theme doesn't change settings, take over Ctrl+, or turn itself back on.
+- A console theme doesn't use T and X, which switch to the next theme.
 
-**It is safe**
+`tools/check_themes.py` catches the common mistakes. If you are locked out by a theme, Ctrl+, always opens Settings. You can also
+use the tray menu or start Playrax with `playrax --default-look`.
 
-- Colours, pictures and fonts are enough for nearly every theme. If yours brings a `layout.py`, that is Python and runs with
-  no sandbox. It draws a window and does nothing else: no network, no files outside the theme, no other programs.
-- A source says `"code": true` for a theme with Python in it. Playrax refuses the theme if it finds Python that was not
-  mentioned.
-- Pictures are yours or free to use. Fonts may be shipped, and have their licence next to them.
+**Presentation**
+
+- A `preview.jpg`, 1280x792, showing Playrax with the theme. `python3 tools/shoot.py <key>` creates it.
+- A name of its own. If it is inspired by another program or console, say so in the description and the tags, and don't use that
+  product's name, logos, sounds or fonts.
+- A theme modelled on another launcher recreates its layout with a `layout.py`. One modelled on a console uses that console's
+  screen and background.
+- A one or two sentence `description`, plus `version`, `author`, `license` and `tags`.
+
+**Readability**
+
+- Text contrast is at least 7:1, muted text 4.5:1 and faint text 3:1. The checker measures this.
+- Look at a dialog, a menu, a disabled button, a game without artwork and an extension page before you submit it.
+
+**Security**
+
+- Most themes only need colours, images and fonts. A `layout.py` is Python code and isn't sandboxed. It may draw the window and
+  nothing else: no network access, no files outside the theme, no other programs.
+- A theme that contains Python has `"code": true` in the index. Playrax refuses it otherwise.
+- Images are your own or free to use. Fonts come with their licence.
 - No theme is larger than 5 MB.
 
-## Putting a theme in here
+## Having your source listed
 
-1. Fork the repository and make `themes/<key>/theme.json`. [docs/writing-themes.md](docs/writing-themes.md) is about the
-   launcher and [docs/console-themes.md](docs/console-themes.md) about console mode, and
-   [docs/menu-themes.md](docs/menu-themes.md) about the home menu.
-2. To try it, link the folder into `~/.config/playrax/themes/`. It is read again every time the theme changes.
-3. Take the preview and run the check:
+1. Publish an `index.json`. The simplest way is to copy the tools from this repository: `tools/build_index.py` creates the
+   index, the archives and the checksums. [docs/publishing.md](docs/publishing.md) explains the format.
+2. Check it:
+
+   ```bash
+   python3 tools/check_source.py https://raw.githubusercontent.com/you/yours/main/index.json
+   ```
+
+3. [Ask for it to be listed](https://github.com/playraxlauncher/Themes/issues/new?template=add-a-source.yml). A bot runs the same
+   check and posts the result. If something needs fixing, fix it and edit the issue to run the check again.
+4. Someone tries the themes and makes sure Settings can still be reached. Then your source is added to
+   [`sources.json`](sources.json).
+
+If a source is turned down, you are told which rule is the reason, and you can ask again once that is fixed.
+
+We look at a source once, when it is added, and don't review every update. A source is removed if it breaks the rules, changes
+owner without notice, or has been offline for a month. You get two weeks to fix the problem first, unless the source is harmful or
+blocks Settings.
+
+## Changing an official theme
+
+1. Fork this repository and edit the theme in `themes/<key>/`. To try it, link that folder into `~/.config/playrax/themes/`. It is
+   reloaded every time the theme changes. The guides are [docs/writing-themes.md](docs/writing-themes.md),
+   [docs/console-themes.md](docs/console-themes.md), [docs/menu-themes.md](docs/menu-themes.md) and
+   [docs/overlay-themes.md](docs/overlay-themes.md).
+2. Raise `version` in `theme.json`. Without that, nobody gets the update.
+3. Take a new preview and run the checks:
 
    ```bash
    python3 tools/shoot.py <key>
    python3 tools/check_themes.py
    ```
 
-   Leave `index.json` and `dist/` alone. They are built after your change is in, and the one test that compares them with the
-   themes fails until then.
-4. Open a pull request with a screenshot in it.
-
-Raise `version` when you change a theme that is here already, or nobody will be offered the change. If you draw a picture
-with a script, put the script in `tools/draw_art.py`, so it can be drawn again at another size.
-
-### How it is decided
-
-Taste is not a reason to say no. A theme that keeps to this page, can be read and is different from the ones that are here gets in. You
-get an answer with a reason, and can change it and ask again. The rules hold for our own themes too. You stay its author and are named
-as that.
+   Don't commit `index.json` or `dist/`. They are rebuilt after the merge. Until then, the test that compares them with the
+   themes fails, which is expected.
+4. Open a pull request with a screenshot.
 
 ## Translating
 
-`locales/<code>.json` in a theme's folder has its description (`about.description`) and the names of its settings
-(`about.option.<key>`, `about.option.<key>.hint`, and `about.option.<key>.<value>` for a choice) in one language. Names of themes
-stay as they are. [The page about translating](https://playraxlauncher.github.io/docs/translating.html) has the rest.
+`locales/<code>.json` in a theme's folder holds its description (`about.description`) and the names of its settings
+(`about.option.<key>`, `about.option.<key>.hint` and `about.option.<key>.<value>`). Theme names are not translated. More on
+[the translation page](https://playraxlauncher.github.io/docs/translating.html).
 
 ## Using AI
 
-You may use it, and nobody is turned away for using it or for not using it. Three things are asked:
+AI tools are allowed. Please:
 
-- Say so: name it in the commit with a `Co-Authored-By` line, or in the pull request.
-- Read what it wrote, and be able to answer questions about it yourself.
-- Try it. "It should work" from an AI is not a test.
+- say so, either in the pull request or with a `Co-Authored-By` line in the commit
+- read and understand the code before you submit it
+- test it yourself
 
-`CLAUDE.md` in this repository has what an AI needs to know, whichever one it is.
-
-## Having your source listed
-
-1. Publish an `index.json`. A copy of this repository with your themes in it does that: `tools/build_index.py` builds the
-   index, the archives and the checksums. [docs/publishing.md](docs/publishing.md) has the format.
-2. Run the check on it:
-
-   ```bash
-   python3 tools/check_source.py https://raw.githubusercontent.com/you/yours/main/index.json
-   ```
-
-3. [Ask for it to be listed](https://github.com/playraxlauncher/Themes/issues/new?template=add-a-source.yml). The check runs
-   on your request and writes down what it found. Edit the request and it looks again.
-4. Somebody puts the themes on and looks for the way back to Settings. Then the source goes into
-   [`sources.json`](sources.json) and is under **Sources** in every Playrax.
-
-Being listed does not make a source official. We looked at it once and do not look at every update. A source comes off the
-list when it breaks one of the rules above, changes hands without a word, or has been gone for a month. You are told first and have two
-weeks to put it right. One that is harmful, or that takes Settings away, comes off at once. It can come back when the reason is gone.
+[CLAUDE.md](CLAUDE.md) has the project notes for AI tools.

@@ -35,6 +35,8 @@ SOURCES = REPO / "sources.json"
 NAME = "Playrax Themes"
 DESCRIPTION = "The official source of themes for Playrax: looks for the launcher, for console mode, and for what is laid over a game."
 HOMEPAGE = "https://github.com/playraxlauncher/Themes"
+#: Where ``tools/releases.py`` puts the archives, which is what counts the downloads. Empty for a source without releases.
+RELEASES = f"{HOMEPAGE}/releases/download"
 
 
 class OutOfDate(Exception):
@@ -104,7 +106,9 @@ def entry_for(folder: Path, check: bool) -> dict:
         # A theme that brings its own window brings Python, and the store says so.
         "code": (folder / str(theme.get("layout") or "layout.py")).is_file()
                 if theme.get("kind", "launcher") == "launcher" else False,
-        "download": f"dist/{archive.name}", "sha256": digest, "size": size,
+        "download": f"dist/{archive.name}",
+        # The same archive on the releases page. Playrax tries this one first, because GitHub counts it.
+        "release": f"{RELEASES}/{archive.stem}/{archive.name}" if RELEASES else "", "sha256": digest, "size": size,
     }
     return {k: v for k, v in entry.items() if v not in ("", [], {}, None, False)}
 
@@ -133,8 +137,8 @@ def main() -> int:
     except OutOfDate as exc:
         print(f"\n{exc} – run: python3 tools/build_index.py")
         return 1
-    text = json.dumps({"name": NAME, "description": DESCRIPTION, "homepage": HOMEPAGE, "themes": entries,
-                       "sources": others()},
+    text = json.dumps({"name": NAME, "description": DESCRIPTION, "homepage": HOMEPAGE, "downloads": "downloads.json",
+                       "themes": entries, "sources": others()},
                       indent=2, ensure_ascii=False) + "\n"
     if args.check:
         if not INDEX.exists() or INDEX.read_text(encoding="utf-8") != text:
