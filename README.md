@@ -3,7 +3,7 @@
 The official themes for [Playrax](https://github.com/playraxlauncher/Playrax), a game launcher for Linux.
 
 Install them in Playrax under **Settings → Appearance → Browse themes**, or [browse them on the
-website](https://playraxlauncher.github.io/themes.html). Changing a theme doesn't need a restart.
+website](https://playraxlauncher.com/themes.html). Changing a theme doesn't need a restart.
 
 There are four kinds, and you choose one of each:
 

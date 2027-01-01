@@ -158,7 +158,7 @@ gradient. Use a few large shapes, and leave the lowest quarter free on the left:
 
 Replaces the window outright, and is Python: `build(window, parent)` returns the widget to show. Only the theme in use
 has its layout loaded. The store tells people when a theme has one, because it runs like an extension does.
-[Replacing the layout](https://playraxlauncher.github.io/docs/layout.html) has the rest.
+[Replacing the layout](https://playraxlauncher.com/docs/layout.html) has the rest.
 
 `playrax.api.layout` has the pieces: a wall of covers, shelves, a search box, the Play button, and buttons you paint
 yourself. This is a whole window:
