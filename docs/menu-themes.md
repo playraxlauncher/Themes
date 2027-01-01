@@ -1,9 +1,7 @@
-# Writing a theme for the home menu
+# Menu themes
 
-The home button of a controller brings up a menu over the game that is running. It has themes of its own, with
-`"kind": "menu"`. They have nothing to do with console mode's, or with the [keyboard overlay's](overlay-themes.md). They live in the same folder, `~/.config/playrax/themes`.
-There is no code in one, and there cannot be. The last entry but one under Power in the menu goes to the next theme, whatever a
-theme says, so nobody is stuck with one.
+A menu theme changes the menu that opens over a running game with the controller's home button. Set `"kind": "menu"` and put the theme in
+`~/.config/playrax/themes`. Menu themes don't contain code. Users can always switch to the next theme in the menu itself, under Power.
 
 ```json
 {
@@ -17,43 +15,48 @@ theme says, so nobody is stuck with one.
 }
 ```
 
-`extends` is one of Playrax's own: `runway`, `sidecar`, `mosaic`, `axis` or `porcelain`. Lengths are in the pixels of a
-screen 1080 high and grow with the screen. Shares go from 0 to 1.
+`extends` is one of the included themes: `runway`, `sidecar`, `mosaic`, `axis` or `porcelain`. Sizes are in pixels at a screen height of 1080
+and scale with the screen. Ratios and opacities go from 0 to 1.
 
 ## layout
 
-| | |
+| Value | Description |
 |---|---|
-| `side` | A column of signs at the left edge, and the panel of the chosen one beside it |
-| `bar` | A row of signs along the foot, and the panel over the chosen one |
-| `board` | A wall of cards with what is most worth knowing on each. One that is pressed opens |
-| `cross` | A row of signs over the whole game, and what belongs to the chosen one in a column under it |
+| `side` | Column of icons on the left with the selected panel next to it |
+| `bar` | Row of icons at the bottom with the selected panel above it |
+| `board` | Grid of cards that show the most important information and open when selected |
+| `cross` | Horizontal row of icons with the contents of the selected one in a column below |
 
-The panels are the same in all four, with whatever extensions add.
+All layouts have the same panels, including those from extensions.
 
 ## colors
 
-`background` of the panels, `text`, `text_muted`, `text_faint`, `accent`, `accent2` where a ring goes from one colour into
-another, `card` for what lies on a panel, `shade` for what darkens the game, `playing` and `online` for friends, `danger`.
+- `background`: panels
+- `card`: elements on a panel
+- `text`, `text_muted`, `text_faint`: text
+- `accent`, `accent2`: accent colour, and the second colour for gradients in the focus ring
+- `shade`: colour used to darken the game
+- `playing`, `online`: status of friends
+- `danger`: destructive actions
 
-## The rest
+## Other values
 
-| | | |
+| Key | Default | Description |
 |---|---|---|
-| `panel.opacity` | 0.95 | How solid a panel is |
-| `panel.glass`, `panel.glass_opacity` | true, 0.82 | The game behind a panel is blurred where the desktop can do that (Hyprland today), and then this is how solid it is |
-| `panel.radius`, `panel.border`, `panel.shadow` | 30, 0.10, 0.6 | |
-| `panel.tint` | 0.20 | How much of a picture's colour is in a panel: the cover of a song, somebody's face, the game |
-| `panel.colors`, `panel.angle` | | Two or more colours for the panel in place of one |
-| `cards.radius` | 18 | Of covers, badges, lines and cards |
+| `panel.opacity` | 0.95 | Opacity of panels |
+| `panel.glass`, `panel.glass_opacity` | true, 0.82 | Blur the game behind panels if the desktop supports it (currently Hyprland), and the opacity in that case |
+| `panel.radius`, `panel.border`, `panel.shadow` | 30, 0.10, 0.6 | Corner radius, border and shadow of panels |
+| `panel.tint` | 0.20 | How strongly a panel is tinted by its image, such as an album cover |
+| `panel.colors`, `panel.angle` | | Two or more colours for a gradient, and its angle |
+| `cards.radius` | 18 | Corner radius of covers, badges, rows and cards |
 | `focus.style` | `ring` | `ring`, `fill`, `glow` or `line` |
-| `focus.width` | 4 | |
-| `rail.shape`, `rail.size` | `round`, 78 | Of the signs: `round`, `square` or `plain` |
-| `rail.words` | `chosen` | `all` writes under every sign of a `bar` what it is |
-| `backdrop.dim`, `backdrop.art` | 0.62, 0 | How dark the game is, and how much of its picture is laid over that |
-| `style.accent` | `own` | `game` takes the accent from the game's picture |
-| `style.light`, `style.capitals`, `style.clock` | false, false, `24` | |
+| `focus.width` | 4 | Line width of the focus |
+| `rail.shape`, `rail.size` | `round`, 78 | Shape of the icons (`round`, `square` or `plain`) and their size |
+| `rail.words` | `chosen` | `all` shows a label below every icon in the `bar` layout |
+| `backdrop.dim`, `backdrop.art` | 0.62, 0 | How much the game is darkened, and the opacity of its artwork on top |
+| `style.accent` | `own` | `game` takes the accent colour from the game's artwork |
+| `style.light`, `style.capitals`, `style.clock` | false, false, `24` | Light theme, uppercase headings, clock format |
 
-`fonts` works as in a [launcher theme](writing-themes.md), and `"fallback": "mono"` in it has all letters of one width.
+`fonts` works as in a [launcher theme](writing-themes.md). Add `"fallback": "mono"` to use a monospace font as the fallback.
 
-Words need a contrast of 7 with the background, muted ones 4.5 and faint ones 3. `python3 tools/check_themes.py` measures it.
+The contrast ratio has to be at least 7:1 for text, 4.5:1 for muted text and 3:1 for faint text. `python3 tools/check_themes.py` checks it.

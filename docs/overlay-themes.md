@@ -1,9 +1,8 @@
-# Writing a theme for the keyboard's overlay
+# Overlay themes
 
-Shift+Tab over a running game brings up Playrax's overlay for a keyboard and a mouse (Playrax 2.57 and later). It has
-themes of its own, with `"kind": "overlay"`. A controller's home menu has [others](menu-themes.md). They live in the same
-folder, `~/.config/playrax/themes`. There is no code in one, and there cannot be. Under Overlays, "Its look" goes to the
-next theme, whatever a theme says, so nobody is stuck with one.
+An overlay theme changes the overlay that opens over a running game with Shift+Tab. Set `"kind": "overlay"` and put the theme in
+`~/.config/playrax/themes`. Overlay themes need Playrax 2.57 or newer and don't contain code. Users can always switch to the next theme in the
+overlay itself, under **Overlays → Its look**. The controller's menu has [its own themes](menu-themes.md).
 
 ```json
 {
@@ -16,19 +15,19 @@ next theme, whatever a theme says, so nobody is stuck with one.
 }
 ```
 
-`extends` is one of Playrax's own: `workbench`, `ribbon`, `drawer`, `dashboard` or `station`.
+`extends` is one of the included themes: `workbench`, `ribbon`, `drawer`, `dashboard` or `station`.
 
 ## layout
 
-| | |
+| Value | Description |
 |---|---|
-| `windows` | Each thing is a window that is dragged about, over a taskbar |
-| `ribbon` | The same windows under a small bar at the top |
-| `drawer` | A panel down the right side, one thing at a time, the game left to be seen |
-| `board` | Everything that matters at once, in tiles |
-| `station` | The game over the top, a list of places, one large window, and friends beside it |
+| `windows` | Movable windows with a taskbar |
+| `ribbon` | Movable windows with a small bar at the top |
+| `drawer` | Panel on the right that shows one thing at a time |
+| `board` | Tiles with everything at a glance |
+| `station` | Game information at the top, navigation, one large window and a friends list |
 
-## Everything else
+## Other values
 
-`colors`, `panel`, `cards`, `focus`, `backdrop`, `style` and `fonts` are the ones a [menu theme](menu-themes.md) has, and
-the same contrast is asked of them. Not every one shows in every layout.
+`colors`, `panel`, `cards`, `focus`, `backdrop`, `style` and `fonts` work as in a [menu theme](menu-themes.md), with the same contrast
+requirements. Some values have no effect in some layouts.
