@@ -2,7 +2,7 @@
   "key": "phosphor",
   "kind": "launcher",
   "name": "Phosphor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Playrax",
   "description": "A green screen in a dark room. One typeface, every letter the same width, nothing round, and outlines instead of fills.",
   "tags": [

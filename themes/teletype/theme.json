@@ -2,7 +2,7 @@
   "key": "teletype",
   "kind": "menu",
   "name": "Teletype",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Playrax",
   "description": "Green letters of one width on black, all in capitals. No pictures behind it, no corners, no shadows.",
   "tags": [

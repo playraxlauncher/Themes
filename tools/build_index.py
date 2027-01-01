@@ -23,6 +23,9 @@ import zipfile
 import zlib
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import locales  # noqa: E402 – beside this one
+
 REPO = Path(__file__).resolve().parents[1]
 THEMES = REPO / "themes"
 DIST = REPO / "dist"
@@ -95,12 +98,15 @@ def entry_for(folder: Path, check: bool) -> dict:
         "homepage": theme.get("homepage", HOMEPAGE), "tags": theme.get("tags") or [],
         "preview": f"themes/{folder.name}/{theme['preview']}" if theme.get("preview") else "",
         "playrax": theme.get("playrax", ""),
+        "languages": locales.languages(folder),
+        "translations": {code: {**said, **({"summary": said["description"]} if said.get("description") else {})}
+                         for code, said in locales.about(folder).items()},
         # A theme that brings its own window brings Python, and the store says so.
         "code": (folder / str(theme.get("layout") or "layout.py")).is_file()
                 if theme.get("kind", "launcher") == "launcher" else False,
         "download": f"dist/{archive.name}", "sha256": digest, "size": size,
     }
-    return {k: v for k, v in entry.items() if v not in ("", [], None, False)}
+    return {k: v for k, v in entry.items() if v not in ("", [], {}, None, False)}
 
 
 def others() -> list[dict]:

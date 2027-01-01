@@ -2,7 +2,7 @@
   "key": "graphite",
   "kind": "launcher",
   "name": "Graphite",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Playrax",
   "description": "A workshop tool. No colour but the games' own, rows close together, small square corners, and room for a long library.",
   "tags": [

@@ -57,18 +57,41 @@ has locked you out: Ctrl+, opens Settings under any theme, there is a Settings e
    launcher and [docs/console-themes.md](docs/console-themes.md) about console mode, and
    [docs/menu-themes.md](docs/menu-themes.md) about the home menu.
 2. To try it, link the folder into `~/.config/playrax/themes/`. It is read again every time the theme changes.
-3. Take the preview, then run these and commit what they change:
+3. Take the preview and run the check:
 
    ```bash
    python3 tools/shoot.py <key>
    python3 tools/check_themes.py
-   python3 tools/build_index.py
    ```
 
+   Leave `index.json` and `dist/` alone. They are built after your change is in, and the one test that compares them with the
+   themes fails until then.
 4. Open a pull request with a screenshot in it.
 
 Raise `version` when you change a theme that is here already, or nobody will be offered the change. If you draw a picture
 with a script, put the script in `tools/draw_art.py`, so it can be drawn again at another size.
+
+### How it is decided
+
+Taste is not a reason to say no. A theme that keeps to this page, can be read and is different from the ones that are here gets in. You
+get an answer with a reason, and can change it and ask again. The rules hold for our own themes too. You stay its author and are named
+as that.
+
+## Translating
+
+`locales/<code>.json` in a theme's folder has its description (`about.description`) and the names of its settings
+(`about.option.<key>`, `about.option.<key>.hint`, and `about.option.<key>.<value>` for a choice) in one language. Names of themes
+stay as they are. [The page about translating](https://playraxlauncher.github.io/docs/translating.html) has the rest.
+
+## Using AI
+
+You may use it, and nobody is turned away for using it or for not using it. Three things are asked:
+
+- Say so: name it in the commit with a `Co-Authored-By` line, or in the pull request.
+- Read what it wrote, and be able to answer questions about it yourself.
+- Try it. "It should work" from an AI is not a test.
+
+`CLAUDE.md` in this repository has what an AI needs to know, whichever one it is.
 
 ## Having your source listed
 
@@ -86,4 +109,5 @@ with a script, put the script in `tools/draw_art.py`, so it can be drawn again a
    [`sources.json`](sources.json) and is under **Sources** in every Playrax.
 
 Being listed does not make a source official. We looked at it once and do not look at every update. A source comes off the
-list when it breaks one of the rules above, changes hands without a word, or has been gone for a month.
+list when it breaks one of the rules above, changes hands without a word, or has been gone for a month. You are told first and have two
+weeks to put it right. One that is harmful, or that takes Settings away, comes off at once. It can come back when the reason is gone.

@@ -15,6 +15,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import locales  # noqa: E402 – beside this one
+
 REPO = Path(__file__).resolve().parents[1]
 THEMES = REPO / "themes"
 
@@ -225,6 +228,8 @@ def check(folder: Path) -> list[str]:
         problems.append(f"{name}: it ships fonts without their licence")
     if theme.get("preview") and not (folder / theme["preview"]).is_file():
         problems.append(f"{name}: {theme['preview']} is not there – run: python3 tools/shoot.py {name}")
+    if (folder / "locales").is_dir():
+        problems += locales.check(folder, theme)
     size = sum(p.stat().st_size for p in folder.rglob("*") if p.is_file())
     if size > 5 * 1024 * 1024:
         problems.append(f"{name}: {size / 1024 / 1024:.1f} MB is a lot for a theme")
@@ -242,6 +247,8 @@ def main() -> int:
         print("\n" + "\n".join(f"  {p}" for p in problems))
         print(f"\n{len(problems)} problem(s).")
         return 1
+    for note in (n for folder in folders for n in locales.missing(folder)):
+        print(f"  {note}")
     print(f"\n{len(folders)} themes, all in order.")
     return 0
 

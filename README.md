@@ -98,6 +98,7 @@ Put it in `~/.config/playrax/themes/forest/` and it is in **Settings → Appeara
 * [docs/menu-themes.md](docs/menu-themes.md) – themes for the menu over a game
 * [docs/overlay-themes.md](docs/overlay-themes.md) – themes for the keyboard's overlay
 * [docs/publishing.md](docs/publishing.md) – hosting a source of your own
+* [CLAUDE.md](CLAUDE.md) – the same in short, for an AI that helps you
 * [CONTRIBUTING.md](CONTRIBUTING.md) – getting a theme in here, or having your source listed
 
 One rule comes before all the others: **Settings can always be seen and pressed**, whatever a theme does, so that anybody
