@@ -11,7 +11,7 @@ from PySide6.QtGui import QColor, QCursor, QLinearGradient, QPainterPath, QPen, 
 from PySide6.QtWidgets import QWidget
 
 from playrax.api.layout import (MIDDLE, RIGHT, Canvas, Covers, Look, MenuLook, Painted, Press, Search, Section, across, brand, breadth, column, description, details, host,
-                                last_played, mark, news, panel, played, recently, release_year, row, sign, size_on_disk, tr, write)
+                                last_played, mark, news, panel, played, recently, release_year, row, save_state, sign, size_on_disk, tr, write)
 
 INK, SOFT, FAINT, DIM, BLUE = "#dcdedf", "#b8bcbf", "#8b929a", "#6b7078", "#1a9fff"
 HEAD, SIDE, PAGE, TOP = "#171d25", "#24282f", "#24282f", "#2d333c"
@@ -124,7 +124,10 @@ class Vapour(QWidget):
         self.list = Games(h)
         h.park(h.library_view)
         self.left = self.side()
-        column(self.top(), (row((self.left, 0), (h.page_area, 1)), 1), self.foot(), parent=self)
+        # Steam has its downloads at the foot. Without that bar they are where Playrax has them.
+        foot = [self.foot()] if h.option("foot", True) else []
+        h.shows_work(bool(foot))
+        column(self.top(), (row((self.left, 0), (h.page_area, 1)), 1), *foot, parent=self)
         h.on_games(self.fill, until=self)
         h.on("page_changed", lambda _key: self.update_all(), until=self)
         h.on("game_stopped", lambda *_: self.fill(), until=self)
@@ -161,20 +164,26 @@ class Vapour(QWidget):
         waiting = Press(updates, lambda: h.open("store", show="updates"), width=48, height=24, tip=tr("gui_updates_word"))
         waiting.setVisible(bool(h.app.notices.extension_updates()))
         self.waiting = waiting                                   # see update_all: what listens for itself goes on when this window has gone
-        name = getpass.getuser()
+        name = h.option("name", "") or getpass.getuser()
+        face = QPixmap(h.option("picture", ""))
 
         def account(p, box, b):
             panel(p, box, QColor("#3d4450" if b.near else "#262d36"), 2)
             panel(p, QRectF(0, 0, 24, 24), QColor("#2f3641"), 2)
-            brand(p, QRectF(4, 4, 16, 16), "#c5c9ce")
+            if face.isNull():
+                brand(p, QRectF(4, 4, 16, 16), "#c5c9ce")
+            else:                                                # the middle of it, as a square
+                side = min(face.width(), face.height())
+                p.drawPixmap(QRectF(0, 0, 24, 24), face, QRectF((face.width() - side) / 2, (face.height() - side) / 2, side, side))
             p.fillRect(QRectF(24, 0, 2, 24), QColor("#57cbde"))
             write(p, box.adjusted(32, 0, 0, 0), name, 12, "#57b2f0")
             sign(p, "chevron_down", QPointF(box.right() - 13, box.center().y() + 1), 10, "#57b2f0", 2.6)
-        who = Press(account, None, width=round(breadth(name, 12)) + 58, height=24)
+        who = Press(account, None, width=round(breadth(name, 12)) + 58, height=24, tip=tr("gui_settings"))
         who.clicked.connect(lambda _=False: h.menu(who, whole()))
         right = row(8, waiting)
         h.dock_notices(right, bell, width=48, height=24)
         right.addWidget(who)
+        who.setVisible(bool(h.option("account", True)))
         if "console" in entries:
             def screen(p, box, b):
                 ink = QColor("#ffffff" if b.near else FAINT)
@@ -286,18 +295,21 @@ class Vapour(QWidget):
                 write(p, r.adjusted(0, 0, -26, 0) if last else r.adjusted(26, 0, 0, 0), words, 13, ink, **({"align": RIGHT} if last else {}))
             return Press(paint, run, width=wide, height=40)
 
-        def work(p, r):
+        def work(p, r, b):
+            """What Steam says there, and a press on it opens what can be paused and stopped."""
             busy = h.app.notices.work()
-            words = f"{tr('gui_downloads_word')} - " + (f"{busy[0].title} {busy[0].percent}%" if busy else tr("notices_none_running"))
-            wide = breadth(words, 13) + 27
+            one = busy[0] if busy else None
+            much = "" if one is None else tr("work_paused") if one.paused else "  ·  ".join(filter(None, (f"{one.percent}%" if one.total > 0 else "", one.pace)))
+            words = f"{tr('gui_downloads_word')} - " + (f"{one.title}   {much}" if one is not None else tr("notices_none_running"))
+            wide = min(r.width(), breadth(words, 13) + 27)
             x = r.center().x() - wide / 2
-            ink = BLUE if busy else FAINT
+            ink = BLUE if busy else "#ffffff" if b.near else FAINT
             tile(p, QPointF(x + 8, r.center().y()), "download", ink)
-            write(p, QRectF(x + 27, 0, wide, r.height()), words, 13, INK if busy else FAINT)
+            write(p, QRectF(x + 27, 0, wide - 27, r.height()), words, 13, "#ffffff" if b.near else INK if busy else FAINT)
             if busy:
                 p.fillRect(QRectF(x, r.height() - 9, wide, 2), QColor("#3d4450"))
                 p.fillRect(QRectF(x, r.height() - 9, wide * max(0.0, busy[0].fraction), 2), QColor(BLUE))
-        middle = Painted(work, height=48)
+        middle = Press(work, h.open_work, height=48)
         h.app.notices.changed.connect(middle.update)
         left = link("plus", tr("gui_add_game"), entries["add"][1]) if "add" in entries else Painted(lambda *_: None, width=10)
         last = link("terminal", tr("gui_logs"), entries["logs"][1], True) if "logs" in entries else Painted(lambda *_: None, width=10)
@@ -312,7 +324,7 @@ class Vapour(QWidget):
         shelves.append(Section("add", [], heading=36, alone=True))
         recent = [g for s in recently(h, games, Look()) for g in s.games][:14]
         shelf = dict(width=175, ratio=1.503, gap=(16, 34), radius=0, row=True, grow=0.03, marks="")
-        if recent:
+        if recent and h.option("recent", True):
             shelves.append(Section(tr("gui_recent_games"), recent, Look(first=1.403, **shelf), heading=46))
         for name, some in h.collections().items():
             shelves.append(Section(name, some, Look(**shelf), note=str(len(some)), heading=46))
@@ -321,7 +333,7 @@ class Vapour(QWidget):
         self.list.fill()
         lately = [g for g in recent if g.is_steam][:10]
         key = ",".join(g.id for g in lately)
-        if key and key != self.asked:
+        if key and key != self.asked and h.option("news", True):
             self.asked = key
             news(h, lately, self.heard, until=self)
 
@@ -709,7 +721,9 @@ class GamePage(QWidget):
         p.drawPolygon(QPolygonF([QPointF(m.x() - 6, m.y() - 1.5), QPointF(m.x() + 6, m.y() - 1.5), QPointF(m.x(), m.y() + 4.5)]))
         c.hot(more, lambda: h.game_menu(game, QCursor.pos()), tr("gui_more_word"))
         x = 266.0
-        for icon, title, value in (("disk", tr("gui_size_on_disk"), self.sizes.get(game.id) or ""), ("", tr("gui_last_played"), last_played(h, game)), ("clock", tr("gui_playtime"), played(game))):
+        saved = save_state(h, game) or ("", "")
+        for icon, title, value in (("disk", tr("gui_size_on_disk"), self.sizes.get(game.id) or ""), ("", tr("gui_last_played"), last_played(h, game)), ("clock", tr("gui_playtime"), played(game)),
+                                   ("cloud", tr("save_caption"), saved[0])):
             if not value:
                 continue
             inset = 34 if icon else 0
@@ -719,7 +733,7 @@ class GamePage(QWidget):
             if icon == "clock":
                 dial(p, QPointF(x + 11, tall + 30), 23, SOFT, "#26282f")
             elif icon:
-                sign(p, icon, QPointF(x + 11, tall + 30), 23, SOFT, 2.0)
+                sign(p, icon, QPointF(x + 11, tall + 30), 23, saved[1] if icon == "cloud" else SOFT, 2.0)
             write(p, QRectF(x + inset, tall + 12, wide, 20), title.upper(), 13, SOFT, spacing=1.0)
             write(p, QRectF(x + inset, tall + 29, wide, 20), value, 13, FAINT)
             x += wide

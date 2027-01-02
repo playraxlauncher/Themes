@@ -2,7 +2,7 @@
   "key": "nebula",
   "kind": "launcher",
   "name": "Nebula",
-  "version": "3.3.1",
+  "version": "3.4.0",
   "author": "Playrax",
   "description": "GOG Galaxy's window: a see-through column of views and bookmarks, covers shoulder to shoulder with a slider for their size, what was played recently by day, and a page for each game with its cover, its facts on glass and its picture fading into the window.",
   "tags": [
@@ -10,8 +10,11 @@
     "Dark",
     "Purple"
   ],
-  "playrax": ">=2.20",
+  "playrax": ">=2.77",
   "preview": "preview.jpg",
+  "options": [
+    {"key": "names", "name": {"en": "Names under the covers", "es": "Nombres bajo las portadas"}, "default": false}
+  ],
   "dark": true,
   "extends": "obsidian",
   "colors": {

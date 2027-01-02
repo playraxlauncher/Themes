@@ -2,7 +2,7 @@
   "key": "valhalla",
   "kind": "launcher",
   "name": "Valhalla",
-  "version": "3.3.1",
+  "version": "3.4.0",
   "author": "Playrax",
   "description": "Heroic's window: places down the side, categories and filters over the covers, letters to jump by, a bar with settings and play under each cover, and two panels for a game.",
   "tags": [
@@ -10,8 +10,13 @@
     "Dark",
     "Turquoise"
   ],
-  "playrax": ">=2.20",
+  "playrax": ">=2.77",
   "preview": "preview.jpg",
+  "options": [
+    {"key": "covers", "name": "themeopt_covers", "default": "medium", "choices": [{"value": "small", "name": "themeopt_covers_small"}, {"value": "medium", "name": "themeopt_covers_medium"}, {"value": "large", "name": "themeopt_covers_large"}]},
+    {"key": "recent", "name": "themeopt_recent", "hint": "themeopt_recent_hint", "default": true},
+    {"key": "letters", "name": {"en": "The alphabet over the games", "es": "El alfabeto sobre los juegos"}, "hint": {"en": "A letter shows the games that begin with it.", "es": "Una letra muestra los juegos que empiezan por ella."}, "default": true}
+  ],
   "dark": true,
   "extends": "midnight",
   "colors": {

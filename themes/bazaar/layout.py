@@ -104,7 +104,7 @@ class Bazaar(QWidget):
             panel(p, r, QColor(FIELD), 2)
             x = write(p, r.adjusted(12, 0, 0, 0), "playrax://", 13, FAINT)
             write(p, r.adjusted(12 + x, 0, 0, 0), self.place_.lstrip("+").lower().replace(" ", "-") + "/", 13, INK)
-        self.address = Painted(address, height=32)
+        self.address = Painted(address if h.option("address", True) else lambda *_: None, height=32)
         self.title = Painted(title, height=26)
 
         def tool(icon, run, tip):
@@ -135,7 +135,7 @@ class Bazaar(QWidget):
         if self.place_ == "collections":
             recent = [g for s in recently(h, games, strip) for g in s.games]
             liked = [g for g in games if h.is_favorite(g)]
-            sections = [Section(tr("sort_recent"), recent, strip, note="+recent", heading=48), Section(tr("gui_favorites"), liked, strip, note="+favorites", heading=48),
+            sections = [Section(tr("sort_recent"), recent if h.option("recent", True) else [], strip, note="+recent", heading=48), Section(tr("gui_favorites"), liked, strip, note="+favorites", heading=48),
                         *(Section(name, some, strip, note="+" + name, heading=48) for name, some in h.collections().items()),
                         Section(tr("gui_all_games"), games, strip, note="library", heading=48)]
         elif self.place_ == "+recent":

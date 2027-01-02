@@ -5,7 +5,7 @@ from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QScrollArea, QWidget
 
 from playrax.api.layout import (MIDDLE, Covers, Go, Look, MenuLook, Painted, Press, Row, Search, breadth, column, host, last_played, panel, played, recently,
-                                row, shelves, sign, swap, tr, write)
+                                row, save_state, shelves, sign, swap, tr, write)
 
 BACK, BAR, SIDE, LINE, HOVER = "#242424", "#303030", "#2a2a2a", "#1b1b1b", "#3c3c3c"
 INK, SOFT, AMBER = "#ffffff", "#c0bfbc", "#ff9d2e"
@@ -19,7 +19,7 @@ def build(window, parent):
 class Otter(QWidget):
     def __init__(self, h, parent):
         super().__init__(parent)
-        self.h, self.place_, self.wide = h, "games", 168
+        self.h, self.place_, self.wide = h, "games", h.remembered("size", 168)
         h.menu_look = MENU
         self.wall = Covers(h, card=self.card, heading=self.heading, margins=(20, 14, 20, 16), back=lambda p, r: p.fillRect(r, QColor(BACK)))
         self.wall.opened.connect(self.choose)
@@ -40,7 +40,7 @@ class Otter(QWidget):
         self.foot.show_game(h.selected())
 
     def redraw(self) -> None:
-        self.foot.setVisible(not self.h.at_place)                # it is about the chosen game, which is not to be seen there
+        self.foot.setVisible(not self.h.at_place and bool(self.h.option("foot", True)))                # it is about the chosen game, which is not to be seen there
         for child in self.findChildren(Press):
             child.update()
 
@@ -90,6 +90,7 @@ class Otter(QWidget):
 
     def resize_covers(self, wide: int) -> None:
         self.wide = wide
+        self.h.remember("size", wide)
         self.fill()
 
     # ── down the side ──
@@ -143,7 +144,8 @@ class Otter(QWidget):
             if self.place_[:1] == "+" and self.place_[1:] not in names or self.place_.startswith("from:") and self.place_[5:] not in [s[0] for s in self.sources]:
                 self.place_ = "games"
         key = self.place_
-        look = Look(width=self.wide, ratio=4 / 3, gap=(18, 10), radius=6, foot=46, fill=False)
+        names = bool(h.option("names", True))
+        look = Look(width=self.wide, ratio=4 / 3, gap=(18, 10 if names else 18), radius=6, foot=46 if names else 0, fill=False)
         self.wall.empty = tr("recent_none") if key == "recent" else True
         if key == "recent":                              # by when, and wide: not the same page in another order
             self.wall.show_sections(recently(h, games, Look(width=self.wide * 1.9, ratio=0.47, gap=(18, 10), radius=6, foot=50, fill=False), heading=44))
@@ -177,6 +179,8 @@ class Otter(QWidget):
         if box.width() > box.height():
             write(p, QRectF(foot.left(), foot.top() + 5, foot.width(), 18), c.game.name, 13, INK, bold=600, align=MIDDLE)
             write(p, QRectF(foot.left(), foot.top() + 22, foot.width(), 18), f"{last_played(self.h, c.game)}  ·  {played(c.game)}", 12, SOFT, align=MIDDLE)
+            return
+        if not foot.height():
             return
         # Two lines, in the middle, as many as the name needs.
         words, lines, line = c.game.name.split(), [], ""
@@ -216,7 +220,7 @@ class Foot(Painted):
 
     def show_game(self, game) -> None:
         self.game = game
-        self.setVisible(game is not None)
+        self.setVisible(game is not None and bool(self.h.option("foot", True)))
         if game is not None:
             self.go.show_game(game)
         self.update()
@@ -227,9 +231,11 @@ class Foot(Painted):
         if self.game is None:
             return
         write(p, QRectF(16, 10, r.width() - 32, 28), self.game.name, 18, INK, bold=700)
-        x = 300.0
-        for title, value in ((tr("gui_platform_label") + ":", "Windows" if self.game.platform == "windows" else "Linux"),
+        x, saved = 300.0, save_state(self.h, self.game)
+        for title, value in ((tr("save_caption") + ":", saved[0]) if saved is not None else ("", ""), (tr("gui_platform_label") + ":", "Windows" if self.game.platform == "windows" else "Linux"),
                              (tr("gui_last_played") + ":", last_played(self.h, self.game)), (tr("gui_playtime") + ":", played(self.game))):
+            if not value:
+                continue
             write(p, QRectF(x, 43, 170, 18), title, 13, SOFT)
             write(p, QRectF(x, 61, 170, 20), value, 14, INK, bold=700)
             x += max(130.0, breadth(value, 14, 700) + 34)

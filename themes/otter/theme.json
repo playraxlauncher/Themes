@@ -2,7 +2,7 @@
   "key": "otter",
   "kind": "launcher",
   "name": "Otter",
-  "version": "3.3.1",
+  "version": "3.4.0",
   "author": "Playrax",
   "description": "Lutris' window: one bar along the top, the places games come from down the side, covers with their names under them, and the chosen game along the foot with its button and three facts.",
   "tags": [
@@ -10,8 +10,12 @@
     "GNOME",
     "Dark"
   ],
-  "playrax": ">=2.20",
+  "playrax": ">=2.77",
   "preview": "preview.jpg",
+  "options": [
+    {"key": "names", "name": {"en": "Names under the covers", "es": "Nombres bajo las portadas"}, "default": true},
+    {"key": "foot", "name": {"en": "Details of the chosen game at the bottom", "es": "Detalles del juego elegido abajo"}, "default": true}
+  ],
   "dark": true,
   "extends": "obsidian",
   "colors": {

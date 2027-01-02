@@ -5,8 +5,8 @@ from PySide6.QtGui import QColor, QCursor, QLinearGradient
 from PySide6.QtWidgets import QWidget
 
 from playrax.api.layout import (MIDDLE, RIGHT, Canvas, Covers, Look, MenuLook, Painted, Press, Row, Search, Section, across, brand, breadth, column,
-                                description, details, host, last_played, mark, panel, played, recently, release_year, row, shelves, sign, size_on_disk, tr,
-                                write)
+                                description, details, host, last_played, mark, panel, played, recently, release_year, row, save_state, shelves, sign, size_on_disk,
+                                tr, write)
 
 BACK, SIDE, FIELD, DIM = "#070a0b", "#161c1e", "#272f31", "#51595a"
 INK, PALE, SOFT, CYAN, GREEN, LILAC = "#caf3fd", "#d1e4e9", "#a8aeaf", "#1de8f5", "#0ce396", "#bfb3ff"
@@ -139,8 +139,9 @@ class Valhalla(QWidget):
             second.addWidget(one)
         h.dock_notices(second)
         second.addSpacing(16)
-        bar = Painted(lambda p, r: p.fillRect(r, QColor(BACK)), height=178)
-        column(16, first, 14, second, 10, self.letters(), None, parent=bar)
+        self.first: set[str] = set()
+        bar = Painted(lambda p, r: p.fillRect(r, QColor(BACK)), height=178 if h.option("letters", True) else 138)
+        column(16, first, 14, second, *((10, self.letters()) if h.option("letters", True) else ()), None, parent=bar)
         return bar
 
     def letters(self) -> QWidget:
@@ -152,7 +153,6 @@ class Valhalla(QWidget):
                     panel(p, QRectF(r.center().x() - 13, r.center().y() - 13, 26, 26), QColor(FIELD), 8)
                 write(p, r, ch, 13.5, CYAN if b.on or b.near and there else PALE if there else DIM, bold=700, align=MIDDLE)
             return Press(paint, lambda: self.jump(ch), height=30, on=lambda: self.letter == ch)
-        self.first: set[str] = set()
         bar = Painted(lambda *_: None, height=30)
         row(180, *((one(ch), 1) for ch in LETTERS), 180, parent=bar)
         return bar
@@ -184,7 +184,7 @@ class Valhalla(QWidget):
         searching = bool(h.library_panel.search.text()) or self.letter or self.loved or h.filtering()
         if not searching:                                # the few that were played lately, over everything
             last = [g for s in recently(h, games, look) for g in s.games][:10]
-            if last:
+            if last and h.option("recent", True):
                 sections.append(Section(tr("gui_recent_games"), last, Look(width=162, ratio=4 / 3, gap=(24, 24), radius=0, foot=44, row=True, marks=""), heading=44))
         if self.letter:
             games = [g for g in games if self.begins(g) == self.letter]
@@ -376,9 +376,10 @@ class GamePage(QWidget):
         """Tabs along its top, and under them a line for each thing there is to know."""
         h, p, game = self.h, c.p, c.game
         known = details(game)
-        folder = h.app.library.install_folder(game)
+        folder, saved = h.app.library.install_folder(game), save_state(h, game)
         first = [(tr("gui_platform_label"), "Windows" if game.platform == "windows" else "Linux"), (tr("gui_library_label"), "Steam" if game.is_steam else "Playrax"),
-                 (tr("gui_size_on_disk"), self.sizes.get(game.id) or "–"), (tr("gui_folder_word"), str(folder) if folder else "–")]
+                 (tr("gui_size_on_disk"), self.sizes.get(game.id) or "–"), (tr("save_caption"), saved[0] if saved is not None else ""),
+                 (tr("gui_folder_word"), str(folder) if folder else "–")]
         second = [*((tr(k), ", ".join(known.get(n, []))) for n, k in (("developers", "gui_developer"), ("publishers", "gui_publisher"), ("genres", "gui_genres"),
                                                                      ("game_modes", "gui_game_modes"), ("player_perspectives", "gui_perspectives"), ("themes", "gui_themes"))), (tr("gui_released"), release_year(game))]
         tabs = [("info", tr("gui_install_info"), first), ("star", tr("gui_details_word"), second)]

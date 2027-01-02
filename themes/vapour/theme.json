@@ -2,7 +2,7 @@
   "key": "vapour",
   "kind": "launcher",
   "name": "Vapour",
-  "version": "4.3.2",
+  "version": "4.4.0",
   "author": "Playrax",
   "description": "Steam's window: what is new along the top, shelves under it, the list down the side in groups that fold, and a page for a game with Play, its links and what was written about it lately.",
   "tags": [
@@ -10,8 +10,17 @@
     "Dark",
     "Compact"
   ],
-  "playrax": ">=2.20",
+  "playrax": ">=2.77",
   "preview": "preview.jpg",
+  "options": [
+    {"key": "name", "name": {"en": "Your name", "es": "Tu nombre"}, "hint": {"en": "At the top right. Empty is the name you have on this computer.", "es": "Arriba a la derecha. Vacío es el nombre que tienes en este equipo."}, "kind": "text", "most": 32, "default": ""},
+    {"key": "picture", "name": {"en": "Your picture", "es": "Tu imagen"}, "hint": {"en": "Beside your name. It stays on this computer.", "es": "Junto a tu nombre. No sale de este equipo."}, "kind": "picture"},
+    {"key": "account", "name": {"en": "Show your name and picture", "es": "Mostrar tu nombre y tu imagen"}, "default": true},
+    {"key": "covers", "name": "themeopt_covers", "default": "medium", "choices": [{"value": "small", "name": "themeopt_covers_small"}, {"value": "medium", "name": "themeopt_covers_medium"}, {"value": "large", "name": "themeopt_covers_large"}]},
+    {"key": "news", "name": {"en": "What's new along the top", "es": "Las novedades arriba"}, "hint": {"en": "News from Steam about the games you played lately.", "es": "Noticias de Steam sobre los juegos a los que jugaste hace poco."}, "default": true},
+    {"key": "recent", "name": "themeopt_recent", "hint": "themeopt_recent_hint", "default": true},
+    {"key": "foot", "name": {"en": "Bar along the bottom", "es": "Barra inferior"}, "hint": {"en": "With your downloads in it, as Steam has it. Without it they are in Playrax's own line.", "es": "Con tus descargas, como en Steam. Sin ella están en la línea de Playrax."}, "default": true}
+  ],
   "dark": true,
   "extends": "midnight",
   "colors": {

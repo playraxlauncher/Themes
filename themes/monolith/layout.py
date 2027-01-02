@@ -5,7 +5,7 @@ from PySide6.QtGui import QColor, QCursor, QLinearGradient
 from PySide6.QtWidgets import QStackedWidget, QWidget
 
 from playrax.api.layout import (MIDDLE, RIGHT, Canvas, Covers, Look, MenuLook, Painted, Press, Row, Search, Section, brand, breadth, column, description,
-                                details, host, last_played, panel, played, recently, release_year, row, shelves, sign, size_on_disk, tr, write)
+                                details, host, last_played, panel, played, recently, release_year, row, save_state, shelves, sign, size_on_disk, tr, write)
 
 CHROME, BACK, RAISED, HOVER, LINE = "#18181c", "#101014", "#18181c", "#36363c", "#2b2b31"
 INK, SOFT, FAINT, BLUE = "#ffffff", "#ababb2", "#7d7d86", "#26bbff"
@@ -41,7 +41,10 @@ class Monolith(QWidget):
         frame = Painted(self.frame)
         self.head = self.header()
         column(self.head, (h.page_area, 1), parent=frame, margins=(1, 1, 1, 1))
-        column(self.top(), (row(8, (frame, 1), 8), 1), self.foot(), parent=self)
+        shown = bool(h.option("foot", True))                     # without it the downloads are where Playrax has them
+        foot = [self.foot()] if shown else [8]
+        h.shows_work(shown)
+        column(self.top(), (row(8, (frame, 1), 8), 1), *foot, parent=self)
         h.on_games(self.fill, until=self)
         h.on("page_changed", lambda _key: self.moved(), until=self)
         h.watch(lambda _id: self.redraw(), until=self)
@@ -186,7 +189,8 @@ class Monolith(QWidget):
 
     def fill(self, *_args) -> None:
         h, games = self.h, self.h.visible()
-        look = Look(width=168, ratio=4 / 3, gap=(12, 12), radius=8)
+        names = bool(h.option("names", False))
+        look = Look(width=168, ratio=4 / 3, gap=(12, 14 if names else 12), radius=8, foot=44 if names else 0.0)
         if self.tab == "recent":
             sections = recently(h, games, Look(width=168, ratio=4 / 3, gap=(12, 14), radius=8, foot=44), heading=42)
             self.wall.empty = tr("recent_none")
@@ -310,7 +314,7 @@ class Monolith(QWidget):
                 return
             one, box = busy[0], QRectF(r.center().x() - 210, 0, 420, r.height())
             write(p, box.adjusted(0, 0, 0, -8), tr("work_paused") if one.paused else self.name_of(one), 13, INK, bold=500)
-            write(p, box.adjusted(0, 0, 0, -8), f"{one.percent}%" if one.total > 0 else "", 12.5, SOFT, align=RIGHT)
+            write(p, box.adjusted(0, 0, 0, -8), "  ·  ".join(filter(None, (one.pace, f"{one.percent}%" if one.total > 0 else ""))), 12.5, SOFT, align=RIGHT)
             bar = QRectF(box.left(), r.bottom() - 10, box.width(), 3)
             panel(p, bar, QColor("#3a3a41"), 1.5)
             panel(p, QRectF(bar.left(), bar.top(), bar.width() * max(0.02, one.fraction), 3), QColor("#ff8a5c"), 1.5)
@@ -350,7 +354,7 @@ class Monolith(QWidget):
             g.setColorAt(0, QColor("#ffb084"))
             g.setColorAt(1, QColor("#f0594a"))
             panel(p, QRectF(bar.left(), bar.top(), bar.width() * max(0.01, state.fraction), 6), g, 3)
-            write(p, QRectF(x, box.top() + 68, bar.width(), 22), (tr("work_paused") if state.paused else state.step) + (f"   {state.percent}%" if state.total > 0 else ""), 13, SOFT)
+            write(p, QRectF(x, box.top() + 68, bar.width(), 22), (tr("work_paused") if state.paused else state.line) + (f"   {state.percent}%" if state.total > 0 else ""), 13, SOFT)
             for k, (icon, run, tip) in enumerate((("play" if state.paused else "pause", lambda s=state: (jobs.resume if s.paused else jobs.pause)(s.key), tr("work_go_on") if state.paused else tr("work_pause")),
                                                   ("close", lambda s=state: jobs.cancel(s.key), tr("notices_stop")))):
                 b = QRectF(box.right() - 104 + k * 44, box.top() + 36, 36, 36)
@@ -445,7 +449,9 @@ class GamePage(QWidget):
             sign(p, icon, b.center(), 17, BLUE if icon == "star_filled" else INK, 2.0)
             c.hot(b, run, tip)
             x += 54
-        facts = [(tr("gui_size_on_disk"), self.sizes.get(game.id) or "–"), (tr("gui_last_played"), last_played(h, game)), (tr("gui_released"), release_year(game) or "–")]
+        saved = save_state(h, game)                      # the year is among the details under it as well
+        facts = [(tr("gui_size_on_disk"), self.sizes.get(game.id) or "–"), (tr("gui_last_played"), last_played(h, game)),
+                 (tr("save_caption"), saved[0]) if saved is not None else (tr("gui_released"), release_year(game) or "–")]
         room = (left + wide - x - 20) / 3
         if room > 96:
             each = min(174.0, room)

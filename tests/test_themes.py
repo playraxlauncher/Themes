@@ -212,3 +212,22 @@ def test_a_window_can_be_used(driven, key):
 def test_the_ones_after_a_launcher_have_its_window():
     """A launcher's colours on Playrax's own window is not what somebody installs one of these for."""
     assert {"vapour", "valhalla", "monolith", "nebula", "otter", "frostgate", "bazaar"} <= set(WINDOWS)
+
+
+@pytest.mark.parametrize("key", WINDOWS)
+def test_a_window_has_settings_and_listens_to_every_one(key):
+    """A switch that does nothing is worse than none. ``covers`` is followed by the wall of covers itself."""
+    import re
+    said = json.loads((REPO / "themes" / key / "theme.json").read_text()).get("options") or []
+    asked = set(re.findall(r"""option\("(\w+)\"""", (REPO / "themes" / key / "layout.py").read_text()))
+    assert said and {o["key"] for o in said} - {"covers"} == asked
+    for one in said:
+        assert isinstance(one["name"], str) and one["name"].startswith("themeopt_") or {"en", "es"} <= set(one["name"]), one["key"]
+
+
+def test_what_is_downloaded_is_in_a_window_once():
+    """Vapour and Monolith have it along the bottom as the launchers they are after do, and Playrax had its own line under that."""
+    for key in WINDOWS:
+        code = (REPO / "themes" / key / "layout.py").read_text()
+        assert ("def foot(self) -> QWidget" in code) == ("shows_work(" in code), key
+

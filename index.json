@@ -101,7 +101,7 @@
     {
       "id": "bazaar",
       "name": "Bazaar",
-      "version": "3.3.1",
+      "version": "3.4.0",
       "kind": "launcher",
       "summary": "The itch app's window: near-black, a narrow column of places with the last game you played in it, and a row of small pictures for every collection.",
       "description": "The itch app's window: near-black, a narrow column of places with the last game you played in it, and a row of small pictures for every collection.",
@@ -114,7 +114,7 @@
         "Red"
       ],
       "preview": "themes/bazaar/preview.jpg",
-      "playrax": ">=2.20",
+      "playrax": ">=2.77",
       "languages": {
         "en": 100,
         "es": 100
@@ -126,10 +126,10 @@
         }
       },
       "code": true,
-      "download": "dist/bazaar-3.3.1.zip",
-      "release": "https://github.com/playraxlauncher/Themes/releases/download/bazaar-3.3.1/bazaar-3.3.1.zip",
-      "sha256": "3f1ae432dab167e13290f511a61f05a7d46b82b7e9f468be36fe567c5ed61d19",
-      "size": 5560
+      "download": "dist/bazaar-3.4.0.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/bazaar-3.4.0/bazaar-3.4.0.zip",
+      "sha256": "e56a6e4f66bc891247633879883863c4346e418af4bb8b13fa15eebe3183cfc4",
+      "size": 5746
     },
     {
       "id": "beacon",
@@ -484,7 +484,7 @@
     {
       "id": "frostgate",
       "name": "Frostgate",
-      "version": "3.3.1",
+      "version": "3.4.0",
       "kind": "launcher",
       "summary": "Battle.net's window: big words along the top, a strip with a picture for every game, and the chosen one's art over all of the rest, with a wide blue button at the foot of it.",
       "description": "Battle.net's window: big words along the top, a strip with a picture for every game, and the chosen one's art over all of the rest, with a wide blue button at the foot of it.",
@@ -497,7 +497,7 @@
         "Blue"
       ],
       "preview": "themes/frostgate/preview.jpg",
-      "playrax": ">=2.20",
+      "playrax": ">=2.77",
       "languages": {
         "en": 100,
         "es": 100
@@ -509,10 +509,10 @@
         }
       },
       "code": true,
-      "download": "dist/frostgate-3.3.1.zip",
-      "release": "https://github.com/playraxlauncher/Themes/releases/download/frostgate-3.3.1/frostgate-3.3.1.zip",
-      "sha256": "e7fa7737632b21d604fc03dccddd1a11165ee8fd7b84356420865f64e198235e",
-      "size": 6850
+      "download": "dist/frostgate-3.4.0.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/frostgate-3.4.0/frostgate-3.4.0.zip",
+      "sha256": "f845941d9840a1adfb6db551527bb9908468b0c81ac59b46139315e0989c076f",
+      "size": 7217
     },
     {
       "id": "graphite",
@@ -675,7 +675,7 @@
     {
       "id": "monolith",
       "name": "Monolith",
-      "version": "3.3.1",
+      "version": "3.4.0",
       "kind": "launcher",
       "summary": "The Epic Games Launcher of October 2026: places along the top, a wall of bare covers, collections as cards, a downloads page, and a game beside the list with its picture, Play and what is known about it.",
       "description": "The Epic Games Launcher of October 2026: places along the top, a wall of bare covers, collections as cards, a downloads page, and a game beside the list with its picture, Play and what is known about it.",
@@ -688,7 +688,7 @@
         "Neutral"
       ],
       "preview": "themes/monolith/preview.jpg",
-      "playrax": ">=2.20",
+      "playrax": ">=2.77",
       "languages": {
         "en": 100,
         "es": 100
@@ -700,15 +700,15 @@
         }
       },
       "code": true,
-      "download": "dist/monolith-3.3.1.zip",
-      "release": "https://github.com/playraxlauncher/Themes/releases/download/monolith-3.3.1/monolith-3.3.1.zip",
-      "sha256": "94b824d2bb282d5084303794eee05543661af4ed63d5018b295a2b0ba5844465",
-      "size": 9999
+      "download": "dist/monolith-3.4.0.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/monolith-3.4.0/monolith-3.4.0.zip",
+      "sha256": "15736504d13b6b003a7901feaaeae5b9077a9220dafb95db716d2f320cfb46e8",
+      "size": 10469
     },
     {
       "id": "nebula",
       "name": "Nebula",
-      "version": "3.3.1",
+      "version": "3.4.0",
       "kind": "launcher",
       "summary": "GOG Galaxy's window: a see-through column of views and bookmarks, covers shoulder to shoulder with a slider for their size, what was played recently by day, and a page for each game with its cover, its facts on glass and its picture fading into the window.",
       "description": "GOG Galaxy's window: a see-through column of views and bookmarks, covers shoulder to shoulder with a slider for their size, what was played recently by day, and a page for each game with its cover, its facts on glass and its picture fading into the window.",
@@ -721,7 +721,7 @@
         "Purple"
       ],
       "preview": "themes/nebula/preview.jpg",
-      "playrax": ">=2.20",
+      "playrax": ">=2.77",
       "languages": {
         "en": 100,
         "es": 100
@@ -733,10 +733,10 @@
         }
       },
       "code": true,
-      "download": "dist/nebula-3.3.1.zip",
-      "release": "https://github.com/playraxlauncher/Themes/releases/download/nebula-3.3.1/nebula-3.3.1.zip",
-      "sha256": "6aa206ae30813dfa47ab1311628ef2dfec26c6d9156d16a78247f9aa11fb07c4",
-      "size": 20966
+      "download": "dist/nebula-3.4.0.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/nebula-3.4.0/nebula-3.4.0.zip",
+      "sha256": "fa1208714b0bec0a6838aa22622dc16b6bb5203c750f07af2448002bf36b5bce",
+      "size": 21192
     },
     {
       "id": "nightmarket",
@@ -773,7 +773,7 @@
     {
       "id": "otter",
       "name": "Otter",
-      "version": "3.3.1",
+      "version": "3.4.0",
       "kind": "launcher",
       "summary": "Lutris' window: one bar along the top, the places games come from down the side, covers with their names under them, and the chosen game along the foot with its button and three facts.",
       "description": "Lutris' window: one bar along the top, the places games come from down the side, covers with their names under them, and the chosen game along the foot with its button and three facts.",
@@ -786,7 +786,7 @@
         "Dark"
       ],
       "preview": "themes/otter/preview.jpg",
-      "playrax": ">=2.20",
+      "playrax": ">=2.77",
       "languages": {
         "en": 100,
         "es": 100
@@ -798,10 +798,10 @@
         }
       },
       "code": true,
-      "download": "dist/otter-3.3.1.zip",
-      "release": "https://github.com/playraxlauncher/Themes/releases/download/otter-3.3.1/otter-3.3.1.zip",
-      "sha256": "7b73341b07303bfa0bad07b9acd1a9cd7110caed79d7b4fcfb45e2e51c1acafd",
-      "size": 6192
+      "download": "dist/otter-3.4.0.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/otter-3.4.0/otter-3.4.0.zip",
+      "sha256": "605c371f723585b0f510b0cba4fa6343474ce68fac17800647c80988cfeba407",
+      "size": 6436
     },
     {
       "id": "paper",
@@ -1060,7 +1060,7 @@
     {
       "id": "valhalla",
       "name": "Valhalla",
-      "version": "3.3.1",
+      "version": "3.4.0",
       "kind": "launcher",
       "summary": "Heroic's window: places down the side, categories and filters over the covers, letters to jump by, a bar with settings and play under each cover, and two panels for a game.",
       "description": "Heroic's window: places down the side, categories and filters over the covers, letters to jump by, a bar with settings and play under each cover, and two panels for a game.",
@@ -1073,7 +1073,7 @@
         "Turquoise"
       ],
       "preview": "themes/valhalla/preview.jpg",
-      "playrax": ">=2.20",
+      "playrax": ">=2.77",
       "languages": {
         "en": 100,
         "es": 100
@@ -1085,15 +1085,15 @@
         }
       },
       "code": true,
-      "download": "dist/valhalla-3.3.1.zip",
-      "release": "https://github.com/playraxlauncher/Themes/releases/download/valhalla-3.3.1/valhalla-3.3.1.zip",
-      "sha256": "ad3b0296efa8033d4b653a12e183c5075ab9b4ca126c85cafabf20b414a8df1c",
-      "size": 9326
+      "download": "dist/valhalla-3.4.0.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/valhalla-3.4.0/valhalla-3.4.0.zip",
+      "sha256": "91e0380d35438700bfb8dc1d5ac93b9d5232c9f5fe109b102de14794b9f17774",
+      "size": 9612
     },
     {
       "id": "vapour",
       "name": "Vapour",
-      "version": "4.3.2",
+      "version": "4.4.0",
       "kind": "launcher",
       "summary": "Steam's window: what is new along the top, shelves under it, the list down the side in groups that fold, and a page for a game with Play, its links and what was written about it lately.",
       "description": "Steam's window: what is new along the top, shelves under it, the list down the side in groups that fold, and a page for a game with Play, its links and what was written about it lately.",
@@ -1106,7 +1106,7 @@
         "Compact"
       ],
       "preview": "themes/vapour/preview.jpg",
-      "playrax": ">=2.20",
+      "playrax": ">=2.77",
       "languages": {
         "en": 100,
         "es": 100
@@ -1118,10 +1118,10 @@
         }
       },
       "code": true,
-      "download": "dist/vapour-4.3.2.zip",
-      "release": "https://github.com/playraxlauncher/Themes/releases/download/vapour-4.3.2/vapour-4.3.2.zip",
-      "sha256": "a59b782595d37ae0f25ff8f0fd528e541e001a86064d6c281410ebd48bf17c48",
-      "size": 15136
+      "download": "dist/vapour-4.4.0.zip",
+      "release": "https://github.com/playraxlauncher/Themes/releases/download/vapour-4.4.0/vapour-4.4.0.zip",
+      "sha256": "463d4c3fcac3d386782ac9690cded9ac7e0a6d99843659b7346771b32b63f8d7",
+      "size": 16091
     }
   ],
   "sources": []

@@ -143,8 +143,18 @@ each one says what it changes of `style`, `metrics` and `colors`. This needs Pla
 ```
 
 A setting with `choices` is a list to choose from. One without is a switch, and `set` is what turning it on changes. A
-name or a hint is one string, or one for each language. A `layout.py` can ask for what was chosen: after
-`from playrax.api import theme`, that is `theme.current().opt("right", False)`.
+name or a hint is one string, or one for each language.
+
+A theme without a `layout.py` is Playrax's own window in other colours. It has the settings of that window as well, for the bar
+along the top and how it looks, and need not write them down. If its pages are to stay beside the logo, `"style": {"navigation": "side"}`
+turns the bar off until somebody turns it on. This needs Playrax 2.77, and so does what follows.
+
+A `layout.py` asks for what was chosen with `h.option("right", False)`, and is built again when it changes. Two more kinds are for it:
+`"kind": "text"` is a line to type in, with `"most"` as its longest, and `"kind": "picture"` is a file of somebody's own.
+[Vapour](../themes/vapour/theme.json) has both. A setting with the key `covers` and the values `small`, `medium` and `large` needs no
+code: every wall of covers follows it.
+
+`h.remember("size", 180)` keeps something small that is set on the page itself, and `h.remembered("size", 160)` has it back.
 
 ## The drawing in Settings
 
@@ -159,6 +169,10 @@ gradient. Use a few large shapes, and leave the lowest quarter free on the left:
 Replaces the window outright, and is Python: `build(window, parent)` returns the widget to show. Only the theme in use
 has its layout loaded. The store tells people when a theme has one, because it runs like an extension does.
 [Replacing the layout](https://playraxlauncher.com/docs/layout.html) has the rest.
+
+Playrax shows what is downloaded in a line along the bottom. A layout with a place of its own for that says so with
+`h.shows_work()`, or it is there twice, and gives people a way to pause and stop: `h.open_work()` opens one. A job has
+`job.percent`, and `job.pace` is its speed and the time left in words.
 
 `playrax.api.layout` has the pieces: a wall of covers, shelves, a search box, the Play button, and buttons you paint
 yourself. This is a whole window:

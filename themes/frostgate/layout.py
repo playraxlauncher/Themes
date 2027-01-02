@@ -5,7 +5,7 @@ from PySide6.QtGui import QColor, QLinearGradient
 from PySide6.QtWidgets import QWidget
 
 from playrax.api.layout import (MIDDLE, Covers, Go, Look, MenuLook, Painted, Press, Search, Section, across, brand, breadth, clear, column, description,
-                                details, host, last_played, lettering, panel, played, release_year, row, shelves, sign, tr, write)
+                                details, host, last_played, lettering, panel, played, release_year, row, save_state, shelves, sign, tr, write)
 
 BACK, BAR, GLASS, LINE = "#0f1116", "#15171e", "#1b1e27", "#2a2e3a"
 INK, SOFT, FAINT, BLUE = "#ffffff", "#b4b8c4", "#7f8596", "#148eff"
@@ -40,14 +40,14 @@ class Frostgate(QWidget):
         h.on("game_selected", lambda _game: self.redraw(), until=self)
         self.fill()
         first = h.selected()
-        if first is not None:                            # it opens on a game, as the real one does
+        if first is not None and h.option("start", True):    # it opens on a game, as the real one does
             h.open_game(first)
 
     def redraw(self) -> None:
         chosen = self.h.selected()
         self.strip.chosen = chosen.id if chosen is not None and self.h.looking_at in ("game", "details") else ""
         self.strip.viewport().update()
-        self.strip.setVisible(not self.h.at_place)               # games to go on with, beside a page that has none
+        self.strip.setVisible(not self.h.at_place and bool(self.h.option("strip", True)))               # games to go on with, beside a page that has none
         for child in self.findChildren(Press):
             child.update()
 
@@ -244,13 +244,14 @@ class GamePage(Painted):
         facts = details(self.game)
         wide = min(r.width() - 60, 760)
         x, foot = r.right() - wide, r.bottom() - 40
-        gap = 16
+        gap, saved = 16, save_state(self.h, self.game)
+        cards = [("clock", tr("gui_playtime"), played(self.game)), ("refresh", tr("gui_last_played"), last_played(self.h, self.game)),
+                 ("cloud", tr("save_caption"), saved[0]) if saved is not None else ("star", tr("gui_genres"), ", ".join(facts.get("genres", [])[:3]) or "–")]
         each = (wide - 2 * gap) / 3
-        for i, (icon, title, value) in enumerate((("clock", tr("gui_playtime"), played(self.game)), ("refresh", tr("gui_last_played"), last_played(self.h, self.game)),
-                                                  ("star", tr("gui_genres"), ", ".join(facts.get("genres", [])[:3]) or "–"))):
+        for i, (icon, title, value) in enumerate(cards):
             box = QRectF(x + i * (each + gap), foot - 104, each, 104)
             panel(p, box, QColor(21, 23, 30, 226), 6, QColor(255, 255, 255, 18))
-            sign(p, icon, QPointF(box.left() + 28, box.top() + 32), 20, "#5fb4ff", 1.9)
+            sign(p, icon, QPointF(box.left() + 28, box.top() + 32), 20, saved[1] if icon == "cloud" else "#5fb4ff", 1.9)
             write(p, QRectF(box.left() + 50, box.top() + 20, each - 60, 24), title, 13, SOFT, bold=600)
             write(p, QRectF(box.left() + 18, box.top() + 56, each - 32, 28), value, 17, INK, bold=700)
         words = description(self.game)

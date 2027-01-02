@@ -6,7 +6,7 @@ from PySide6.QtWidgets import QSlider, QWidget
 
 from playrax.api import theme
 from playrax.api.layout import (Canvas, Covers, Look, MenuLook, Painted, Press, Search, across, brand, breadth, column, description, details, host, last_played,
-                                panel, played, recently, release_year, row, shelves, sign, size_on_disk, swap, tr, write)
+                                panel, played, recently, release_year, row, save_state, shelves, sign, size_on_disk, swap, tr, write)
 
 INK, SOFT, FAINT, PINK, VIOLET = "#ffffff", "#c3bccd", "#8d859b", "#c06bff", "#7a3ff2"
 MENU = MenuLook(back="#2a2338", line="#40384f", ink="#f4f0fa", soft="#a69bb8", hover="#3d3350", accent=PINK, on_accent="#1a1226", radius=6, round_rows=4, tick="box")
@@ -19,7 +19,7 @@ def build(window, parent):
 class Nebula(Painted):
     def __init__(self, h, parent):
         super().__init__(lambda p, _r: theme.paint_backdrop(p, self), parent)
-        self.h, self.view, self.size = h, "all", 168
+        self.h, self.view, self.size = h, "all", h.remembered("size", 168)
         h.menu_look = MENU
         self.wall = Covers(h, card=self.card, heading=self.heading, margins=(32, 4, 32, 30))
         self.wall.opened.connect(h.open_game)
@@ -142,6 +142,7 @@ class Nebula(Painted):
 
     def resize_covers(self, size: int) -> None:
         self.size = size
+        self.h.remember("size", size)
         self.fill()
 
     def fill(self, *_args) -> None:
@@ -152,7 +153,8 @@ class Nebula(Painted):
             self.left = swap(self.line, self.left, self.side())
             if self.view[:1] == "+" and self.view[1:] not in names:
                 self.view = "all"
-        look = Look(width=self.size, ratio=1.42, gap=(12, 12), radius=3, grey=False, grow=0.0)
+        names = bool(h.option("names", False))
+        look = Look(width=self.size, ratio=1.42, gap=(12, 12), radius=3, grey=False, grow=0.0, foot=30.0 if names else 0.0)
         self.wall.empty = tr("recent_none") if self.view == "recent" else True
         if self.view == "recent":                        # wide ones, by when they were played: another page, and not the same one sorted
             self.wall.show_sections(recently(h, games, Look(width=max(250, self.size * 1.9), ratio=0.47, gap=(14, 16), radius=3, foot=0), heading=48))
@@ -174,6 +176,8 @@ class Nebula(Painted):
 
     def card(self, c) -> None:
         p, box = c.p, c.box
+        if c.foot.height():
+            write(p, c.foot.adjusted(2, 4, -2, -4), c.game.name, 13, INK, bold=500)
         if c.state in ("install", "missing") and c.near < 1:
             p.fillRect(box, QColor(20, 14, 30, round(96 * (1 - c.near))))
         if c.near <= 0:
@@ -249,11 +253,14 @@ class Nebula(Painted):
         # What there is to know, on glass.
         y, gap = 306.0, 12.0
         facts = [("clock", tr("gui_playtime"), played(game)), ("refresh", tr("gui_last_played"), last_played(h, game)), ("disk", tr("gui_size_on_disk"), self.sizes.get(game.id) or "–")]
-        each = min(236.0, (room - gap * 2) / 3)
+        saved = save_state(h, game)
+        if saved is not None and (room - gap * 3) / 4 > 150:
+            facts.append(("cloud", tr("save_caption"), saved[0]))
+        each = min(236.0, (room - gap * (len(facts) - 1)) / len(facts))
         for k, (icon, title, value) in enumerate(facts):
             b = QRectF(x + k * (each + gap), y, each, 75)
             panel(p, b, QColor(255, 255, 255, 20), 4)
-            sign(p, icon, QPointF(b.left() + 26, b.center().y()), 20, PINK)
+            sign(p, icon, QPointF(b.left() + 26, b.center().y()), 20, saved[1] if icon == "cloud" else PINK)
             write(p, QRectF(b.left() + 50, b.top() + 15, each - 56, 18), title.upper(), 10.5, SOFT, bold=600, spacing=0.8)
             write(p, QRectF(b.left() + 50, b.top() + 34, each - 56, 26), value, 17, INK)
         # Its tabs: this page, and those extensions have.

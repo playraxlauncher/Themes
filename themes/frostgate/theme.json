@@ -2,7 +2,7 @@
   "key": "frostgate",
   "kind": "launcher",
   "name": "Frostgate",
-  "version": "3.3.1",
+  "version": "3.4.0",
   "author": "Playrax",
   "description": "Battle.net's window: big words along the top, a strip with a picture for every game, and the chosen one's art over all of the rest, with a wide blue button at the foot of it.",
   "tags": [
@@ -10,8 +10,13 @@
     "Dark",
     "Blue"
   ],
-  "playrax": ">=2.20",
+  "playrax": ">=2.77",
   "preview": "preview.jpg",
+  "options": [
+    {"key": "covers", "name": "themeopt_covers", "default": "medium", "choices": [{"value": "small", "name": "themeopt_covers_small"}, {"value": "medium", "name": "themeopt_covers_medium"}, {"value": "large", "name": "themeopt_covers_large"}]},
+    {"key": "strip", "name": {"en": "Your games along the top", "es": "Tus juegos arriba"}, "hint": {"en": "Small, beside each other, on every page that is about games.", "es": "Pequeños, uno junto a otro, en cada página sobre juegos."}, "default": true},
+    {"key": "start", "name": {"en": "Open on a game", "es": "Abrir en un juego"}, "hint": {"en": "Otherwise it opens on all of them.", "es": "Si no, se abre con todos."}, "default": true}
+  ],
   "dark": true,
   "extends": "midnight",
   "colors": {
