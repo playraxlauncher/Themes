@@ -1,145 +1,145 @@
 {
- "counted": "2027-01-01",
+ "counted": "2027-01-02",
  "items": {
   "afterglow": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "arcade": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "aurora": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "bazaar": {
-   "downloads": 0,
-   "updated": "2027-01-01"
+   "downloads": 2,
+   "updated": "2027-01-02"
   },
   "beacon": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "bigscreen": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "blades": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "blossom": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "cartridge": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "channels": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "cinema": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "crossbar": {
-   "downloads": 0,
+   "downloads": 8,
    "updated": "2027-01-01"
   },
   "dock": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "fern": {
-   "downloads": 0,
+   "downloads": 2,
    "updated": "2027-01-01"
   },
   "fjord": {
-   "downloads": 0,
+   "downloads": 2,
    "updated": "2027-01-01"
   },
   "frostgate": {
-   "downloads": 0,
-   "updated": "2027-01-01"
+   "downloads": 2,
+   "updated": "2027-01-02"
   },
   "graphite": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "harbourlight": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "jade": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "longwave": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "lumen": {
-   "downloads": 0,
+   "downloads": 8,
    "updated": "2027-01-01"
   },
   "monolith": {
-   "downloads": 0,
-   "updated": "2027-01-01"
+   "downloads": 9,
+   "updated": "2027-01-02"
   },
   "nebula": {
-   "downloads": 0,
-   "updated": "2027-01-01"
+   "downloads": 2,
+   "updated": "2027-01-02"
   },
   "nightmarket": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "otter": {
-   "downloads": 0,
-   "updated": "2027-01-01"
+   "downloads": 2,
+   "updated": "2027-01-02"
   },
   "paper": {
-   "downloads": 0,
+   "downloads": 8,
    "updated": "2027-01-01"
   },
   "phosphor": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "pocket": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "sidestep": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "sundial": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "teletype": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "terminal": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "undertow": {
-   "downloads": 0,
+   "downloads": 1,
    "updated": "2027-01-01"
   },
   "valhalla": {
-   "downloads": 0,
-   "updated": "2027-01-01"
+   "downloads": 9,
+   "updated": "2027-01-02"
   },
   "vapour": {
-   "downloads": 0,
-   "updated": "2027-01-01"
+   "downloads": 11,
+   "updated": "2027-01-02"
   }
  }
 }
